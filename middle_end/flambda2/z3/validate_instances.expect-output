@@ -1,0 +1,1079 @@
+# Cmm of rule instances, constant operands, fused pairs and equal operands against the model; amd64; levels -O3, default, -Oclassic
+# Rule lines: verdict per level, then per level R if Simplify rewrote the instance (its primitive is gone
+# from -dflambda) or - if the primitive reached To_cmm; the rule id; the instance.
+# Other lines: proofs at all levels / (instances x levels), and how many (instance, level) Simplify rewrote.
+## Rule
+proved   proved   proved    R R -  CompareRecovery.Naked_immediate.Signed.Int_comp.Eq.0_op_c  (0 = (compare x y))
+proved   proved   proved    R R -  CompareRecovery.Naked_immediate.Signed.Int_comp.Eq.c_op_0  ((compare x y) = 0)
+proved   proved   proved    R R -  CompareRecovery.Naked_immediate.Signed.Int_comp.Ge_Signed.0_op_c  (0 >= (compare x y))
+proved   proved   proved    R R -  CompareRecovery.Naked_immediate.Signed.Int_comp.Ge_Signed.c_op_0  ((compare x y) >= 0)
+proved   proved   proved    R R -  CompareRecovery.Naked_immediate.Signed.Int_comp.Ge_Unsigned.0_op_c  (0 >=u (compare x y))
+proved   proved   proved    R R -  CompareRecovery.Naked_immediate.Signed.Int_comp.Gt_Signed.0_op_c  (0 > (compare x y))
+proved   proved   proved    R R -  CompareRecovery.Naked_immediate.Signed.Int_comp.Gt_Signed.c_op_0  ((compare x y) > 0)
+proved   proved   proved    R R -  CompareRecovery.Naked_immediate.Signed.Int_comp.Gt_Unsigned.c_op_0  ((compare x y) >u 0)
+proved   proved   proved    R R -  CompareRecovery.Naked_immediate.Signed.Int_comp.Le_Signed.0_op_c  (0 <= (compare x y))
+proved   proved   proved    R R -  CompareRecovery.Naked_immediate.Signed.Int_comp.Le_Signed.c_op_0  ((compare x y) <= 0)
+proved   proved   proved    R R -  CompareRecovery.Naked_immediate.Signed.Int_comp.Le_Unsigned.c_op_0  ((compare x y) <=u 0)
+proved   proved   proved    R R -  CompareRecovery.Naked_immediate.Signed.Int_comp.Lt_Signed.0_op_c  (0 < (compare x y))
+proved   proved   proved    R R -  CompareRecovery.Naked_immediate.Signed.Int_comp.Lt_Signed.c_op_0  ((compare x y) < 0)
+proved   proved   proved    R R -  CompareRecovery.Naked_immediate.Signed.Int_comp.Lt_Unsigned.0_op_c  (0 <u (compare x y))
+proved   proved   proved    R R -  CompareRecovery.Naked_immediate.Signed.Int_comp.Neq.0_op_c  (0 <> (compare x y))
+proved   proved   proved    R R -  CompareRecovery.Naked_immediate.Signed.Int_comp.Neq.c_op_0  ((compare x y) <> 0)
+proved   proved   proved    R R -  CompareRecovery.Naked_immediate.Signed.Phys_equal.Eq.0_op_c  (0 == (compare x y))
+proved   proved   proved    R R -  CompareRecovery.Naked_immediate.Signed.Phys_equal.Eq.c_op_0  ((compare x y) == 0)
+proved   proved   proved    R R -  CompareRecovery.Naked_immediate.Signed.Phys_equal.Neq.0_op_c  (0 != (compare x y))
+proved   proved   proved    R R -  CompareRecovery.Naked_immediate.Signed.Phys_equal.Neq.c_op_0  ((compare x y) != 0)
+proved   proved   proved    R R -  CompareRecovery.Naked_immediate.Unsigned.Int_comp.Eq.0_op_c  (0 = (ucompare x y))
+proved   proved   proved    R R -  CompareRecovery.Naked_immediate.Unsigned.Int_comp.Eq.c_op_0  ((ucompare x y) = 0)
+proved   proved   proved    R R -  CompareRecovery.Naked_immediate.Unsigned.Int_comp.Ge_Signed.0_op_c  (0 >= (ucompare x y))
+proved   proved   proved    R R -  CompareRecovery.Naked_immediate.Unsigned.Int_comp.Ge_Signed.c_op_0  ((ucompare x y) >= 0)
+proved   proved   proved    R R -  CompareRecovery.Naked_immediate.Unsigned.Int_comp.Ge_Unsigned.0_op_c  (0 >=u (ucompare x y))
+proved   proved   proved    R R -  CompareRecovery.Naked_immediate.Unsigned.Int_comp.Gt_Signed.0_op_c  (0 > (ucompare x y))
+proved   proved   proved    R R -  CompareRecovery.Naked_immediate.Unsigned.Int_comp.Gt_Signed.c_op_0  ((ucompare x y) > 0)
+proved   proved   proved    R R -  CompareRecovery.Naked_immediate.Unsigned.Int_comp.Gt_Unsigned.c_op_0  ((ucompare x y) >u 0)
+proved   proved   proved    R R -  CompareRecovery.Naked_immediate.Unsigned.Int_comp.Le_Signed.0_op_c  (0 <= (ucompare x y))
+proved   proved   proved    R R -  CompareRecovery.Naked_immediate.Unsigned.Int_comp.Le_Signed.c_op_0  ((ucompare x y) <= 0)
+proved   proved   proved    R R -  CompareRecovery.Naked_immediate.Unsigned.Int_comp.Le_Unsigned.c_op_0  ((ucompare x y) <=u 0)
+proved   proved   proved    R R -  CompareRecovery.Naked_immediate.Unsigned.Int_comp.Lt_Signed.0_op_c  (0 < (ucompare x y))
+proved   proved   proved    R R -  CompareRecovery.Naked_immediate.Unsigned.Int_comp.Lt_Signed.c_op_0  ((ucompare x y) < 0)
+proved   proved   proved    R R -  CompareRecovery.Naked_immediate.Unsigned.Int_comp.Lt_Unsigned.0_op_c  (0 <u (ucompare x y))
+proved   proved   proved    R R -  CompareRecovery.Naked_immediate.Unsigned.Int_comp.Neq.0_op_c  (0 <> (ucompare x y))
+proved   proved   proved    R R -  CompareRecovery.Naked_immediate.Unsigned.Int_comp.Neq.c_op_0  ((ucompare x y) <> 0)
+proved   proved   proved    R R -  CompareRecovery.Naked_immediate.Unsigned.Phys_equal.Eq.0_op_c  (0 == (ucompare x y))
+proved   proved   proved    R R -  CompareRecovery.Naked_immediate.Unsigned.Phys_equal.Eq.c_op_0  ((ucompare x y) == 0)
+proved   proved   proved    R R -  CompareRecovery.Naked_immediate.Unsigned.Phys_equal.Neq.0_op_c  (0 != (ucompare x y))
+proved   proved   proved    R R -  CompareRecovery.Naked_immediate.Unsigned.Phys_equal.Neq.c_op_0  ((ucompare x y) != 0)
+proved   proved   proved    R R -  CompareRecovery.Naked_int16.Signed.Int_comp.Eq.0_op_c  (0 = (compare x y))
+proved   proved   proved    R R -  CompareRecovery.Naked_int16.Signed.Int_comp.Eq.c_op_0  ((compare x y) = 0)
+proved   proved   proved    R R -  CompareRecovery.Naked_int16.Signed.Int_comp.Ge_Signed.0_op_c  (0 >= (compare x y))
+proved   proved   proved    R R -  CompareRecovery.Naked_int16.Signed.Int_comp.Ge_Signed.c_op_0  ((compare x y) >= 0)
+proved   proved   proved    R R -  CompareRecovery.Naked_int16.Signed.Int_comp.Ge_Unsigned.0_op_c  (0 >=u (compare x y))
+proved   proved   proved    R R -  CompareRecovery.Naked_int16.Signed.Int_comp.Gt_Signed.0_op_c  (0 > (compare x y))
+proved   proved   proved    R R -  CompareRecovery.Naked_int16.Signed.Int_comp.Gt_Signed.c_op_0  ((compare x y) > 0)
+proved   proved   proved    R R -  CompareRecovery.Naked_int16.Signed.Int_comp.Gt_Unsigned.c_op_0  ((compare x y) >u 0)
+proved   proved   proved    R R -  CompareRecovery.Naked_int16.Signed.Int_comp.Le_Signed.0_op_c  (0 <= (compare x y))
+proved   proved   proved    R R -  CompareRecovery.Naked_int16.Signed.Int_comp.Le_Signed.c_op_0  ((compare x y) <= 0)
+proved   proved   proved    R R -  CompareRecovery.Naked_int16.Signed.Int_comp.Le_Unsigned.c_op_0  ((compare x y) <=u 0)
+proved   proved   proved    R R -  CompareRecovery.Naked_int16.Signed.Int_comp.Lt_Signed.0_op_c  (0 < (compare x y))
+proved   proved   proved    R R -  CompareRecovery.Naked_int16.Signed.Int_comp.Lt_Signed.c_op_0  ((compare x y) < 0)
+proved   proved   proved    R R -  CompareRecovery.Naked_int16.Signed.Int_comp.Lt_Unsigned.0_op_c  (0 <u (compare x y))
+proved   proved   proved    R R -  CompareRecovery.Naked_int16.Signed.Int_comp.Neq.0_op_c  (0 <> (compare x y))
+proved   proved   proved    R R -  CompareRecovery.Naked_int16.Signed.Int_comp.Neq.c_op_0  ((compare x y) <> 0)
+proved   proved   proved    R R -  CompareRecovery.Naked_int16.Signed.Phys_equal.Eq.0_op_c  (0 == (compare x y))
+proved   proved   proved    R R -  CompareRecovery.Naked_int16.Signed.Phys_equal.Eq.c_op_0  ((compare x y) == 0)
+proved   proved   proved    R R -  CompareRecovery.Naked_int16.Signed.Phys_equal.Neq.0_op_c  (0 != (compare x y))
+proved   proved   proved    R R -  CompareRecovery.Naked_int16.Signed.Phys_equal.Neq.c_op_0  ((compare x y) != 0)
+proved   proved   proved    R R -  CompareRecovery.Naked_int16.Unsigned.Int_comp.Eq.0_op_c  (0 = (ucompare x y))
+proved   proved   proved    R R -  CompareRecovery.Naked_int16.Unsigned.Int_comp.Eq.c_op_0  ((ucompare x y) = 0)
+proved   proved   proved    R R -  CompareRecovery.Naked_int16.Unsigned.Int_comp.Ge_Signed.0_op_c  (0 >= (ucompare x y))
+proved   proved   proved    R R -  CompareRecovery.Naked_int16.Unsigned.Int_comp.Ge_Signed.c_op_0  ((ucompare x y) >= 0)
+proved   proved   proved    R R -  CompareRecovery.Naked_int16.Unsigned.Int_comp.Ge_Unsigned.0_op_c  (0 >=u (ucompare x y))
+proved   proved   proved    R R -  CompareRecovery.Naked_int16.Unsigned.Int_comp.Gt_Signed.0_op_c  (0 > (ucompare x y))
+proved   proved   proved    R R -  CompareRecovery.Naked_int16.Unsigned.Int_comp.Gt_Signed.c_op_0  ((ucompare x y) > 0)
+proved   proved   proved    R R -  CompareRecovery.Naked_int16.Unsigned.Int_comp.Gt_Unsigned.c_op_0  ((ucompare x y) >u 0)
+proved   proved   proved    R R -  CompareRecovery.Naked_int16.Unsigned.Int_comp.Le_Signed.0_op_c  (0 <= (ucompare x y))
+proved   proved   proved    R R -  CompareRecovery.Naked_int16.Unsigned.Int_comp.Le_Signed.c_op_0  ((ucompare x y) <= 0)
+proved   proved   proved    R R -  CompareRecovery.Naked_int16.Unsigned.Int_comp.Le_Unsigned.c_op_0  ((ucompare x y) <=u 0)
+proved   proved   proved    R R -  CompareRecovery.Naked_int16.Unsigned.Int_comp.Lt_Signed.0_op_c  (0 < (ucompare x y))
+proved   proved   proved    R R -  CompareRecovery.Naked_int16.Unsigned.Int_comp.Lt_Signed.c_op_0  ((ucompare x y) < 0)
+proved   proved   proved    R R -  CompareRecovery.Naked_int16.Unsigned.Int_comp.Lt_Unsigned.0_op_c  (0 <u (ucompare x y))
+proved   proved   proved    R R -  CompareRecovery.Naked_int16.Unsigned.Int_comp.Neq.0_op_c  (0 <> (ucompare x y))
+proved   proved   proved    R R -  CompareRecovery.Naked_int16.Unsigned.Int_comp.Neq.c_op_0  ((ucompare x y) <> 0)
+proved   proved   proved    R R -  CompareRecovery.Naked_int16.Unsigned.Phys_equal.Eq.0_op_c  (0 == (ucompare x y))
+proved   proved   proved    R R -  CompareRecovery.Naked_int16.Unsigned.Phys_equal.Eq.c_op_0  ((ucompare x y) == 0)
+proved   proved   proved    R R -  CompareRecovery.Naked_int16.Unsigned.Phys_equal.Neq.0_op_c  (0 != (ucompare x y))
+proved   proved   proved    R R -  CompareRecovery.Naked_int16.Unsigned.Phys_equal.Neq.c_op_0  ((ucompare x y) != 0)
+proved   proved   proved    R R -  CompareRecovery.Naked_int32.Signed.Int_comp.Eq.0_op_c  (0 = (compare x y))
+proved   proved   proved    R R -  CompareRecovery.Naked_int32.Signed.Int_comp.Eq.c_op_0  ((compare x y) = 0)
+proved   proved   proved    R R -  CompareRecovery.Naked_int32.Signed.Int_comp.Ge_Signed.0_op_c  (0 >= (compare x y))
+proved   proved   proved    R R -  CompareRecovery.Naked_int32.Signed.Int_comp.Ge_Signed.c_op_0  ((compare x y) >= 0)
+proved   proved   proved    R R -  CompareRecovery.Naked_int32.Signed.Int_comp.Ge_Unsigned.0_op_c  (0 >=u (compare x y))
+proved   proved   proved    R R -  CompareRecovery.Naked_int32.Signed.Int_comp.Gt_Signed.0_op_c  (0 > (compare x y))
+proved   proved   proved    R R -  CompareRecovery.Naked_int32.Signed.Int_comp.Gt_Signed.c_op_0  ((compare x y) > 0)
+proved   proved   proved    R R -  CompareRecovery.Naked_int32.Signed.Int_comp.Gt_Unsigned.c_op_0  ((compare x y) >u 0)
+proved   proved   proved    R R -  CompareRecovery.Naked_int32.Signed.Int_comp.Le_Signed.0_op_c  (0 <= (compare x y))
+proved   proved   proved    R R -  CompareRecovery.Naked_int32.Signed.Int_comp.Le_Signed.c_op_0  ((compare x y) <= 0)
+proved   proved   proved    R R -  CompareRecovery.Naked_int32.Signed.Int_comp.Le_Unsigned.c_op_0  ((compare x y) <=u 0)
+proved   proved   proved    R R -  CompareRecovery.Naked_int32.Signed.Int_comp.Lt_Signed.0_op_c  (0 < (compare x y))
+proved   proved   proved    R R -  CompareRecovery.Naked_int32.Signed.Int_comp.Lt_Signed.c_op_0  ((compare x y) < 0)
+proved   proved   proved    R R -  CompareRecovery.Naked_int32.Signed.Int_comp.Lt_Unsigned.0_op_c  (0 <u (compare x y))
+proved   proved   proved    R R -  CompareRecovery.Naked_int32.Signed.Int_comp.Neq.0_op_c  (0 <> (compare x y))
+proved   proved   proved    R R -  CompareRecovery.Naked_int32.Signed.Int_comp.Neq.c_op_0  ((compare x y) <> 0)
+proved   proved   proved    R R -  CompareRecovery.Naked_int32.Signed.Phys_equal.Eq.0_op_c  (0 == (compare x y))
+proved   proved   proved    R R -  CompareRecovery.Naked_int32.Signed.Phys_equal.Eq.c_op_0  ((compare x y) == 0)
+proved   proved   proved    R R -  CompareRecovery.Naked_int32.Signed.Phys_equal.Neq.0_op_c  (0 != (compare x y))
+proved   proved   proved    R R -  CompareRecovery.Naked_int32.Signed.Phys_equal.Neq.c_op_0  ((compare x y) != 0)
+proved   proved   proved    R R -  CompareRecovery.Naked_int32.Unsigned.Int_comp.Eq.0_op_c  (0 = (ucompare x y))
+proved   proved   proved    R R -  CompareRecovery.Naked_int32.Unsigned.Int_comp.Eq.c_op_0  ((ucompare x y) = 0)
+proved   proved   proved    R R -  CompareRecovery.Naked_int32.Unsigned.Int_comp.Ge_Signed.0_op_c  (0 >= (ucompare x y))
+proved   proved   proved    R R -  CompareRecovery.Naked_int32.Unsigned.Int_comp.Ge_Signed.c_op_0  ((ucompare x y) >= 0)
+proved   proved   proved    R R -  CompareRecovery.Naked_int32.Unsigned.Int_comp.Ge_Unsigned.0_op_c  (0 >=u (ucompare x y))
+proved   proved   proved    R R -  CompareRecovery.Naked_int32.Unsigned.Int_comp.Gt_Signed.0_op_c  (0 > (ucompare x y))
+proved   proved   proved    R R -  CompareRecovery.Naked_int32.Unsigned.Int_comp.Gt_Signed.c_op_0  ((ucompare x y) > 0)
+proved   proved   proved    R R -  CompareRecovery.Naked_int32.Unsigned.Int_comp.Gt_Unsigned.c_op_0  ((ucompare x y) >u 0)
+proved   proved   proved    R R -  CompareRecovery.Naked_int32.Unsigned.Int_comp.Le_Signed.0_op_c  (0 <= (ucompare x y))
+proved   proved   proved    R R -  CompareRecovery.Naked_int32.Unsigned.Int_comp.Le_Signed.c_op_0  ((ucompare x y) <= 0)
+proved   proved   proved    R R -  CompareRecovery.Naked_int32.Unsigned.Int_comp.Le_Unsigned.c_op_0  ((ucompare x y) <=u 0)
+proved   proved   proved    R R -  CompareRecovery.Naked_int32.Unsigned.Int_comp.Lt_Signed.0_op_c  (0 < (ucompare x y))
+proved   proved   proved    R R -  CompareRecovery.Naked_int32.Unsigned.Int_comp.Lt_Signed.c_op_0  ((ucompare x y) < 0)
+proved   proved   proved    R R -  CompareRecovery.Naked_int32.Unsigned.Int_comp.Lt_Unsigned.0_op_c  (0 <u (ucompare x y))
+proved   proved   proved    R R -  CompareRecovery.Naked_int32.Unsigned.Int_comp.Neq.0_op_c  (0 <> (ucompare x y))
+proved   proved   proved    R R -  CompareRecovery.Naked_int32.Unsigned.Int_comp.Neq.c_op_0  ((ucompare x y) <> 0)
+proved   proved   proved    R R -  CompareRecovery.Naked_int32.Unsigned.Phys_equal.Eq.0_op_c  (0 == (ucompare x y))
+proved   proved   proved    R R -  CompareRecovery.Naked_int32.Unsigned.Phys_equal.Eq.c_op_0  ((ucompare x y) == 0)
+proved   proved   proved    R R -  CompareRecovery.Naked_int32.Unsigned.Phys_equal.Neq.0_op_c  (0 != (ucompare x y))
+proved   proved   proved    R R -  CompareRecovery.Naked_int32.Unsigned.Phys_equal.Neq.c_op_0  ((ucompare x y) != 0)
+proved   proved   proved    R R -  CompareRecovery.Naked_int64.Signed.Int_comp.Eq.0_op_c  (0 = (compare x y))
+proved   proved   proved    R R -  CompareRecovery.Naked_int64.Signed.Int_comp.Eq.c_op_0  ((compare x y) = 0)
+proved   proved   proved    R R -  CompareRecovery.Naked_int64.Signed.Int_comp.Ge_Signed.0_op_c  (0 >= (compare x y))
+proved   proved   proved    R R -  CompareRecovery.Naked_int64.Signed.Int_comp.Ge_Signed.c_op_0  ((compare x y) >= 0)
+proved   proved   proved    R R -  CompareRecovery.Naked_int64.Signed.Int_comp.Ge_Unsigned.0_op_c  (0 >=u (compare x y))
+proved   proved   proved    R R -  CompareRecovery.Naked_int64.Signed.Int_comp.Gt_Signed.0_op_c  (0 > (compare x y))
+proved   proved   proved    R R -  CompareRecovery.Naked_int64.Signed.Int_comp.Gt_Signed.c_op_0  ((compare x y) > 0)
+proved   proved   proved    R R -  CompareRecovery.Naked_int64.Signed.Int_comp.Gt_Unsigned.c_op_0  ((compare x y) >u 0)
+proved   proved   proved    R R -  CompareRecovery.Naked_int64.Signed.Int_comp.Le_Signed.0_op_c  (0 <= (compare x y))
+proved   proved   proved    R R -  CompareRecovery.Naked_int64.Signed.Int_comp.Le_Signed.c_op_0  ((compare x y) <= 0)
+proved   proved   proved    R R -  CompareRecovery.Naked_int64.Signed.Int_comp.Le_Unsigned.c_op_0  ((compare x y) <=u 0)
+proved   proved   proved    R R -  CompareRecovery.Naked_int64.Signed.Int_comp.Lt_Signed.0_op_c  (0 < (compare x y))
+proved   proved   proved    R R -  CompareRecovery.Naked_int64.Signed.Int_comp.Lt_Signed.c_op_0  ((compare x y) < 0)
+proved   proved   proved    R R -  CompareRecovery.Naked_int64.Signed.Int_comp.Lt_Unsigned.0_op_c  (0 <u (compare x y))
+proved   proved   proved    R R -  CompareRecovery.Naked_int64.Signed.Int_comp.Neq.0_op_c  (0 <> (compare x y))
+proved   proved   proved    R R -  CompareRecovery.Naked_int64.Signed.Int_comp.Neq.c_op_0  ((compare x y) <> 0)
+proved   proved   proved    R R -  CompareRecovery.Naked_int64.Signed.Phys_equal.Eq.0_op_c  (0 == (compare x y))
+proved   proved   proved    R R -  CompareRecovery.Naked_int64.Signed.Phys_equal.Eq.c_op_0  ((compare x y) == 0)
+proved   proved   proved    R R -  CompareRecovery.Naked_int64.Signed.Phys_equal.Neq.0_op_c  (0 != (compare x y))
+proved   proved   proved    R R -  CompareRecovery.Naked_int64.Signed.Phys_equal.Neq.c_op_0  ((compare x y) != 0)
+proved   proved   proved    R R -  CompareRecovery.Naked_int64.Unsigned.Int_comp.Eq.0_op_c  (0 = (ucompare x y))
+proved   proved   proved    R R -  CompareRecovery.Naked_int64.Unsigned.Int_comp.Eq.c_op_0  ((ucompare x y) = 0)
+proved   proved   proved    R R -  CompareRecovery.Naked_int64.Unsigned.Int_comp.Ge_Signed.0_op_c  (0 >= (ucompare x y))
+proved   proved   proved    R R -  CompareRecovery.Naked_int64.Unsigned.Int_comp.Ge_Signed.c_op_0  ((ucompare x y) >= 0)
+proved   proved   proved    R R -  CompareRecovery.Naked_int64.Unsigned.Int_comp.Ge_Unsigned.0_op_c  (0 >=u (ucompare x y))
+proved   proved   proved    R R -  CompareRecovery.Naked_int64.Unsigned.Int_comp.Gt_Signed.0_op_c  (0 > (ucompare x y))
+proved   proved   proved    R R -  CompareRecovery.Naked_int64.Unsigned.Int_comp.Gt_Signed.c_op_0  ((ucompare x y) > 0)
+proved   proved   proved    R R -  CompareRecovery.Naked_int64.Unsigned.Int_comp.Gt_Unsigned.c_op_0  ((ucompare x y) >u 0)
+proved   proved   proved    R R -  CompareRecovery.Naked_int64.Unsigned.Int_comp.Le_Signed.0_op_c  (0 <= (ucompare x y))
+proved   proved   proved    R R -  CompareRecovery.Naked_int64.Unsigned.Int_comp.Le_Signed.c_op_0  ((ucompare x y) <= 0)
+proved   proved   proved    R R -  CompareRecovery.Naked_int64.Unsigned.Int_comp.Le_Unsigned.c_op_0  ((ucompare x y) <=u 0)
+proved   proved   proved    R R -  CompareRecovery.Naked_int64.Unsigned.Int_comp.Lt_Signed.0_op_c  (0 < (ucompare x y))
+proved   proved   proved    R R -  CompareRecovery.Naked_int64.Unsigned.Int_comp.Lt_Signed.c_op_0  ((ucompare x y) < 0)
+proved   proved   proved    R R -  CompareRecovery.Naked_int64.Unsigned.Int_comp.Lt_Unsigned.0_op_c  (0 <u (ucompare x y))
+proved   proved   proved    R R -  CompareRecovery.Naked_int64.Unsigned.Int_comp.Neq.0_op_c  (0 <> (ucompare x y))
+proved   proved   proved    R R -  CompareRecovery.Naked_int64.Unsigned.Int_comp.Neq.c_op_0  ((ucompare x y) <> 0)
+proved   proved   proved    R R -  CompareRecovery.Naked_int64.Unsigned.Phys_equal.Eq.0_op_c  (0 == (ucompare x y))
+proved   proved   proved    R R -  CompareRecovery.Naked_int64.Unsigned.Phys_equal.Eq.c_op_0  ((ucompare x y) == 0)
+proved   proved   proved    R R -  CompareRecovery.Naked_int64.Unsigned.Phys_equal.Neq.0_op_c  (0 != (ucompare x y))
+proved   proved   proved    R R -  CompareRecovery.Naked_int64.Unsigned.Phys_equal.Neq.c_op_0  ((ucompare x y) != 0)
+proved   proved   proved    R R -  CompareRecovery.Naked_int8.Signed.Int_comp.Eq.0_op_c  (0 = (compare x y))
+proved   proved   proved    R R -  CompareRecovery.Naked_int8.Signed.Int_comp.Eq.c_op_0  ((compare x y) = 0)
+proved   proved   proved    R R -  CompareRecovery.Naked_int8.Signed.Int_comp.Ge_Signed.0_op_c  (0 >= (compare x y))
+proved   proved   proved    R R -  CompareRecovery.Naked_int8.Signed.Int_comp.Ge_Signed.c_op_0  ((compare x y) >= 0)
+proved   proved   proved    R R -  CompareRecovery.Naked_int8.Signed.Int_comp.Ge_Unsigned.0_op_c  (0 >=u (compare x y))
+proved   proved   proved    R R -  CompareRecovery.Naked_int8.Signed.Int_comp.Gt_Signed.0_op_c  (0 > (compare x y))
+proved   proved   proved    R R -  CompareRecovery.Naked_int8.Signed.Int_comp.Gt_Signed.c_op_0  ((compare x y) > 0)
+proved   proved   proved    R R -  CompareRecovery.Naked_int8.Signed.Int_comp.Gt_Unsigned.c_op_0  ((compare x y) >u 0)
+proved   proved   proved    R R -  CompareRecovery.Naked_int8.Signed.Int_comp.Le_Signed.0_op_c  (0 <= (compare x y))
+proved   proved   proved    R R -  CompareRecovery.Naked_int8.Signed.Int_comp.Le_Signed.c_op_0  ((compare x y) <= 0)
+proved   proved   proved    R R -  CompareRecovery.Naked_int8.Signed.Int_comp.Le_Unsigned.c_op_0  ((compare x y) <=u 0)
+proved   proved   proved    R R -  CompareRecovery.Naked_int8.Signed.Int_comp.Lt_Signed.0_op_c  (0 < (compare x y))
+proved   proved   proved    R R -  CompareRecovery.Naked_int8.Signed.Int_comp.Lt_Signed.c_op_0  ((compare x y) < 0)
+proved   proved   proved    R R -  CompareRecovery.Naked_int8.Signed.Int_comp.Lt_Unsigned.0_op_c  (0 <u (compare x y))
+proved   proved   proved    R R -  CompareRecovery.Naked_int8.Signed.Int_comp.Neq.0_op_c  (0 <> (compare x y))
+proved   proved   proved    R R -  CompareRecovery.Naked_int8.Signed.Int_comp.Neq.c_op_0  ((compare x y) <> 0)
+proved   proved   proved    R R -  CompareRecovery.Naked_int8.Signed.Phys_equal.Eq.0_op_c  (0 == (compare x y))
+proved   proved   proved    R R -  CompareRecovery.Naked_int8.Signed.Phys_equal.Eq.c_op_0  ((compare x y) == 0)
+proved   proved   proved    R R -  CompareRecovery.Naked_int8.Signed.Phys_equal.Neq.0_op_c  (0 != (compare x y))
+proved   proved   proved    R R -  CompareRecovery.Naked_int8.Signed.Phys_equal.Neq.c_op_0  ((compare x y) != 0)
+proved   proved   proved    R R -  CompareRecovery.Naked_int8.Unsigned.Int_comp.Eq.0_op_c  (0 = (ucompare x y))
+proved   proved   proved    R R -  CompareRecovery.Naked_int8.Unsigned.Int_comp.Eq.c_op_0  ((ucompare x y) = 0)
+proved   proved   proved    R R -  CompareRecovery.Naked_int8.Unsigned.Int_comp.Ge_Signed.0_op_c  (0 >= (ucompare x y))
+proved   proved   proved    R R -  CompareRecovery.Naked_int8.Unsigned.Int_comp.Ge_Signed.c_op_0  ((ucompare x y) >= 0)
+proved   proved   proved    R R -  CompareRecovery.Naked_int8.Unsigned.Int_comp.Ge_Unsigned.0_op_c  (0 >=u (ucompare x y))
+proved   proved   proved    R R -  CompareRecovery.Naked_int8.Unsigned.Int_comp.Gt_Signed.0_op_c  (0 > (ucompare x y))
+proved   proved   proved    R R -  CompareRecovery.Naked_int8.Unsigned.Int_comp.Gt_Signed.c_op_0  ((ucompare x y) > 0)
+proved   proved   proved    R R -  CompareRecovery.Naked_int8.Unsigned.Int_comp.Gt_Unsigned.c_op_0  ((ucompare x y) >u 0)
+proved   proved   proved    R R -  CompareRecovery.Naked_int8.Unsigned.Int_comp.Le_Signed.0_op_c  (0 <= (ucompare x y))
+proved   proved   proved    R R -  CompareRecovery.Naked_int8.Unsigned.Int_comp.Le_Signed.c_op_0  ((ucompare x y) <= 0)
+proved   proved   proved    R R -  CompareRecovery.Naked_int8.Unsigned.Int_comp.Le_Unsigned.c_op_0  ((ucompare x y) <=u 0)
+proved   proved   proved    R R -  CompareRecovery.Naked_int8.Unsigned.Int_comp.Lt_Signed.0_op_c  (0 < (ucompare x y))
+proved   proved   proved    R R -  CompareRecovery.Naked_int8.Unsigned.Int_comp.Lt_Signed.c_op_0  ((ucompare x y) < 0)
+proved   proved   proved    R R -  CompareRecovery.Naked_int8.Unsigned.Int_comp.Lt_Unsigned.0_op_c  (0 <u (ucompare x y))
+proved   proved   proved    R R -  CompareRecovery.Naked_int8.Unsigned.Int_comp.Neq.0_op_c  (0 <> (ucompare x y))
+proved   proved   proved    R R -  CompareRecovery.Naked_int8.Unsigned.Int_comp.Neq.c_op_0  ((ucompare x y) <> 0)
+proved   proved   proved    R R -  CompareRecovery.Naked_int8.Unsigned.Phys_equal.Eq.0_op_c  (0 == (ucompare x y))
+proved   proved   proved    R R -  CompareRecovery.Naked_int8.Unsigned.Phys_equal.Eq.c_op_0  ((ucompare x y) == 0)
+proved   proved   proved    R R -  CompareRecovery.Naked_int8.Unsigned.Phys_equal.Neq.0_op_c  (0 != (ucompare x y))
+proved   proved   proved    R R -  CompareRecovery.Naked_int8.Unsigned.Phys_equal.Neq.c_op_0  ((ucompare x y) != 0)
+proved   proved   proved    R R -  CompareRecovery.Naked_nativeint.Signed.Int_comp.Eq.0_op_c  (0 = (compare x y))
+proved   proved   proved    R R -  CompareRecovery.Naked_nativeint.Signed.Int_comp.Eq.c_op_0  ((compare x y) = 0)
+proved   proved   proved    R R -  CompareRecovery.Naked_nativeint.Signed.Int_comp.Ge_Signed.0_op_c  (0 >= (compare x y))
+proved   proved   proved    R R -  CompareRecovery.Naked_nativeint.Signed.Int_comp.Ge_Signed.c_op_0  ((compare x y) >= 0)
+proved   proved   proved    R R -  CompareRecovery.Naked_nativeint.Signed.Int_comp.Ge_Unsigned.0_op_c  (0 >=u (compare x y))
+proved   proved   proved    R R -  CompareRecovery.Naked_nativeint.Signed.Int_comp.Gt_Signed.0_op_c  (0 > (compare x y))
+proved   proved   proved    R R -  CompareRecovery.Naked_nativeint.Signed.Int_comp.Gt_Signed.c_op_0  ((compare x y) > 0)
+proved   proved   proved    R R -  CompareRecovery.Naked_nativeint.Signed.Int_comp.Gt_Unsigned.c_op_0  ((compare x y) >u 0)
+proved   proved   proved    R R -  CompareRecovery.Naked_nativeint.Signed.Int_comp.Le_Signed.0_op_c  (0 <= (compare x y))
+proved   proved   proved    R R -  CompareRecovery.Naked_nativeint.Signed.Int_comp.Le_Signed.c_op_0  ((compare x y) <= 0)
+proved   proved   proved    R R -  CompareRecovery.Naked_nativeint.Signed.Int_comp.Le_Unsigned.c_op_0  ((compare x y) <=u 0)
+proved   proved   proved    R R -  CompareRecovery.Naked_nativeint.Signed.Int_comp.Lt_Signed.0_op_c  (0 < (compare x y))
+proved   proved   proved    R R -  CompareRecovery.Naked_nativeint.Signed.Int_comp.Lt_Signed.c_op_0  ((compare x y) < 0)
+proved   proved   proved    R R -  CompareRecovery.Naked_nativeint.Signed.Int_comp.Lt_Unsigned.0_op_c  (0 <u (compare x y))
+proved   proved   proved    R R -  CompareRecovery.Naked_nativeint.Signed.Int_comp.Neq.0_op_c  (0 <> (compare x y))
+proved   proved   proved    R R -  CompareRecovery.Naked_nativeint.Signed.Int_comp.Neq.c_op_0  ((compare x y) <> 0)
+proved   proved   proved    R R -  CompareRecovery.Naked_nativeint.Signed.Phys_equal.Eq.0_op_c  (0 == (compare x y))
+proved   proved   proved    R R -  CompareRecovery.Naked_nativeint.Signed.Phys_equal.Eq.c_op_0  ((compare x y) == 0)
+proved   proved   proved    R R -  CompareRecovery.Naked_nativeint.Signed.Phys_equal.Neq.0_op_c  (0 != (compare x y))
+proved   proved   proved    R R -  CompareRecovery.Naked_nativeint.Signed.Phys_equal.Neq.c_op_0  ((compare x y) != 0)
+proved   proved   proved    R R -  CompareRecovery.Naked_nativeint.Unsigned.Int_comp.Eq.0_op_c  (0 = (ucompare x y))
+proved   proved   proved    R R -  CompareRecovery.Naked_nativeint.Unsigned.Int_comp.Eq.c_op_0  ((ucompare x y) = 0)
+proved   proved   proved    R R -  CompareRecovery.Naked_nativeint.Unsigned.Int_comp.Ge_Signed.0_op_c  (0 >= (ucompare x y))
+proved   proved   proved    R R -  CompareRecovery.Naked_nativeint.Unsigned.Int_comp.Ge_Signed.c_op_0  ((ucompare x y) >= 0)
+proved   proved   proved    R R -  CompareRecovery.Naked_nativeint.Unsigned.Int_comp.Ge_Unsigned.0_op_c  (0 >=u (ucompare x y))
+proved   proved   proved    R R -  CompareRecovery.Naked_nativeint.Unsigned.Int_comp.Gt_Signed.0_op_c  (0 > (ucompare x y))
+proved   proved   proved    R R -  CompareRecovery.Naked_nativeint.Unsigned.Int_comp.Gt_Signed.c_op_0  ((ucompare x y) > 0)
+proved   proved   proved    R R -  CompareRecovery.Naked_nativeint.Unsigned.Int_comp.Gt_Unsigned.c_op_0  ((ucompare x y) >u 0)
+proved   proved   proved    R R -  CompareRecovery.Naked_nativeint.Unsigned.Int_comp.Le_Signed.0_op_c  (0 <= (ucompare x y))
+proved   proved   proved    R R -  CompareRecovery.Naked_nativeint.Unsigned.Int_comp.Le_Signed.c_op_0  ((ucompare x y) <= 0)
+proved   proved   proved    R R -  CompareRecovery.Naked_nativeint.Unsigned.Int_comp.Le_Unsigned.c_op_0  ((ucompare x y) <=u 0)
+proved   proved   proved    R R -  CompareRecovery.Naked_nativeint.Unsigned.Int_comp.Lt_Signed.0_op_c  (0 < (ucompare x y))
+proved   proved   proved    R R -  CompareRecovery.Naked_nativeint.Unsigned.Int_comp.Lt_Signed.c_op_0  ((ucompare x y) < 0)
+proved   proved   proved    R R -  CompareRecovery.Naked_nativeint.Unsigned.Int_comp.Lt_Unsigned.0_op_c  (0 <u (ucompare x y))
+proved   proved   proved    R R -  CompareRecovery.Naked_nativeint.Unsigned.Int_comp.Neq.0_op_c  (0 <> (ucompare x y))
+proved   proved   proved    R R -  CompareRecovery.Naked_nativeint.Unsigned.Int_comp.Neq.c_op_0  ((ucompare x y) <> 0)
+proved   proved   proved    R R -  CompareRecovery.Naked_nativeint.Unsigned.Phys_equal.Eq.0_op_c  (0 == (ucompare x y))
+proved   proved   proved    R R -  CompareRecovery.Naked_nativeint.Unsigned.Phys_equal.Eq.c_op_0  ((ucompare x y) == 0)
+proved   proved   proved    R R -  CompareRecovery.Naked_nativeint.Unsigned.Phys_equal.Neq.0_op_c  (0 != (ucompare x y))
+proved   proved   proved    R R -  CompareRecovery.Naked_nativeint.Unsigned.Phys_equal.Neq.c_op_0  ((ucompare x y) != 0)
+proved   proved   proved    R R -  CompareRecovery.Tagged_immediate.Signed.Int_comp.Eq.0_op_c  (0 = (compare x y))
+proved   proved   proved    R R -  CompareRecovery.Tagged_immediate.Signed.Int_comp.Eq.c_op_0  ((compare x y) = 0)
+proved   proved   proved    R R -  CompareRecovery.Tagged_immediate.Signed.Int_comp.Ge_Signed.0_op_c  (0 >= (compare x y))
+proved   proved   proved    R R -  CompareRecovery.Tagged_immediate.Signed.Int_comp.Ge_Signed.c_op_0  ((compare x y) >= 0)
+proved   proved   proved    R R -  CompareRecovery.Tagged_immediate.Signed.Int_comp.Ge_Unsigned.0_op_c  (0 >=u (compare x y))
+proved   proved   proved    R R -  CompareRecovery.Tagged_immediate.Signed.Int_comp.Gt_Signed.0_op_c  (0 > (compare x y))
+proved   proved   proved    R R -  CompareRecovery.Tagged_immediate.Signed.Int_comp.Gt_Signed.c_op_0  ((compare x y) > 0)
+proved   proved   proved    R R -  CompareRecovery.Tagged_immediate.Signed.Int_comp.Gt_Unsigned.c_op_0  ((compare x y) >u 0)
+proved   proved   proved    R R -  CompareRecovery.Tagged_immediate.Signed.Int_comp.Le_Signed.0_op_c  (0 <= (compare x y))
+proved   proved   proved    R R -  CompareRecovery.Tagged_immediate.Signed.Int_comp.Le_Signed.c_op_0  ((compare x y) <= 0)
+proved   proved   proved    R R -  CompareRecovery.Tagged_immediate.Signed.Int_comp.Le_Unsigned.c_op_0  ((compare x y) <=u 0)
+proved   proved   proved    R R -  CompareRecovery.Tagged_immediate.Signed.Int_comp.Lt_Signed.0_op_c  (0 < (compare x y))
+proved   proved   proved    R R -  CompareRecovery.Tagged_immediate.Signed.Int_comp.Lt_Signed.c_op_0  ((compare x y) < 0)
+proved   proved   proved    R R -  CompareRecovery.Tagged_immediate.Signed.Int_comp.Lt_Unsigned.0_op_c  (0 <u (compare x y))
+proved   proved   proved    R R -  CompareRecovery.Tagged_immediate.Signed.Int_comp.Neq.0_op_c  (0 <> (compare x y))
+proved   proved   proved    R R -  CompareRecovery.Tagged_immediate.Signed.Int_comp.Neq.c_op_0  ((compare x y) <> 0)
+proved   proved   proved    R R -  CompareRecovery.Tagged_immediate.Signed.Phys_equal.Eq.0_op_c  (0 == (compare x y))
+proved   proved   proved    R R -  CompareRecovery.Tagged_immediate.Signed.Phys_equal.Eq.c_op_0  ((compare x y) == 0)
+proved   proved   proved    R R -  CompareRecovery.Tagged_immediate.Signed.Phys_equal.Neq.0_op_c  (0 != (compare x y))
+proved   proved   proved    R R -  CompareRecovery.Tagged_immediate.Signed.Phys_equal.Neq.c_op_0  ((compare x y) != 0)
+proved   proved   proved    R R -  CompareRecovery.Tagged_immediate.Unsigned.Int_comp.Eq.0_op_c  (0 = (ucompare x y))
+proved   proved   proved    R R -  CompareRecovery.Tagged_immediate.Unsigned.Int_comp.Eq.c_op_0  ((ucompare x y) = 0)
+proved   proved   proved    R R -  CompareRecovery.Tagged_immediate.Unsigned.Int_comp.Ge_Signed.0_op_c  (0 >= (ucompare x y))
+proved   proved   proved    R R -  CompareRecovery.Tagged_immediate.Unsigned.Int_comp.Ge_Signed.c_op_0  ((ucompare x y) >= 0)
+proved   proved   proved    R R -  CompareRecovery.Tagged_immediate.Unsigned.Int_comp.Ge_Unsigned.0_op_c  (0 >=u (ucompare x y))
+proved   proved   proved    R R -  CompareRecovery.Tagged_immediate.Unsigned.Int_comp.Gt_Signed.0_op_c  (0 > (ucompare x y))
+proved   proved   proved    R R -  CompareRecovery.Tagged_immediate.Unsigned.Int_comp.Gt_Signed.c_op_0  ((ucompare x y) > 0)
+proved   proved   proved    R R -  CompareRecovery.Tagged_immediate.Unsigned.Int_comp.Gt_Unsigned.c_op_0  ((ucompare x y) >u 0)
+proved   proved   proved    R R -  CompareRecovery.Tagged_immediate.Unsigned.Int_comp.Le_Signed.0_op_c  (0 <= (ucompare x y))
+proved   proved   proved    R R -  CompareRecovery.Tagged_immediate.Unsigned.Int_comp.Le_Signed.c_op_0  ((ucompare x y) <= 0)
+proved   proved   proved    R R -  CompareRecovery.Tagged_immediate.Unsigned.Int_comp.Le_Unsigned.c_op_0  ((ucompare x y) <=u 0)
+proved   proved   proved    R R -  CompareRecovery.Tagged_immediate.Unsigned.Int_comp.Lt_Signed.0_op_c  (0 < (ucompare x y))
+proved   proved   proved    R R -  CompareRecovery.Tagged_immediate.Unsigned.Int_comp.Lt_Signed.c_op_0  ((ucompare x y) < 0)
+proved   proved   proved    R R -  CompareRecovery.Tagged_immediate.Unsigned.Int_comp.Lt_Unsigned.0_op_c  (0 <u (ucompare x y))
+proved   proved   proved    R R -  CompareRecovery.Tagged_immediate.Unsigned.Int_comp.Neq.0_op_c  (0 <> (ucompare x y))
+proved   proved   proved    R R -  CompareRecovery.Tagged_immediate.Unsigned.Int_comp.Neq.c_op_0  ((ucompare x y) <> 0)
+proved   proved   proved    R R -  CompareRecovery.Tagged_immediate.Unsigned.Phys_equal.Eq.0_op_c  (0 == (ucompare x y))
+proved   proved   proved    R R -  CompareRecovery.Tagged_immediate.Unsigned.Phys_equal.Eq.c_op_0  ((ucompare x y) == 0)
+proved   proved   proved    R R -  CompareRecovery.Tagged_immediate.Unsigned.Phys_equal.Neq.0_op_c  (0 != (ucompare x y))
+proved   proved   proved    R R -  CompareRecovery.Tagged_immediate.Unsigned.Phys_equal.Neq.c_op_0  ((ucompare x y) != 0)
+proved   proved   proved    R R -  FloatComp.Float32.Eq.lhs_known.nan  (nan =. x)
+proved   proved   proved    R R -  FloatComp.Float32.Eq.rhs_known.nan  (x =. nan)
+proved   proved   proved    R R -  FloatComp.Float32.Ge.lhs_known.nan  (nan >=. x)
+proved   proved   proved    R R -  FloatComp.Float32.Ge.rhs_known.nan  (x >=. nan)
+proved   proved   proved    R R -  FloatComp.Float32.Gt.lhs_known.nan  (nan >. x)
+proved   proved   proved    R R -  FloatComp.Float32.Gt.rhs_known.nan  (x >. nan)
+proved   proved   proved    R R -  FloatComp.Float32.Le.lhs_known.nan  (nan <=. x)
+proved   proved   proved    R R -  FloatComp.Float32.Le.rhs_known.nan  (x <=. nan)
+proved   proved   proved    R R -  FloatComp.Float32.Lt.lhs_known.nan  (nan <. x)
+proved   proved   proved    R R -  FloatComp.Float32.Lt.rhs_known.nan  (x <. nan)
+proved   proved   excluded  R R -  FloatComp.Float32.Neq.lhs_known.nan  (nan <>. x)
+    -Oclassic: excluded: Float_comp Neq exists only through Simplify_extcall's specialisation of caml_notequal, which -Oclassic does not run (the Cmm calls it)
+proved   proved   excluded  R R -  FloatComp.Float32.Neq.rhs_known.nan  (x <>. nan)
+    -Oclassic: excluded: Float_comp Neq exists only through Simplify_extcall's specialisation of caml_notequal, which -Oclassic does not run (the Cmm calls it)
+proved   proved   proved    R R -  FloatComp.Float64.Eq.lhs_known.nan  (nan =. x)
+proved   proved   proved    R R -  FloatComp.Float64.Eq.rhs_known.nan  (x =. nan)
+proved   proved   proved    R R -  FloatComp.Float64.Ge.lhs_known.nan  (nan >=. x)
+proved   proved   proved    R R -  FloatComp.Float64.Ge.rhs_known.nan  (x >=. nan)
+proved   proved   proved    R R -  FloatComp.Float64.Gt.lhs_known.nan  (nan >. x)
+proved   proved   proved    R R -  FloatComp.Float64.Gt.rhs_known.nan  (x >. nan)
+proved   proved   proved    R R -  FloatComp.Float64.Le.lhs_known.nan  (nan <=. x)
+proved   proved   proved    R R -  FloatComp.Float64.Le.rhs_known.nan  (x <=. nan)
+proved   proved   proved    R R -  FloatComp.Float64.Lt.lhs_known.nan  (nan <. x)
+proved   proved   proved    R R -  FloatComp.Float64.Lt.rhs_known.nan  (x <. nan)
+proved   proved   excluded  R R -  FloatComp.Float64.Neq.lhs_known.nan  (nan <>. x)
+    -Oclassic: excluded: Float_comp Neq exists only through Simplify_extcall's specialisation of caml_notequal, which -Oclassic does not run (the Cmm calls it)
+proved   proved   excluded  R R -  FloatComp.Float64.Neq.rhs_known.nan  (x <>. nan)
+    -Oclassic: excluded: Float_comp Neq exists only through Simplify_extcall's specialisation of caml_notequal, which -Oclassic does not run (the Cmm calls it)
+proved   proved   proved    R R -  IntArith.Naked_immediate.Add.lhs_known.zero  (0 + x)
+proved   proved   proved    R R -  IntArith.Naked_immediate.Add.rhs_known.zero  (x + 0)
+proved   proved   proved    R R -  IntArith.Naked_immediate.And.lhs_known.minus_one  (-1 land x)
+proved   proved   proved    R R -  IntArith.Naked_immediate.And.lhs_known.zero  (0 land x)
+proved   proved   proved    R R -  IntArith.Naked_immediate.And.rhs_known.minus_one  (x land -1)
+proved   proved   proved    R R -  IntArith.Naked_immediate.And.rhs_known.zero  (x land 0)
+proved   proved   proved    R R -  IntArith.Naked_immediate.Div_Signed.rhs_known.minus_one  (x / -1)
+proved   proved   proved    R R -  IntArith.Naked_immediate.Div_Signed.rhs_known.one  (x / 1)
+proved   proved   proved    R R -  IntArith.Naked_immediate.Div_Unsigned.rhs_known.one  (x /u 1)
+proved   proved   proved    R R -  IntArith.Naked_immediate.Mod_Signed.rhs_known.minus_one  (x mod -1)
+proved   proved   proved    R R -  IntArith.Naked_immediate.Mod_Signed.rhs_known.one  (x mod 1)
+proved   proved   proved    R R -  IntArith.Naked_immediate.Mod_Unsigned.rhs_known.one  (x modu 1)
+proved   proved   proved    R R -  IntArith.Naked_immediate.Mul.lhs_known.minus_one  (-1 * x)
+proved   proved   proved    R R -  IntArith.Naked_immediate.Mul.lhs_known.one  (1 * x)
+proved   proved   proved    R R -  IntArith.Naked_immediate.Mul.lhs_known.zero  (0 * x)
+proved   proved   proved    R R -  IntArith.Naked_immediate.Mul.rhs_known.minus_one  (x * -1)
+proved   proved   proved    R R -  IntArith.Naked_immediate.Mul.rhs_known.one  (x * 1)
+proved   proved   proved    R R -  IntArith.Naked_immediate.Mul.rhs_known.zero  (x * 0)
+proved   proved   proved    R R -  IntArith.Naked_immediate.Or.lhs_known.minus_one  (-1 lor x)
+proved   proved   proved    R R -  IntArith.Naked_immediate.Or.lhs_known.zero  (0 lor x)
+proved   proved   proved    R R -  IntArith.Naked_immediate.Or.rhs_known.minus_one  (x lor -1)
+proved   proved   proved    R R -  IntArith.Naked_immediate.Or.rhs_known.zero  (x lor 0)
+proved   proved   proved    - - -  IntArith.Naked_immediate.Sub.lhs_known.zero  (0 - x)
+proved   proved   proved    R R -  IntArith.Naked_immediate.Sub.rhs_known.zero  (x - 0)
+proved   proved   proved    R R -  IntArith.Naked_immediate.Xor.lhs_known.minus_one  (-1 lxor x)
+proved   proved   proved    R R -  IntArith.Naked_immediate.Xor.lhs_known.zero  (0 lxor x)
+proved   proved   proved    R R -  IntArith.Naked_immediate.Xor.rhs_known.minus_one  (x lxor -1)
+proved   proved   proved    R R -  IntArith.Naked_immediate.Xor.rhs_known.zero  (x lxor 0)
+proved   proved   proved    R R -  IntArith.Naked_int16.Add.lhs_known.zero  (0 + x)
+proved   proved   proved    R R -  IntArith.Naked_int16.Add.rhs_known.zero  (x + 0)
+proved   proved   proved    R R -  IntArith.Naked_int16.And.lhs_known.minus_one  (-1 land x)
+proved   proved   proved    R R -  IntArith.Naked_int16.And.lhs_known.zero  (0 land x)
+proved   proved   proved    R R -  IntArith.Naked_int16.And.rhs_known.minus_one  (x land -1)
+proved   proved   proved    R R -  IntArith.Naked_int16.And.rhs_known.zero  (x land 0)
+proved   proved   proved    R R -  IntArith.Naked_int16.Div_Signed.rhs_known.minus_one  (x / -1)
+proved   proved   proved    R R -  IntArith.Naked_int16.Div_Signed.rhs_known.one  (x / 1)
+proved   proved   proved    R R -  IntArith.Naked_int16.Div_Unsigned.rhs_known.one  (x /u 1)
+proved   proved   proved    R R -  IntArith.Naked_int16.Mod_Signed.rhs_known.minus_one  (x mod -1)
+proved   proved   proved    R R -  IntArith.Naked_int16.Mod_Signed.rhs_known.one  (x mod 1)
+proved   proved   proved    R R -  IntArith.Naked_int16.Mod_Unsigned.rhs_known.one  (x modu 1)
+proved   proved   proved    R R -  IntArith.Naked_int16.Mul.lhs_known.minus_one  (-1 * x)
+proved   proved   proved    R R -  IntArith.Naked_int16.Mul.lhs_known.one  (1 * x)
+proved   proved   proved    R R -  IntArith.Naked_int16.Mul.lhs_known.zero  (0 * x)
+proved   proved   proved    R R -  IntArith.Naked_int16.Mul.rhs_known.minus_one  (x * -1)
+proved   proved   proved    R R -  IntArith.Naked_int16.Mul.rhs_known.one  (x * 1)
+proved   proved   proved    R R -  IntArith.Naked_int16.Mul.rhs_known.zero  (x * 0)
+proved   proved   proved    R R -  IntArith.Naked_int16.Or.lhs_known.minus_one  (-1 lor x)
+proved   proved   proved    R R -  IntArith.Naked_int16.Or.lhs_known.zero  (0 lor x)
+proved   proved   proved    R R -  IntArith.Naked_int16.Or.rhs_known.minus_one  (x lor -1)
+proved   proved   proved    R R -  IntArith.Naked_int16.Or.rhs_known.zero  (x lor 0)
+proved   proved   proved    - - -  IntArith.Naked_int16.Sub.lhs_known.zero  (0 - x)
+proved   proved   proved    R R -  IntArith.Naked_int16.Sub.rhs_known.zero  (x - 0)
+proved   proved   proved    R R -  IntArith.Naked_int16.Xor.lhs_known.minus_one  (-1 lxor x)
+proved   proved   proved    R R -  IntArith.Naked_int16.Xor.lhs_known.zero  (0 lxor x)
+proved   proved   proved    R R -  IntArith.Naked_int16.Xor.rhs_known.minus_one  (x lxor -1)
+proved   proved   proved    R R -  IntArith.Naked_int16.Xor.rhs_known.zero  (x lxor 0)
+proved   proved   proved    R R -  IntArith.Naked_int32.Add.lhs_known.zero  (0 + x)
+proved   proved   proved    R R -  IntArith.Naked_int32.Add.rhs_known.zero  (x + 0)
+proved   proved   proved    R R -  IntArith.Naked_int32.And.lhs_known.minus_one  (-1 land x)
+proved   proved   proved    R R -  IntArith.Naked_int32.And.lhs_known.zero  (0 land x)
+proved   proved   proved    R R -  IntArith.Naked_int32.And.rhs_known.minus_one  (x land -1)
+proved   proved   proved    R R -  IntArith.Naked_int32.And.rhs_known.zero  (x land 0)
+proved   proved   proved    R R -  IntArith.Naked_int32.Div_Signed.rhs_known.minus_one  (x / -1)
+proved   proved   proved    R R -  IntArith.Naked_int32.Div_Signed.rhs_known.one  (x / 1)
+proved   proved   proved    R R -  IntArith.Naked_int32.Div_Unsigned.rhs_known.one  (x /u 1)
+proved   proved   proved    R R -  IntArith.Naked_int32.Mod_Signed.rhs_known.minus_one  (x mod -1)
+proved   proved   proved    R R -  IntArith.Naked_int32.Mod_Signed.rhs_known.one  (x mod 1)
+proved   proved   proved    R R -  IntArith.Naked_int32.Mod_Unsigned.rhs_known.one  (x modu 1)
+proved   proved   proved    R R -  IntArith.Naked_int32.Mul.lhs_known.minus_one  (-1 * x)
+proved   proved   proved    R R -  IntArith.Naked_int32.Mul.lhs_known.one  (1 * x)
+proved   proved   proved    R R -  IntArith.Naked_int32.Mul.lhs_known.zero  (0 * x)
+proved   proved   proved    R R -  IntArith.Naked_int32.Mul.rhs_known.minus_one  (x * -1)
+proved   proved   proved    R R -  IntArith.Naked_int32.Mul.rhs_known.one  (x * 1)
+proved   proved   proved    R R -  IntArith.Naked_int32.Mul.rhs_known.zero  (x * 0)
+proved   proved   proved    R R -  IntArith.Naked_int32.Or.lhs_known.minus_one  (-1 lor x)
+proved   proved   proved    R R -  IntArith.Naked_int32.Or.lhs_known.zero  (0 lor x)
+proved   proved   proved    R R -  IntArith.Naked_int32.Or.rhs_known.minus_one  (x lor -1)
+proved   proved   proved    R R -  IntArith.Naked_int32.Or.rhs_known.zero  (x lor 0)
+proved   proved   proved    - - -  IntArith.Naked_int32.Sub.lhs_known.zero  (0 - x)
+proved   proved   proved    R R -  IntArith.Naked_int32.Sub.rhs_known.zero  (x - 0)
+proved   proved   proved    R R -  IntArith.Naked_int32.Xor.lhs_known.minus_one  (-1 lxor x)
+proved   proved   proved    R R -  IntArith.Naked_int32.Xor.lhs_known.zero  (0 lxor x)
+proved   proved   proved    R R -  IntArith.Naked_int32.Xor.rhs_known.minus_one  (x lxor -1)
+proved   proved   proved    R R -  IntArith.Naked_int32.Xor.rhs_known.zero  (x lxor 0)
+proved   proved   proved    R R -  IntArith.Naked_int64.Add.lhs_known.zero  (0 + x)
+proved   proved   proved    R R -  IntArith.Naked_int64.Add.rhs_known.zero  (x + 0)
+proved   proved   proved    R R -  IntArith.Naked_int64.And.lhs_known.minus_one  (-1 land x)
+proved   proved   proved    R R -  IntArith.Naked_int64.And.lhs_known.zero  (0 land x)
+proved   proved   proved    R R -  IntArith.Naked_int64.And.rhs_known.minus_one  (x land -1)
+proved   proved   proved    R R -  IntArith.Naked_int64.And.rhs_known.zero  (x land 0)
+proved   proved   proved    R R -  IntArith.Naked_int64.Div_Signed.rhs_known.minus_one  (x / -1)
+proved   proved   proved    R R -  IntArith.Naked_int64.Div_Signed.rhs_known.one  (x / 1)
+proved   proved   proved    R R -  IntArith.Naked_int64.Div_Unsigned.rhs_known.one  (x /u 1)
+proved   proved   proved    R R -  IntArith.Naked_int64.Mod_Signed.rhs_known.minus_one  (x mod -1)
+proved   proved   proved    R R -  IntArith.Naked_int64.Mod_Signed.rhs_known.one  (x mod 1)
+proved   proved   proved    R R -  IntArith.Naked_int64.Mod_Unsigned.rhs_known.one  (x modu 1)
+proved   proved   proved    R R -  IntArith.Naked_int64.Mul.lhs_known.minus_one  (-1 * x)
+proved   proved   proved    R R -  IntArith.Naked_int64.Mul.lhs_known.one  (1 * x)
+proved   proved   proved    R R -  IntArith.Naked_int64.Mul.lhs_known.zero  (0 * x)
+proved   proved   proved    R R -  IntArith.Naked_int64.Mul.rhs_known.minus_one  (x * -1)
+proved   proved   proved    R R -  IntArith.Naked_int64.Mul.rhs_known.one  (x * 1)
+proved   proved   proved    R R -  IntArith.Naked_int64.Mul.rhs_known.zero  (x * 0)
+proved   proved   proved    R R -  IntArith.Naked_int64.Or.lhs_known.minus_one  (-1 lor x)
+proved   proved   proved    R R -  IntArith.Naked_int64.Or.lhs_known.zero  (0 lor x)
+proved   proved   proved    R R -  IntArith.Naked_int64.Or.rhs_known.minus_one  (x lor -1)
+proved   proved   proved    R R -  IntArith.Naked_int64.Or.rhs_known.zero  (x lor 0)
+proved   proved   proved    - - -  IntArith.Naked_int64.Sub.lhs_known.zero  (0 - x)
+proved   proved   proved    R R -  IntArith.Naked_int64.Sub.rhs_known.zero  (x - 0)
+proved   proved   proved    R R -  IntArith.Naked_int64.Xor.lhs_known.minus_one  (-1 lxor x)
+proved   proved   proved    R R -  IntArith.Naked_int64.Xor.lhs_known.zero  (0 lxor x)
+proved   proved   proved    R R -  IntArith.Naked_int64.Xor.rhs_known.minus_one  (x lxor -1)
+proved   proved   proved    R R -  IntArith.Naked_int64.Xor.rhs_known.zero  (x lxor 0)
+proved   proved   proved    R R -  IntArith.Naked_int8.Add.lhs_known.zero  (0 + x)
+proved   proved   proved    R R -  IntArith.Naked_int8.Add.rhs_known.zero  (x + 0)
+proved   proved   proved    R R -  IntArith.Naked_int8.And.lhs_known.minus_one  (-1 land x)
+proved   proved   proved    R R -  IntArith.Naked_int8.And.lhs_known.zero  (0 land x)
+proved   proved   proved    R R -  IntArith.Naked_int8.And.rhs_known.minus_one  (x land -1)
+proved   proved   proved    R R -  IntArith.Naked_int8.And.rhs_known.zero  (x land 0)
+proved   proved   proved    R R -  IntArith.Naked_int8.Div_Signed.rhs_known.minus_one  (x / -1)
+proved   proved   proved    R R -  IntArith.Naked_int8.Div_Signed.rhs_known.one  (x / 1)
+proved   proved   proved    R R -  IntArith.Naked_int8.Div_Unsigned.rhs_known.one  (x /u 1)
+proved   proved   proved    R R -  IntArith.Naked_int8.Mod_Signed.rhs_known.minus_one  (x mod -1)
+proved   proved   proved    R R -  IntArith.Naked_int8.Mod_Signed.rhs_known.one  (x mod 1)
+proved   proved   proved    R R -  IntArith.Naked_int8.Mod_Unsigned.rhs_known.one  (x modu 1)
+proved   proved   proved    R R -  IntArith.Naked_int8.Mul.lhs_known.minus_one  (-1 * x)
+proved   proved   proved    R R -  IntArith.Naked_int8.Mul.lhs_known.one  (1 * x)
+proved   proved   proved    R R -  IntArith.Naked_int8.Mul.lhs_known.zero  (0 * x)
+proved   proved   proved    R R -  IntArith.Naked_int8.Mul.rhs_known.minus_one  (x * -1)
+proved   proved   proved    R R -  IntArith.Naked_int8.Mul.rhs_known.one  (x * 1)
+proved   proved   proved    R R -  IntArith.Naked_int8.Mul.rhs_known.zero  (x * 0)
+proved   proved   proved    R R -  IntArith.Naked_int8.Or.lhs_known.minus_one  (-1 lor x)
+proved   proved   proved    R R -  IntArith.Naked_int8.Or.lhs_known.zero  (0 lor x)
+proved   proved   proved    R R -  IntArith.Naked_int8.Or.rhs_known.minus_one  (x lor -1)
+proved   proved   proved    R R -  IntArith.Naked_int8.Or.rhs_known.zero  (x lor 0)
+proved   proved   proved    - - -  IntArith.Naked_int8.Sub.lhs_known.zero  (0 - x)
+proved   proved   proved    R R -  IntArith.Naked_int8.Sub.rhs_known.zero  (x - 0)
+proved   proved   proved    R R -  IntArith.Naked_int8.Xor.lhs_known.minus_one  (-1 lxor x)
+proved   proved   proved    R R -  IntArith.Naked_int8.Xor.lhs_known.zero  (0 lxor x)
+proved   proved   proved    R R -  IntArith.Naked_int8.Xor.rhs_known.minus_one  (x lxor -1)
+proved   proved   proved    R R -  IntArith.Naked_int8.Xor.rhs_known.zero  (x lxor 0)
+proved   proved   proved    R R -  IntArith.Naked_nativeint.Add.lhs_known.zero  (0 + x)
+proved   proved   proved    R R -  IntArith.Naked_nativeint.Add.rhs_known.zero  (x + 0)
+proved   proved   proved    R R -  IntArith.Naked_nativeint.And.lhs_known.minus_one  (-1 land x)
+proved   proved   proved    R R -  IntArith.Naked_nativeint.And.lhs_known.zero  (0 land x)
+proved   proved   proved    R R -  IntArith.Naked_nativeint.And.rhs_known.minus_one  (x land -1)
+proved   proved   proved    R R -  IntArith.Naked_nativeint.And.rhs_known.zero  (x land 0)
+proved   proved   proved    R R -  IntArith.Naked_nativeint.Div_Signed.rhs_known.minus_one  (x / -1)
+proved   proved   proved    R R -  IntArith.Naked_nativeint.Div_Signed.rhs_known.one  (x / 1)
+proved   proved   proved    R R -  IntArith.Naked_nativeint.Div_Unsigned.rhs_known.one  (x /u 1)
+proved   proved   proved    R R -  IntArith.Naked_nativeint.Mod_Signed.rhs_known.minus_one  (x mod -1)
+proved   proved   proved    R R -  IntArith.Naked_nativeint.Mod_Signed.rhs_known.one  (x mod 1)
+proved   proved   proved    R R -  IntArith.Naked_nativeint.Mod_Unsigned.rhs_known.one  (x modu 1)
+proved   proved   proved    R R -  IntArith.Naked_nativeint.Mul.lhs_known.minus_one  (-1 * x)
+proved   proved   proved    R R -  IntArith.Naked_nativeint.Mul.lhs_known.one  (1 * x)
+proved   proved   proved    R R -  IntArith.Naked_nativeint.Mul.lhs_known.zero  (0 * x)
+proved   proved   proved    R R -  IntArith.Naked_nativeint.Mul.rhs_known.minus_one  (x * -1)
+proved   proved   proved    R R -  IntArith.Naked_nativeint.Mul.rhs_known.one  (x * 1)
+proved   proved   proved    R R -  IntArith.Naked_nativeint.Mul.rhs_known.zero  (x * 0)
+proved   proved   proved    R R -  IntArith.Naked_nativeint.Or.lhs_known.minus_one  (-1 lor x)
+proved   proved   proved    R R -  IntArith.Naked_nativeint.Or.lhs_known.zero  (0 lor x)
+proved   proved   proved    R R -  IntArith.Naked_nativeint.Or.rhs_known.minus_one  (x lor -1)
+proved   proved   proved    R R -  IntArith.Naked_nativeint.Or.rhs_known.zero  (x lor 0)
+proved   proved   proved    - - -  IntArith.Naked_nativeint.Sub.lhs_known.zero  (0 - x)
+proved   proved   proved    R R -  IntArith.Naked_nativeint.Sub.rhs_known.zero  (x - 0)
+proved   proved   proved    R R -  IntArith.Naked_nativeint.Xor.lhs_known.minus_one  (-1 lxor x)
+proved   proved   proved    R R -  IntArith.Naked_nativeint.Xor.lhs_known.zero  (0 lxor x)
+proved   proved   proved    R R -  IntArith.Naked_nativeint.Xor.rhs_known.minus_one  (x lxor -1)
+proved   proved   proved    R R -  IntArith.Naked_nativeint.Xor.rhs_known.zero  (x lxor 0)
+proved   proved   proved    R R -  IntArith.Tagged_immediate.Add.lhs_known.zero  (0 + x)
+proved   proved   proved    R R -  IntArith.Tagged_immediate.Add.rhs_known.zero  (x + 0)
+proved   proved   proved    R R -  IntArith.Tagged_immediate.And.lhs_known.minus_one  (-1 land x)
+proved   proved   proved    R R -  IntArith.Tagged_immediate.And.lhs_known.zero  (0 land x)
+proved   proved   proved    R R -  IntArith.Tagged_immediate.And.rhs_known.minus_one  (x land -1)
+proved   proved   proved    R R -  IntArith.Tagged_immediate.And.rhs_known.zero  (x land 0)
+proved   proved   proved    R R -  IntArith.Tagged_immediate.Div_Signed.rhs_known.minus_one  (x / -1)
+proved   proved   proved    R R -  IntArith.Tagged_immediate.Div_Signed.rhs_known.one  (x / 1)
+proved   proved   proved    R R -  IntArith.Tagged_immediate.Div_Unsigned.rhs_known.one  (x /u 1)
+proved   proved   proved    R R -  IntArith.Tagged_immediate.Mod_Signed.rhs_known.minus_one  (x mod -1)
+proved   proved   proved    R R -  IntArith.Tagged_immediate.Mod_Signed.rhs_known.one  (x mod 1)
+proved   proved   proved    R R -  IntArith.Tagged_immediate.Mod_Unsigned.rhs_known.one  (x modu 1)
+proved   proved   proved    R R -  IntArith.Tagged_immediate.Mul.lhs_known.minus_one  (-1 * x)
+proved   proved   proved    R R -  IntArith.Tagged_immediate.Mul.lhs_known.one  (1 * x)
+proved   proved   proved    R R -  IntArith.Tagged_immediate.Mul.lhs_known.zero  (0 * x)
+proved   proved   proved    R R -  IntArith.Tagged_immediate.Mul.rhs_known.minus_one  (x * -1)
+proved   proved   proved    R R -  IntArith.Tagged_immediate.Mul.rhs_known.one  (x * 1)
+proved   proved   proved    R R -  IntArith.Tagged_immediate.Mul.rhs_known.zero  (x * 0)
+proved   proved   proved    R R -  IntArith.Tagged_immediate.Or.lhs_known.minus_one  (-1 lor x)
+proved   proved   proved    R R -  IntArith.Tagged_immediate.Or.lhs_known.zero  (0 lor x)
+proved   proved   proved    R R -  IntArith.Tagged_immediate.Or.rhs_known.minus_one  (x lor -1)
+proved   proved   proved    R R -  IntArith.Tagged_immediate.Or.rhs_known.zero  (x lor 0)
+proved   proved   proved    - - -  IntArith.Tagged_immediate.Sub.lhs_known.zero  (0 - x)
+proved   proved   proved    R R -  IntArith.Tagged_immediate.Sub.rhs_known.zero  (x - 0)
+proved   proved   proved    R R -  IntArith.Tagged_immediate.Xor.lhs_known.minus_one  (-1 lxor x)
+proved   proved   proved    R R -  IntArith.Tagged_immediate.Xor.lhs_known.zero  (0 lxor x)
+proved   proved   proved    R R -  IntArith.Tagged_immediate.Xor.rhs_known.minus_one  (x lxor -1)
+proved   proved   proved    R R -  IntArith.Tagged_immediate.Xor.rhs_known.zero  (x lxor 0)
+proved   proved   proved    R R -  IntShift.Naked_immediate.Asr.lhs_known.minus_one  (-1 asr x)
+proved   proved   proved    R R -  IntShift.Naked_immediate.Asr.lhs_known.zero  (0 asr x)
+proved   proved   proved    R R -  IntShift.Naked_immediate.Asr.rhs_known.zero  (x asr 0)
+proved   proved   proved    R R -  IntShift.Naked_immediate.Lsl.lhs_known.zero  (0 lsl x)
+proved   proved   proved    R R -  IntShift.Naked_immediate.Lsl.rhs_known.zero  (x lsl 0)
+proved   proved   proved    R R -  IntShift.Naked_immediate.Lsr.lhs_known.zero  (0 lsr x)
+proved   proved   proved    R R -  IntShift.Naked_immediate.Lsr.rhs_known.zero  (x lsr 0)
+proved   proved   proved    R R -  IntShift.Naked_int16.Asr.lhs_known.minus_one  (-1 asr x)
+proved   proved   proved    R R -  IntShift.Naked_int16.Asr.lhs_known.zero  (0 asr x)
+proved   proved   proved    R R -  IntShift.Naked_int16.Asr.rhs_known.zero  (x asr 0)
+proved   proved   proved    R R -  IntShift.Naked_int16.Lsl.lhs_known.zero  (0 lsl x)
+proved   proved   proved    R R -  IntShift.Naked_int16.Lsl.rhs_known.zero  (x lsl 0)
+proved   proved   proved    R R -  IntShift.Naked_int16.Lsr.lhs_known.zero  (0 lsr x)
+proved   proved   proved    R R -  IntShift.Naked_int16.Lsr.rhs_known.zero  (x lsr 0)
+proved   proved   proved    R R -  IntShift.Naked_int32.Asr.lhs_known.minus_one  (-1 asr x)
+proved   proved   proved    R R -  IntShift.Naked_int32.Asr.lhs_known.zero  (0 asr x)
+proved   proved   proved    R R -  IntShift.Naked_int32.Asr.rhs_known.zero  (x asr 0)
+proved   proved   proved    R R -  IntShift.Naked_int32.Lsl.lhs_known.zero  (0 lsl x)
+proved   proved   proved    R R -  IntShift.Naked_int32.Lsl.rhs_known.zero  (x lsl 0)
+proved   proved   proved    R R -  IntShift.Naked_int32.Lsr.lhs_known.zero  (0 lsr x)
+proved   proved   proved    R R -  IntShift.Naked_int32.Lsr.rhs_known.zero  (x lsr 0)
+proved   proved   proved    R R -  IntShift.Naked_int64.Asr.lhs_known.minus_one  (-1 asr x)
+proved   proved   proved    R R -  IntShift.Naked_int64.Asr.lhs_known.zero  (0 asr x)
+proved   proved   proved    R R -  IntShift.Naked_int64.Asr.rhs_known.zero  (x asr 0)
+proved   proved   proved    R R -  IntShift.Naked_int64.Lsl.lhs_known.zero  (0 lsl x)
+proved   proved   proved    R R -  IntShift.Naked_int64.Lsl.rhs_known.zero  (x lsl 0)
+proved   proved   proved    R R -  IntShift.Naked_int64.Lsr.lhs_known.zero  (0 lsr x)
+proved   proved   proved    R R -  IntShift.Naked_int64.Lsr.rhs_known.zero  (x lsr 0)
+proved   proved   proved    R R -  IntShift.Naked_int8.Asr.lhs_known.minus_one  (-1 asr x)
+proved   proved   proved    R R -  IntShift.Naked_int8.Asr.lhs_known.zero  (0 asr x)
+proved   proved   proved    R R -  IntShift.Naked_int8.Asr.rhs_known.zero  (x asr 0)
+proved   proved   proved    R R -  IntShift.Naked_int8.Lsl.lhs_known.zero  (0 lsl x)
+proved   proved   proved    R R -  IntShift.Naked_int8.Lsl.rhs_known.zero  (x lsl 0)
+proved   proved   proved    R R -  IntShift.Naked_int8.Lsr.lhs_known.zero  (0 lsr x)
+proved   proved   proved    R R -  IntShift.Naked_int8.Lsr.rhs_known.zero  (x lsr 0)
+proved   proved   proved    R R -  IntShift.Naked_nativeint.Asr.lhs_known.minus_one  (-1 asr x)
+proved   proved   proved    R R -  IntShift.Naked_nativeint.Asr.lhs_known.zero  (0 asr x)
+proved   proved   proved    R R -  IntShift.Naked_nativeint.Asr.rhs_known.zero  (x asr 0)
+proved   proved   proved    R R -  IntShift.Naked_nativeint.Lsl.lhs_known.zero  (0 lsl x)
+proved   proved   proved    R R -  IntShift.Naked_nativeint.Lsl.rhs_known.zero  (x lsl 0)
+proved   proved   proved    R R -  IntShift.Naked_nativeint.Lsr.lhs_known.zero  (0 lsr x)
+proved   proved   proved    R R -  IntShift.Naked_nativeint.Lsr.rhs_known.zero  (x lsr 0)
+proved   proved   proved    R R -  IntShift.Tagged_immediate.Asr.lhs_known.minus_one  (-1 asr x)
+proved   proved   proved    R R -  IntShift.Tagged_immediate.Asr.lhs_known.zero  (0 asr x)
+proved   proved   proved    R R -  IntShift.Tagged_immediate.Asr.rhs_known.zero  (x asr 0)
+proved   proved   proved    R R -  IntShift.Tagged_immediate.Lsl.lhs_known.zero  (0 lsl x)
+proved   proved   proved    R R -  IntShift.Tagged_immediate.Lsl.rhs_known.zero  (x lsl 0)
+proved   proved   proved    R R -  IntShift.Tagged_immediate.Lsr.lhs_known.zero  (0 lsr x)
+proved   proved   proved    R R -  IntShift.Tagged_immediate.Lsr.rhs_known.zero  (x lsr 0)
+proved   proved   proved    R R -  PhysEqual.Bool.Eq.lhs_known.false  (false == (x < y))
+proved   proved   proved    - - -  PhysEqual.Bool.Eq.lhs_known.false.bool_parameter  (false == x)
+proved   proved   proved    R R -  PhysEqual.Bool.Eq.lhs_known.true  (true == (x < y))
+proved   proved   proved    - - -  PhysEqual.Bool.Eq.lhs_known.true.bool_parameter  (true == x)
+proved   proved   proved    R R -  PhysEqual.Bool.Eq.rhs_known.false  ((x < y) == false)
+proved   proved   proved    - - -  PhysEqual.Bool.Eq.rhs_known.false.bool_parameter  (x == false)
+proved   proved   proved    R R -  PhysEqual.Bool.Eq.rhs_known.true  ((x < y) == true)
+proved   proved   proved    - - -  PhysEqual.Bool.Eq.rhs_known.true.bool_parameter  (x == true)
+proved   proved   proved    R R -  PhysEqual.Bool.Neq.lhs_known.false  (false != (x < y))
+proved   proved   proved    - - -  PhysEqual.Bool.Neq.lhs_known.false.bool_parameter  (false != x)
+proved   proved   proved    R R -  PhysEqual.Bool.Neq.lhs_known.true  (true != (x < y))
+proved   proved   proved    - - -  PhysEqual.Bool.Neq.lhs_known.true.bool_parameter  (true != x)
+proved   proved   proved    R R -  PhysEqual.Bool.Neq.rhs_known.false  ((x < y) != false)
+proved   proved   proved    - - -  PhysEqual.Bool.Neq.rhs_known.false.bool_parameter  (x != false)
+proved   proved   proved    R R -  PhysEqual.Bool.Neq.rhs_known.true  ((x < y) != true)
+proved   proved   proved    - - -  PhysEqual.Bool.Neq.rhs_known.true.bool_parameter  (x != true)
+excluded  IntArith.Naked_immediate.Div_Signed.rhs_known.zero  Invalid: division by a known zero (unreachable)
+excluded  IntArith.Naked_immediate.Div_Unsigned.rhs_known.zero  Invalid: division by a known zero (unreachable)
+excluded  IntArith.Naked_immediate.Mod_Signed.rhs_known.zero  Invalid: division by a known zero (unreachable)
+excluded  IntArith.Naked_immediate.Mod_Unsigned.rhs_known.zero  Invalid: division by a known zero (unreachable)
+excluded  IntArith.Naked_int16.Div_Signed.rhs_known.zero  Invalid: division by a known zero (unreachable)
+excluded  IntArith.Naked_int16.Div_Unsigned.rhs_known.zero  Invalid: division by a known zero (unreachable)
+excluded  IntArith.Naked_int16.Mod_Signed.rhs_known.zero  Invalid: division by a known zero (unreachable)
+excluded  IntArith.Naked_int16.Mod_Unsigned.rhs_known.zero  Invalid: division by a known zero (unreachable)
+excluded  IntArith.Naked_int32.Div_Signed.rhs_known.zero  Invalid: division by a known zero (unreachable)
+excluded  IntArith.Naked_int32.Div_Unsigned.rhs_known.zero  Invalid: division by a known zero (unreachable)
+excluded  IntArith.Naked_int32.Mod_Signed.rhs_known.zero  Invalid: division by a known zero (unreachable)
+excluded  IntArith.Naked_int32.Mod_Unsigned.rhs_known.zero  Invalid: division by a known zero (unreachable)
+excluded  IntArith.Naked_int64.Div_Signed.rhs_known.zero  Invalid: division by a known zero (unreachable)
+excluded  IntArith.Naked_int64.Div_Unsigned.rhs_known.zero  Invalid: division by a known zero (unreachable)
+excluded  IntArith.Naked_int64.Mod_Signed.rhs_known.zero  Invalid: division by a known zero (unreachable)
+excluded  IntArith.Naked_int64.Mod_Unsigned.rhs_known.zero  Invalid: division by a known zero (unreachable)
+excluded  IntArith.Naked_int8.Div_Signed.rhs_known.zero  Invalid: division by a known zero (unreachable)
+excluded  IntArith.Naked_int8.Div_Unsigned.rhs_known.zero  Invalid: division by a known zero (unreachable)
+excluded  IntArith.Naked_int8.Mod_Signed.rhs_known.zero  Invalid: division by a known zero (unreachable)
+excluded  IntArith.Naked_int8.Mod_Unsigned.rhs_known.zero  Invalid: division by a known zero (unreachable)
+excluded  IntArith.Naked_nativeint.Div_Signed.rhs_known.zero  Invalid: division by a known zero (unreachable)
+excluded  IntArith.Naked_nativeint.Div_Unsigned.rhs_known.zero  Invalid: division by a known zero (unreachable)
+excluded  IntArith.Naked_nativeint.Mod_Signed.rhs_known.zero  Invalid: division by a known zero (unreachable)
+excluded  IntArith.Naked_nativeint.Mod_Unsigned.rhs_known.zero  Invalid: division by a known zero (unreachable)
+excluded  IntArith.Tagged_immediate.Div_Signed.rhs_known.zero  Invalid: division by a known zero (unreachable)
+excluded  IntArith.Tagged_immediate.Div_Unsigned.rhs_known.zero  Invalid: division by a known zero (unreachable)
+excluded  IntArith.Tagged_immediate.Mod_Signed.rhs_known.zero  Invalid: division by a known zero (unreachable)
+excluded  IntArith.Tagged_immediate.Mod_Unsigned.rhs_known.zero  Invalid: division by a known zero (unreachable)
+excluded  NumConv.Naked_float.Naked_float.identity  src = dst conversion: no known operand
+excluded  NumConv.Naked_float32.Naked_float32.identity  src = dst conversion: no known operand
+excluded  NumConv.Naked_immediate.Naked_immediate.identity  src = dst conversion: no known operand
+excluded  NumConv.Naked_int16.Naked_int16.identity  src = dst conversion: no known operand
+excluded  NumConv.Naked_int32.Naked_int32.identity  src = dst conversion: no known operand
+excluded  NumConv.Naked_int64.Naked_int64.identity  src = dst conversion: no known operand
+excluded  NumConv.Naked_int8.Naked_int8.identity  src = dst conversion: no known operand
+excluded  NumConv.Naked_nativeint.Naked_nativeint.identity  src = dst conversion: no known operand
+excluded  NumConv.Tagged_immediate.Tagged_immediate.identity  src = dst conversion: no known operand
+## Const
+proved 105/105  Compare3 Naked_immediate Signed, constant lhs: 35 instances; 0 rewritten
+proved 105/105  Compare3 Naked_immediate Signed, constant rhs: 35 instances; 0 rewritten
+proved 105/105  Compare3 Naked_immediate Unsigned, constant lhs: 35 instances; 0 rewritten
+proved 105/105  Compare3 Naked_immediate Unsigned, constant rhs: 35 instances; 0 rewritten
+proved 105/105  Compare3 Naked_int16 Signed, constant lhs: 35 instances; 0 rewritten
+proved 105/105  Compare3 Naked_int16 Signed, constant rhs: 35 instances; 0 rewritten
+proved 105/105  Compare3 Naked_int16 Unsigned, constant lhs: 35 instances; 0 rewritten
+proved 105/105  Compare3 Naked_int16 Unsigned, constant rhs: 35 instances; 0 rewritten
+proved 105/105  Compare3 Naked_int32 Signed, constant lhs: 35 instances; 0 rewritten
+proved 105/105  Compare3 Naked_int32 Signed, constant rhs: 35 instances; 0 rewritten
+proved 105/105  Compare3 Naked_int32 Unsigned, constant lhs: 35 instances; 0 rewritten
+proved 105/105  Compare3 Naked_int32 Unsigned, constant rhs: 35 instances; 0 rewritten
+proved 105/105  Compare3 Naked_int64 Signed, constant lhs: 35 instances; 0 rewritten
+proved 105/105  Compare3 Naked_int64 Signed, constant rhs: 35 instances; 0 rewritten
+proved 105/105  Compare3 Naked_int64 Unsigned, constant lhs: 35 instances; 0 rewritten
+proved 105/105  Compare3 Naked_int64 Unsigned, constant rhs: 35 instances; 0 rewritten
+proved 99/99  Compare3 Naked_int8 Signed, constant lhs: 33 instances; 0 rewritten
+proved 99/99  Compare3 Naked_int8 Signed, constant rhs: 33 instances; 0 rewritten
+proved 99/99  Compare3 Naked_int8 Unsigned, constant lhs: 33 instances; 0 rewritten
+proved 99/99  Compare3 Naked_int8 Unsigned, constant rhs: 33 instances; 0 rewritten
+proved 105/105  Compare3 Naked_nativeint Signed, constant lhs: 35 instances; 0 rewritten
+proved 105/105  Compare3 Naked_nativeint Signed, constant rhs: 35 instances; 0 rewritten
+proved 105/105  Compare3 Naked_nativeint Unsigned, constant lhs: 35 instances; 0 rewritten
+proved 105/105  Compare3 Naked_nativeint Unsigned, constant rhs: 35 instances; 0 rewritten
+proved 105/105  Compare3 Tagged_immediate Signed, constant lhs: 35 instances; 0 rewritten
+proved 105/105  Compare3 Tagged_immediate Signed, constant rhs: 35 instances; 0 rewritten
+proved 105/105  Compare3 Tagged_immediate Unsigned, constant lhs: 35 instances; 0 rewritten
+proved 105/105  Compare3 Tagged_immediate Unsigned, constant rhs: 35 instances; 0 rewritten
+proved 33/33  FloatComp Float32 Eq, constant lhs: 11 instances; 2 rewritten
+proved 33/33  FloatComp Float32 Eq, constant rhs: 11 instances; 2 rewritten
+proved 33/33  FloatComp Float32 Ge, constant lhs: 11 instances; 2 rewritten
+proved 33/33  FloatComp Float32 Ge, constant rhs: 11 instances; 2 rewritten
+proved 33/33  FloatComp Float32 Gt, constant lhs: 11 instances; 2 rewritten
+proved 33/33  FloatComp Float32 Gt, constant rhs: 11 instances; 2 rewritten
+proved 33/33  FloatComp Float32 Le, constant lhs: 11 instances; 2 rewritten
+proved 33/33  FloatComp Float32 Le, constant rhs: 11 instances; 2 rewritten
+proved 33/33  FloatComp Float32 Lt, constant lhs: 11 instances; 2 rewritten
+proved 33/33  FloatComp Float32 Lt, constant rhs: 11 instances; 2 rewritten
+proved 22/22  FloatComp Float32 Neq, constant lhs: 11 instances; 2 rewritten; 11 (instance, level) excluded: Float_comp Neq exists only through Simplify_extcall's specialisation of caml_notequal, which -Oclassic does not run (the Cmm calls it)
+proved 22/22  FloatComp Float32 Neq, constant rhs: 11 instances; 2 rewritten; 11 (instance, level) excluded: Float_comp Neq exists only through Simplify_extcall's specialisation of caml_notequal, which -Oclassic does not run (the Cmm calls it)
+proved 33/33  FloatComp Float64 Eq, constant lhs: 11 instances; 2 rewritten
+proved 33/33  FloatComp Float64 Eq, constant rhs: 11 instances; 2 rewritten
+proved 33/33  FloatComp Float64 Ge, constant lhs: 11 instances; 2 rewritten
+proved 33/33  FloatComp Float64 Ge, constant rhs: 11 instances; 2 rewritten
+proved 33/33  FloatComp Float64 Gt, constant lhs: 11 instances; 2 rewritten
+proved 33/33  FloatComp Float64 Gt, constant rhs: 11 instances; 2 rewritten
+proved 33/33  FloatComp Float64 Le, constant lhs: 11 instances; 2 rewritten
+proved 33/33  FloatComp Float64 Le, constant rhs: 11 instances; 2 rewritten
+proved 33/33  FloatComp Float64 Lt, constant lhs: 11 instances; 2 rewritten
+proved 33/33  FloatComp Float64 Lt, constant rhs: 11 instances; 2 rewritten
+proved 22/22  FloatComp Float64 Neq, constant lhs: 11 instances; 2 rewritten; 11 (instance, level) excluded: Float_comp Neq exists only through Simplify_extcall's specialisation of caml_notequal, which -Oclassic does not run (the Cmm calls it)
+proved 22/22  FloatComp Float64 Neq, constant rhs: 11 instances; 2 rewritten; 11 (instance, level) excluded: Float_comp Neq exists only through Simplify_extcall's specialisation of caml_notequal, which -Oclassic does not run (the Cmm calls it)
+proved 105/105  IntArith Naked_immediate Add, constant lhs: 35 instances; 2 rewritten
+proved 105/105  IntArith Naked_immediate Add, constant rhs: 35 instances; 2 rewritten
+proved 105/105  IntArith Naked_immediate And, constant lhs: 35 instances; 4 rewritten
+proved 105/105  IntArith Naked_immediate And, constant rhs: 35 instances; 4 rewritten
+proved 105/105  IntArith Naked_immediate Div Signed (checked), constant lhs: 35 instances; 0 rewritten
+proved 105/105  IntArith Naked_immediate Div Signed (checked), constant rhs: 35 instances; 6 rewritten
+proved 105/105  IntArith Naked_immediate Div Signed (unchecked), constant lhs: 35 instances; 0 rewritten
+proved 102/102  IntArith Naked_immediate Div Signed (unchecked), constant rhs: 34 instances; 4 rewritten; constant 0 excluded (unchecked division by 0)
+proved 105/105  IntArith Naked_immediate Div Unsigned (checked), constant lhs: 35 instances; 0 rewritten
+proved 105/105  IntArith Naked_immediate Div Unsigned (checked), constant rhs: 35 instances; 4 rewritten
+proved 105/105  IntArith Naked_immediate Div Unsigned (unchecked), constant lhs: 35 instances; 0 rewritten
+proved 102/102  IntArith Naked_immediate Div Unsigned (unchecked), constant rhs: 34 instances; 2 rewritten; constant 0 excluded (unchecked division by 0)
+proved 105/105  IntArith Naked_immediate Mod Signed (checked), constant lhs: 35 instances; 0 rewritten
+proved 105/105  IntArith Naked_immediate Mod Signed (checked), constant rhs: 35 instances; 6 rewritten
+proved 105/105  IntArith Naked_immediate Mod Signed (unchecked), constant lhs: 35 instances; 0 rewritten
+proved 102/102  IntArith Naked_immediate Mod Signed (unchecked), constant rhs: 34 instances; 4 rewritten; constant 0 excluded (unchecked division by 0)
+proved 105/105  IntArith Naked_immediate Mod Unsigned (checked), constant lhs: 35 instances; 0 rewritten
+proved 105/105  IntArith Naked_immediate Mod Unsigned (checked), constant rhs: 35 instances; 4 rewritten
+proved 105/105  IntArith Naked_immediate Mod Unsigned (unchecked), constant lhs: 35 instances; 0 rewritten
+proved 102/102  IntArith Naked_immediate Mod Unsigned (unchecked), constant rhs: 34 instances; 2 rewritten; constant 0 excluded (unchecked division by 0)
+proved 105/105  IntArith Naked_immediate Mul, constant lhs: 35 instances; 6 rewritten
+proved 105/105  IntArith Naked_immediate Mul, constant rhs: 35 instances; 6 rewritten
+proved 105/105  IntArith Naked_immediate Or, constant lhs: 35 instances; 4 rewritten
+proved 105/105  IntArith Naked_immediate Or, constant rhs: 35 instances; 4 rewritten
+proved 105/105  IntArith Naked_immediate Sub, constant lhs: 35 instances; 0 rewritten
+proved 105/105  IntArith Naked_immediate Sub, constant rhs: 35 instances; 2 rewritten
+proved 105/105  IntArith Naked_immediate Xor, constant lhs: 35 instances; 4 rewritten
+proved 105/105  IntArith Naked_immediate Xor, constant rhs: 35 instances; 4 rewritten
+proved 105/105  IntArith Naked_int16 Add, constant lhs: 35 instances; 2 rewritten
+proved 105/105  IntArith Naked_int16 Add, constant rhs: 35 instances; 2 rewritten
+proved 105/105  IntArith Naked_int16 And, constant lhs: 35 instances; 4 rewritten
+proved 105/105  IntArith Naked_int16 And, constant rhs: 35 instances; 4 rewritten
+proved 105/105  IntArith Naked_int16 Div Signed (checked), constant lhs: 35 instances; 0 rewritten
+proved 105/105  IntArith Naked_int16 Div Signed (checked), constant rhs: 35 instances; 6 rewritten
+proved 105/105  IntArith Naked_int16 Div Signed (unchecked), constant lhs: 35 instances; 0 rewritten
+proved 102/102  IntArith Naked_int16 Div Signed (unchecked), constant rhs: 34 instances; 4 rewritten; constant 0 excluded (unchecked division by 0)
+proved 105/105  IntArith Naked_int16 Div Unsigned (checked), constant lhs: 35 instances; 0 rewritten
+proved 105/105  IntArith Naked_int16 Div Unsigned (checked), constant rhs: 35 instances; 4 rewritten
+proved 105/105  IntArith Naked_int16 Div Unsigned (unchecked), constant lhs: 35 instances; 0 rewritten
+proved 102/102  IntArith Naked_int16 Div Unsigned (unchecked), constant rhs: 34 instances; 2 rewritten; constant 0 excluded (unchecked division by 0)
+proved 105/105  IntArith Naked_int16 Mod Signed (checked), constant lhs: 35 instances; 0 rewritten
+proved 105/105  IntArith Naked_int16 Mod Signed (checked), constant rhs: 35 instances; 6 rewritten
+proved 105/105  IntArith Naked_int16 Mod Signed (unchecked), constant lhs: 35 instances; 0 rewritten
+proved 102/102  IntArith Naked_int16 Mod Signed (unchecked), constant rhs: 34 instances; 4 rewritten; constant 0 excluded (unchecked division by 0)
+proved 105/105  IntArith Naked_int16 Mod Unsigned (checked), constant lhs: 35 instances; 0 rewritten
+proved 105/105  IntArith Naked_int16 Mod Unsigned (checked), constant rhs: 35 instances; 4 rewritten
+proved 105/105  IntArith Naked_int16 Mod Unsigned (unchecked), constant lhs: 35 instances; 0 rewritten
+proved 102/102  IntArith Naked_int16 Mod Unsigned (unchecked), constant rhs: 34 instances; 2 rewritten; constant 0 excluded (unchecked division by 0)
+proved 105/105  IntArith Naked_int16 Mul, constant lhs: 35 instances; 6 rewritten
+proved 105/105  IntArith Naked_int16 Mul, constant rhs: 35 instances; 6 rewritten
+proved 105/105  IntArith Naked_int16 Or, constant lhs: 35 instances; 4 rewritten
+proved 105/105  IntArith Naked_int16 Or, constant rhs: 35 instances; 4 rewritten
+proved 105/105  IntArith Naked_int16 Sub, constant lhs: 35 instances; 0 rewritten
+proved 105/105  IntArith Naked_int16 Sub, constant rhs: 35 instances; 2 rewritten
+proved 105/105  IntArith Naked_int16 Xor, constant lhs: 35 instances; 4 rewritten
+proved 105/105  IntArith Naked_int16 Xor, constant rhs: 35 instances; 4 rewritten
+proved 105/105  IntArith Naked_int32 Add, constant lhs: 35 instances; 2 rewritten
+proved 105/105  IntArith Naked_int32 Add, constant rhs: 35 instances; 2 rewritten
+proved 105/105  IntArith Naked_int32 And, constant lhs: 35 instances; 4 rewritten
+proved 105/105  IntArith Naked_int32 And, constant rhs: 35 instances; 4 rewritten
+proved 105/105  IntArith Naked_int32 Div Signed (checked), constant lhs: 35 instances; 0 rewritten
+proved 105/105  IntArith Naked_int32 Div Signed (checked), constant rhs: 35 instances; 6 rewritten
+proved 105/105  IntArith Naked_int32 Div Signed (unchecked), constant lhs: 35 instances; 0 rewritten
+proved 102/102  IntArith Naked_int32 Div Signed (unchecked), constant rhs: 34 instances; 4 rewritten; constant 0 excluded (unchecked division by 0)
+proved 105/105  IntArith Naked_int32 Div Unsigned (checked), constant lhs: 35 instances; 0 rewritten
+proved 105/105  IntArith Naked_int32 Div Unsigned (checked), constant rhs: 35 instances; 4 rewritten
+proved 105/105  IntArith Naked_int32 Div Unsigned (unchecked), constant lhs: 35 instances; 0 rewritten
+proved 102/102  IntArith Naked_int32 Div Unsigned (unchecked), constant rhs: 34 instances; 2 rewritten; constant 0 excluded (unchecked division by 0)
+proved 105/105  IntArith Naked_int32 Mod Signed (checked), constant lhs: 35 instances; 0 rewritten
+proved 105/105  IntArith Naked_int32 Mod Signed (checked), constant rhs: 35 instances; 6 rewritten
+proved 105/105  IntArith Naked_int32 Mod Signed (unchecked), constant lhs: 35 instances; 0 rewritten
+proved 102/102  IntArith Naked_int32 Mod Signed (unchecked), constant rhs: 34 instances; 4 rewritten; constant 0 excluded (unchecked division by 0)
+proved 105/105  IntArith Naked_int32 Mod Unsigned (checked), constant lhs: 35 instances; 0 rewritten
+proved 105/105  IntArith Naked_int32 Mod Unsigned (checked), constant rhs: 35 instances; 4 rewritten
+proved 105/105  IntArith Naked_int32 Mod Unsigned (unchecked), constant lhs: 35 instances; 0 rewritten
+proved 102/102  IntArith Naked_int32 Mod Unsigned (unchecked), constant rhs: 34 instances; 2 rewritten; constant 0 excluded (unchecked division by 0)
+proved 105/105  IntArith Naked_int32 Mul, constant lhs: 35 instances; 6 rewritten
+proved 105/105  IntArith Naked_int32 Mul, constant rhs: 35 instances; 6 rewritten
+proved 105/105  IntArith Naked_int32 Or, constant lhs: 35 instances; 4 rewritten
+proved 105/105  IntArith Naked_int32 Or, constant rhs: 35 instances; 4 rewritten
+proved 105/105  IntArith Naked_int32 Sub, constant lhs: 35 instances; 0 rewritten
+proved 105/105  IntArith Naked_int32 Sub, constant rhs: 35 instances; 2 rewritten
+proved 105/105  IntArith Naked_int32 Xor, constant lhs: 35 instances; 4 rewritten
+proved 105/105  IntArith Naked_int32 Xor, constant rhs: 35 instances; 4 rewritten
+proved 105/105  IntArith Naked_int64 Add, constant lhs: 35 instances; 2 rewritten
+proved 105/105  IntArith Naked_int64 Add, constant rhs: 35 instances; 2 rewritten
+proved 105/105  IntArith Naked_int64 And, constant lhs: 35 instances; 4 rewritten
+proved 105/105  IntArith Naked_int64 And, constant rhs: 35 instances; 4 rewritten
+proved 105/105  IntArith Naked_int64 Div Signed (checked), constant lhs: 35 instances; 0 rewritten
+proved 105/105  IntArith Naked_int64 Div Signed (checked), constant rhs: 35 instances; 6 rewritten
+proved 105/105  IntArith Naked_int64 Div Signed (unchecked), constant lhs: 35 instances; 0 rewritten
+proved 102/102  IntArith Naked_int64 Div Signed (unchecked), constant rhs: 34 instances; 4 rewritten; constant 0 excluded (unchecked division by 0)
+proved 105/105  IntArith Naked_int64 Div Unsigned (checked), constant lhs: 35 instances; 0 rewritten
+proved 105/105  IntArith Naked_int64 Div Unsigned (checked), constant rhs: 35 instances; 4 rewritten
+proved 105/105  IntArith Naked_int64 Div Unsigned (unchecked), constant lhs: 35 instances; 0 rewritten
+proved 102/102  IntArith Naked_int64 Div Unsigned (unchecked), constant rhs: 34 instances; 2 rewritten; constant 0 excluded (unchecked division by 0)
+proved 105/105  IntArith Naked_int64 Mod Signed (checked), constant lhs: 35 instances; 0 rewritten
+proved 105/105  IntArith Naked_int64 Mod Signed (checked), constant rhs: 35 instances; 6 rewritten
+proved 105/105  IntArith Naked_int64 Mod Signed (unchecked), constant lhs: 35 instances; 0 rewritten
+proved 102/102  IntArith Naked_int64 Mod Signed (unchecked), constant rhs: 34 instances; 4 rewritten; constant 0 excluded (unchecked division by 0)
+proved 105/105  IntArith Naked_int64 Mod Unsigned (checked), constant lhs: 35 instances; 0 rewritten
+proved 105/105  IntArith Naked_int64 Mod Unsigned (checked), constant rhs: 35 instances; 4 rewritten
+proved 105/105  IntArith Naked_int64 Mod Unsigned (unchecked), constant lhs: 35 instances; 0 rewritten
+proved 102/102  IntArith Naked_int64 Mod Unsigned (unchecked), constant rhs: 34 instances; 2 rewritten; constant 0 excluded (unchecked division by 0)
+proved 105/105  IntArith Naked_int64 Mul, constant lhs: 35 instances; 6 rewritten
+proved 105/105  IntArith Naked_int64 Mul, constant rhs: 35 instances; 6 rewritten
+proved 105/105  IntArith Naked_int64 Or, constant lhs: 35 instances; 4 rewritten
+proved 105/105  IntArith Naked_int64 Or, constant rhs: 35 instances; 4 rewritten
+proved 105/105  IntArith Naked_int64 Sub, constant lhs: 35 instances; 0 rewritten
+proved 105/105  IntArith Naked_int64 Sub, constant rhs: 35 instances; 2 rewritten
+proved 105/105  IntArith Naked_int64 Xor, constant lhs: 35 instances; 4 rewritten
+proved 105/105  IntArith Naked_int64 Xor, constant rhs: 35 instances; 4 rewritten
+proved 99/99  IntArith Naked_int8 Add, constant lhs: 33 instances; 2 rewritten
+proved 99/99  IntArith Naked_int8 Add, constant rhs: 33 instances; 2 rewritten
+proved 99/99  IntArith Naked_int8 And, constant lhs: 33 instances; 4 rewritten
+proved 99/99  IntArith Naked_int8 And, constant rhs: 33 instances; 4 rewritten
+proved 99/99  IntArith Naked_int8 Div Signed (checked), constant lhs: 33 instances; 0 rewritten
+proved 99/99  IntArith Naked_int8 Div Signed (checked), constant rhs: 33 instances; 6 rewritten
+proved 99/99  IntArith Naked_int8 Div Signed (unchecked), constant lhs: 33 instances; 0 rewritten
+proved 96/96  IntArith Naked_int8 Div Signed (unchecked), constant rhs: 32 instances; 4 rewritten; constant 0 excluded (unchecked division by 0)
+proved 99/99  IntArith Naked_int8 Div Unsigned (checked), constant lhs: 33 instances; 0 rewritten
+proved 99/99  IntArith Naked_int8 Div Unsigned (checked), constant rhs: 33 instances; 4 rewritten
+proved 99/99  IntArith Naked_int8 Div Unsigned (unchecked), constant lhs: 33 instances; 0 rewritten
+proved 96/96  IntArith Naked_int8 Div Unsigned (unchecked), constant rhs: 32 instances; 2 rewritten; constant 0 excluded (unchecked division by 0)
+proved 99/99  IntArith Naked_int8 Mod Signed (checked), constant lhs: 33 instances; 0 rewritten
+proved 99/99  IntArith Naked_int8 Mod Signed (checked), constant rhs: 33 instances; 6 rewritten
+proved 99/99  IntArith Naked_int8 Mod Signed (unchecked), constant lhs: 33 instances; 0 rewritten
+proved 96/96  IntArith Naked_int8 Mod Signed (unchecked), constant rhs: 32 instances; 4 rewritten; constant 0 excluded (unchecked division by 0)
+proved 99/99  IntArith Naked_int8 Mod Unsigned (checked), constant lhs: 33 instances; 0 rewritten
+proved 99/99  IntArith Naked_int8 Mod Unsigned (checked), constant rhs: 33 instances; 4 rewritten
+proved 99/99  IntArith Naked_int8 Mod Unsigned (unchecked), constant lhs: 33 instances; 0 rewritten
+proved 96/96  IntArith Naked_int8 Mod Unsigned (unchecked), constant rhs: 32 instances; 2 rewritten; constant 0 excluded (unchecked division by 0)
+proved 99/99  IntArith Naked_int8 Mul, constant lhs: 33 instances; 6 rewritten
+proved 99/99  IntArith Naked_int8 Mul, constant rhs: 33 instances; 6 rewritten
+proved 99/99  IntArith Naked_int8 Or, constant lhs: 33 instances; 4 rewritten
+proved 99/99  IntArith Naked_int8 Or, constant rhs: 33 instances; 4 rewritten
+proved 99/99  IntArith Naked_int8 Sub, constant lhs: 33 instances; 0 rewritten
+proved 99/99  IntArith Naked_int8 Sub, constant rhs: 33 instances; 2 rewritten
+proved 99/99  IntArith Naked_int8 Xor, constant lhs: 33 instances; 4 rewritten
+proved 99/99  IntArith Naked_int8 Xor, constant rhs: 33 instances; 4 rewritten
+proved 105/105  IntArith Naked_nativeint Add, constant lhs: 35 instances; 2 rewritten
+proved 105/105  IntArith Naked_nativeint Add, constant rhs: 35 instances; 2 rewritten
+proved 105/105  IntArith Naked_nativeint And, constant lhs: 35 instances; 4 rewritten
+proved 105/105  IntArith Naked_nativeint And, constant rhs: 35 instances; 4 rewritten
+proved 105/105  IntArith Naked_nativeint Div Signed (checked), constant lhs: 35 instances; 0 rewritten
+proved 105/105  IntArith Naked_nativeint Div Signed (checked), constant rhs: 35 instances; 6 rewritten
+proved 105/105  IntArith Naked_nativeint Div Signed (unchecked), constant lhs: 35 instances; 0 rewritten
+proved 102/102  IntArith Naked_nativeint Div Signed (unchecked), constant rhs: 34 instances; 4 rewritten; constant 0 excluded (unchecked division by 0)
+proved 105/105  IntArith Naked_nativeint Div Unsigned (checked), constant lhs: 35 instances; 0 rewritten
+proved 105/105  IntArith Naked_nativeint Div Unsigned (checked), constant rhs: 35 instances; 4 rewritten
+proved 105/105  IntArith Naked_nativeint Div Unsigned (unchecked), constant lhs: 35 instances; 0 rewritten
+proved 102/102  IntArith Naked_nativeint Div Unsigned (unchecked), constant rhs: 34 instances; 2 rewritten; constant 0 excluded (unchecked division by 0)
+proved 105/105  IntArith Naked_nativeint Mod Signed (checked), constant lhs: 35 instances; 0 rewritten
+proved 105/105  IntArith Naked_nativeint Mod Signed (checked), constant rhs: 35 instances; 6 rewritten
+proved 105/105  IntArith Naked_nativeint Mod Signed (unchecked), constant lhs: 35 instances; 0 rewritten
+proved 102/102  IntArith Naked_nativeint Mod Signed (unchecked), constant rhs: 34 instances; 4 rewritten; constant 0 excluded (unchecked division by 0)
+proved 105/105  IntArith Naked_nativeint Mod Unsigned (checked), constant lhs: 35 instances; 0 rewritten
+proved 105/105  IntArith Naked_nativeint Mod Unsigned (checked), constant rhs: 35 instances; 4 rewritten
+proved 105/105  IntArith Naked_nativeint Mod Unsigned (unchecked), constant lhs: 35 instances; 0 rewritten
+proved 102/102  IntArith Naked_nativeint Mod Unsigned (unchecked), constant rhs: 34 instances; 2 rewritten; constant 0 excluded (unchecked division by 0)
+proved 105/105  IntArith Naked_nativeint Mul, constant lhs: 35 instances; 6 rewritten
+proved 105/105  IntArith Naked_nativeint Mul, constant rhs: 35 instances; 6 rewritten
+proved 105/105  IntArith Naked_nativeint Or, constant lhs: 35 instances; 4 rewritten
+proved 105/105  IntArith Naked_nativeint Or, constant rhs: 35 instances; 4 rewritten
+proved 105/105  IntArith Naked_nativeint Sub, constant lhs: 35 instances; 0 rewritten
+proved 105/105  IntArith Naked_nativeint Sub, constant rhs: 35 instances; 2 rewritten
+proved 105/105  IntArith Naked_nativeint Xor, constant lhs: 35 instances; 4 rewritten
+proved 105/105  IntArith Naked_nativeint Xor, constant rhs: 35 instances; 4 rewritten
+proved 105/105  IntArith Tagged_immediate Add, constant lhs: 35 instances; 2 rewritten
+proved 105/105  IntArith Tagged_immediate Add, constant rhs: 35 instances; 2 rewritten
+proved 105/105  IntArith Tagged_immediate And, constant lhs: 35 instances; 4 rewritten
+proved 105/105  IntArith Tagged_immediate And, constant rhs: 35 instances; 4 rewritten
+proved 105/105  IntArith Tagged_immediate Div Signed (checked), constant lhs: 35 instances; 0 rewritten
+proved 105/105  IntArith Tagged_immediate Div Signed (checked), constant rhs: 35 instances; 6 rewritten
+proved 105/105  IntArith Tagged_immediate Div Signed (unchecked), constant lhs: 35 instances; 0 rewritten
+proved 102/102  IntArith Tagged_immediate Div Signed (unchecked), constant rhs: 34 instances; 4 rewritten; constant 0 excluded (unchecked division by 0)
+proved 105/105  IntArith Tagged_immediate Div Unsigned (checked), constant lhs: 35 instances; 0 rewritten
+proved 105/105  IntArith Tagged_immediate Div Unsigned (checked), constant rhs: 35 instances; 4 rewritten
+proved 105/105  IntArith Tagged_immediate Div Unsigned (unchecked), constant lhs: 35 instances; 0 rewritten
+proved 102/102  IntArith Tagged_immediate Div Unsigned (unchecked), constant rhs: 34 instances; 2 rewritten; constant 0 excluded (unchecked division by 0)
+proved 105/105  IntArith Tagged_immediate Mod Signed (checked), constant lhs: 35 instances; 0 rewritten
+proved 105/105  IntArith Tagged_immediate Mod Signed (checked), constant rhs: 35 instances; 6 rewritten
+proved 105/105  IntArith Tagged_immediate Mod Signed (unchecked), constant lhs: 35 instances; 0 rewritten
+proved 102/102  IntArith Tagged_immediate Mod Signed (unchecked), constant rhs: 34 instances; 4 rewritten; constant 0 excluded (unchecked division by 0)
+proved 105/105  IntArith Tagged_immediate Mod Unsigned (checked), constant lhs: 35 instances; 0 rewritten
+proved 105/105  IntArith Tagged_immediate Mod Unsigned (checked), constant rhs: 35 instances; 4 rewritten
+proved 105/105  IntArith Tagged_immediate Mod Unsigned (unchecked), constant lhs: 35 instances; 0 rewritten
+proved 102/102  IntArith Tagged_immediate Mod Unsigned (unchecked), constant rhs: 34 instances; 2 rewritten; constant 0 excluded (unchecked division by 0)
+proved 105/105  IntArith Tagged_immediate Mul, constant lhs: 35 instances; 6 rewritten
+proved 105/105  IntArith Tagged_immediate Mul, constant rhs: 35 instances; 6 rewritten
+proved 105/105  IntArith Tagged_immediate Or, constant lhs: 35 instances; 4 rewritten
+proved 105/105  IntArith Tagged_immediate Or, constant rhs: 35 instances; 4 rewritten
+proved 105/105  IntArith Tagged_immediate Sub, constant lhs: 35 instances; 0 rewritten
+proved 105/105  IntArith Tagged_immediate Sub, constant rhs: 35 instances; 2 rewritten
+proved 105/105  IntArith Tagged_immediate Xor, constant lhs: 35 instances; 4 rewritten
+proved 105/105  IntArith Tagged_immediate Xor, constant rhs: 35 instances; 4 rewritten
+proved 105/105  IntComp Naked_immediate Eq, constant lhs: 35 instances; 0 rewritten
+proved 105/105  IntComp Naked_immediate Eq, constant rhs: 35 instances; 0 rewritten
+proved 105/105  IntComp Naked_immediate Ge Signed, constant lhs: 35 instances; 0 rewritten
+proved 105/105  IntComp Naked_immediate Ge Signed, constant rhs: 35 instances; 0 rewritten
+proved 105/105  IntComp Naked_immediate Ge Unsigned, constant lhs: 35 instances; 0 rewritten
+proved 105/105  IntComp Naked_immediate Ge Unsigned, constant rhs: 35 instances; 0 rewritten
+proved 105/105  IntComp Naked_immediate Gt Signed, constant lhs: 35 instances; 0 rewritten
+proved 105/105  IntComp Naked_immediate Gt Signed, constant rhs: 35 instances; 0 rewritten
+proved 105/105  IntComp Naked_immediate Gt Unsigned, constant lhs: 35 instances; 0 rewritten
+proved 105/105  IntComp Naked_immediate Gt Unsigned, constant rhs: 35 instances; 0 rewritten
+proved 105/105  IntComp Naked_immediate Le Signed, constant lhs: 35 instances; 0 rewritten
+proved 105/105  IntComp Naked_immediate Le Signed, constant rhs: 35 instances; 0 rewritten
+proved 105/105  IntComp Naked_immediate Le Unsigned, constant lhs: 35 instances; 0 rewritten
+proved 105/105  IntComp Naked_immediate Le Unsigned, constant rhs: 35 instances; 0 rewritten
+proved 105/105  IntComp Naked_immediate Lt Signed, constant lhs: 35 instances; 0 rewritten
+proved 105/105  IntComp Naked_immediate Lt Signed, constant rhs: 35 instances; 0 rewritten
+proved 105/105  IntComp Naked_immediate Lt Unsigned, constant lhs: 35 instances; 0 rewritten
+proved 105/105  IntComp Naked_immediate Lt Unsigned, constant rhs: 35 instances; 0 rewritten
+proved 105/105  IntComp Naked_immediate Neq, constant lhs: 35 instances; 0 rewritten
+proved 105/105  IntComp Naked_immediate Neq, constant rhs: 35 instances; 0 rewritten
+proved 105/105  IntComp Naked_int16 Eq, constant lhs: 35 instances; 0 rewritten
+proved 105/105  IntComp Naked_int16 Eq, constant rhs: 35 instances; 0 rewritten
+proved 105/105  IntComp Naked_int16 Ge Signed, constant lhs: 35 instances; 0 rewritten
+proved 105/105  IntComp Naked_int16 Ge Signed, constant rhs: 35 instances; 0 rewritten
+proved 105/105  IntComp Naked_int16 Ge Unsigned, constant lhs: 35 instances; 0 rewritten
+proved 105/105  IntComp Naked_int16 Ge Unsigned, constant rhs: 35 instances; 0 rewritten
+proved 105/105  IntComp Naked_int16 Gt Signed, constant lhs: 35 instances; 0 rewritten
+proved 105/105  IntComp Naked_int16 Gt Signed, constant rhs: 35 instances; 0 rewritten
+proved 105/105  IntComp Naked_int16 Gt Unsigned, constant lhs: 35 instances; 0 rewritten
+proved 105/105  IntComp Naked_int16 Gt Unsigned, constant rhs: 35 instances; 0 rewritten
+proved 105/105  IntComp Naked_int16 Le Signed, constant lhs: 35 instances; 0 rewritten
+proved 105/105  IntComp Naked_int16 Le Signed, constant rhs: 35 instances; 0 rewritten
+proved 105/105  IntComp Naked_int16 Le Unsigned, constant lhs: 35 instances; 0 rewritten
+proved 105/105  IntComp Naked_int16 Le Unsigned, constant rhs: 35 instances; 0 rewritten
+proved 105/105  IntComp Naked_int16 Lt Signed, constant lhs: 35 instances; 0 rewritten
+proved 105/105  IntComp Naked_int16 Lt Signed, constant rhs: 35 instances; 0 rewritten
+proved 105/105  IntComp Naked_int16 Lt Unsigned, constant lhs: 35 instances; 0 rewritten
+proved 105/105  IntComp Naked_int16 Lt Unsigned, constant rhs: 35 instances; 0 rewritten
+proved 105/105  IntComp Naked_int16 Neq, constant lhs: 35 instances; 0 rewritten
+proved 105/105  IntComp Naked_int16 Neq, constant rhs: 35 instances; 0 rewritten
+proved 105/105  IntComp Naked_int32 Eq, constant lhs: 35 instances; 0 rewritten
+proved 105/105  IntComp Naked_int32 Eq, constant rhs: 35 instances; 0 rewritten
+proved 105/105  IntComp Naked_int32 Ge Signed, constant lhs: 35 instances; 0 rewritten
+proved 105/105  IntComp Naked_int32 Ge Signed, constant rhs: 35 instances; 0 rewritten
+proved 105/105  IntComp Naked_int32 Ge Unsigned, constant lhs: 35 instances; 0 rewritten
+proved 105/105  IntComp Naked_int32 Ge Unsigned, constant rhs: 35 instances; 0 rewritten
+proved 105/105  IntComp Naked_int32 Gt Signed, constant lhs: 35 instances; 0 rewritten
+proved 105/105  IntComp Naked_int32 Gt Signed, constant rhs: 35 instances; 0 rewritten
+proved 105/105  IntComp Naked_int32 Gt Unsigned, constant lhs: 35 instances; 0 rewritten
+proved 105/105  IntComp Naked_int32 Gt Unsigned, constant rhs: 35 instances; 0 rewritten
+proved 105/105  IntComp Naked_int32 Le Signed, constant lhs: 35 instances; 0 rewritten
+proved 105/105  IntComp Naked_int32 Le Signed, constant rhs: 35 instances; 0 rewritten
+proved 105/105  IntComp Naked_int32 Le Unsigned, constant lhs: 35 instances; 0 rewritten
+proved 105/105  IntComp Naked_int32 Le Unsigned, constant rhs: 35 instances; 0 rewritten
+proved 105/105  IntComp Naked_int32 Lt Signed, constant lhs: 35 instances; 0 rewritten
+proved 105/105  IntComp Naked_int32 Lt Signed, constant rhs: 35 instances; 0 rewritten
+proved 105/105  IntComp Naked_int32 Lt Unsigned, constant lhs: 35 instances; 0 rewritten
+proved 105/105  IntComp Naked_int32 Lt Unsigned, constant rhs: 35 instances; 0 rewritten
+proved 105/105  IntComp Naked_int32 Neq, constant lhs: 35 instances; 0 rewritten
+proved 105/105  IntComp Naked_int32 Neq, constant rhs: 35 instances; 0 rewritten
+proved 105/105  IntComp Naked_int64 Eq, constant lhs: 35 instances; 0 rewritten
+proved 105/105  IntComp Naked_int64 Eq, constant rhs: 35 instances; 0 rewritten
+proved 105/105  IntComp Naked_int64 Ge Signed, constant lhs: 35 instances; 0 rewritten
+proved 105/105  IntComp Naked_int64 Ge Signed, constant rhs: 35 instances; 0 rewritten
+proved 105/105  IntComp Naked_int64 Ge Unsigned, constant lhs: 35 instances; 0 rewritten
+proved 105/105  IntComp Naked_int64 Ge Unsigned, constant rhs: 35 instances; 0 rewritten
+proved 105/105  IntComp Naked_int64 Gt Signed, constant lhs: 35 instances; 0 rewritten
+proved 105/105  IntComp Naked_int64 Gt Signed, constant rhs: 35 instances; 0 rewritten
+proved 105/105  IntComp Naked_int64 Gt Unsigned, constant lhs: 35 instances; 0 rewritten
+proved 105/105  IntComp Naked_int64 Gt Unsigned, constant rhs: 35 instances; 0 rewritten
+proved 105/105  IntComp Naked_int64 Le Signed, constant lhs: 35 instances; 0 rewritten
+proved 105/105  IntComp Naked_int64 Le Signed, constant rhs: 35 instances; 0 rewritten
+proved 105/105  IntComp Naked_int64 Le Unsigned, constant lhs: 35 instances; 0 rewritten
+proved 105/105  IntComp Naked_int64 Le Unsigned, constant rhs: 35 instances; 0 rewritten
+proved 105/105  IntComp Naked_int64 Lt Signed, constant lhs: 35 instances; 0 rewritten
+proved 105/105  IntComp Naked_int64 Lt Signed, constant rhs: 35 instances; 0 rewritten
+proved 105/105  IntComp Naked_int64 Lt Unsigned, constant lhs: 35 instances; 0 rewritten
+proved 105/105  IntComp Naked_int64 Lt Unsigned, constant rhs: 35 instances; 0 rewritten
+proved 105/105  IntComp Naked_int64 Neq, constant lhs: 35 instances; 0 rewritten
+proved 105/105  IntComp Naked_int64 Neq, constant rhs: 35 instances; 0 rewritten
+proved 99/99  IntComp Naked_int8 Eq, constant lhs: 33 instances; 0 rewritten
+proved 99/99  IntComp Naked_int8 Eq, constant rhs: 33 instances; 0 rewritten
+proved 99/99  IntComp Naked_int8 Ge Signed, constant lhs: 33 instances; 0 rewritten
+proved 99/99  IntComp Naked_int8 Ge Signed, constant rhs: 33 instances; 0 rewritten
+proved 99/99  IntComp Naked_int8 Ge Unsigned, constant lhs: 33 instances; 0 rewritten
+proved 99/99  IntComp Naked_int8 Ge Unsigned, constant rhs: 33 instances; 0 rewritten
+proved 99/99  IntComp Naked_int8 Gt Signed, constant lhs: 33 instances; 0 rewritten
+proved 99/99  IntComp Naked_int8 Gt Signed, constant rhs: 33 instances; 0 rewritten
+proved 99/99  IntComp Naked_int8 Gt Unsigned, constant lhs: 33 instances; 0 rewritten
+proved 99/99  IntComp Naked_int8 Gt Unsigned, constant rhs: 33 instances; 0 rewritten
+proved 99/99  IntComp Naked_int8 Le Signed, constant lhs: 33 instances; 0 rewritten
+proved 99/99  IntComp Naked_int8 Le Signed, constant rhs: 33 instances; 0 rewritten
+proved 99/99  IntComp Naked_int8 Le Unsigned, constant lhs: 33 instances; 0 rewritten
+proved 99/99  IntComp Naked_int8 Le Unsigned, constant rhs: 33 instances; 0 rewritten
+proved 99/99  IntComp Naked_int8 Lt Signed, constant lhs: 33 instances; 0 rewritten
+proved 99/99  IntComp Naked_int8 Lt Signed, constant rhs: 33 instances; 0 rewritten
+proved 99/99  IntComp Naked_int8 Lt Unsigned, constant lhs: 33 instances; 0 rewritten
+proved 99/99  IntComp Naked_int8 Lt Unsigned, constant rhs: 33 instances; 0 rewritten
+proved 99/99  IntComp Naked_int8 Neq, constant lhs: 33 instances; 0 rewritten
+proved 99/99  IntComp Naked_int8 Neq, constant rhs: 33 instances; 0 rewritten
+proved 105/105  IntComp Naked_nativeint Eq, constant lhs: 35 instances; 0 rewritten
+proved 105/105  IntComp Naked_nativeint Eq, constant rhs: 35 instances; 0 rewritten
+proved 105/105  IntComp Naked_nativeint Ge Signed, constant lhs: 35 instances; 0 rewritten
+proved 105/105  IntComp Naked_nativeint Ge Signed, constant rhs: 35 instances; 0 rewritten
+proved 105/105  IntComp Naked_nativeint Ge Unsigned, constant lhs: 35 instances; 0 rewritten
+proved 105/105  IntComp Naked_nativeint Ge Unsigned, constant rhs: 35 instances; 0 rewritten
+proved 105/105  IntComp Naked_nativeint Gt Signed, constant lhs: 35 instances; 0 rewritten
+proved 105/105  IntComp Naked_nativeint Gt Signed, constant rhs: 35 instances; 0 rewritten
+proved 105/105  IntComp Naked_nativeint Gt Unsigned, constant lhs: 35 instances; 0 rewritten
+proved 105/105  IntComp Naked_nativeint Gt Unsigned, constant rhs: 35 instances; 0 rewritten
+proved 105/105  IntComp Naked_nativeint Le Signed, constant lhs: 35 instances; 0 rewritten
+proved 105/105  IntComp Naked_nativeint Le Signed, constant rhs: 35 instances; 0 rewritten
+proved 105/105  IntComp Naked_nativeint Le Unsigned, constant lhs: 35 instances; 0 rewritten
+proved 105/105  IntComp Naked_nativeint Le Unsigned, constant rhs: 35 instances; 0 rewritten
+proved 105/105  IntComp Naked_nativeint Lt Signed, constant lhs: 35 instances; 0 rewritten
+proved 105/105  IntComp Naked_nativeint Lt Signed, constant rhs: 35 instances; 0 rewritten
+proved 105/105  IntComp Naked_nativeint Lt Unsigned, constant lhs: 35 instances; 0 rewritten
+proved 105/105  IntComp Naked_nativeint Lt Unsigned, constant rhs: 35 instances; 0 rewritten
+proved 105/105  IntComp Naked_nativeint Neq, constant lhs: 35 instances; 0 rewritten
+proved 105/105  IntComp Naked_nativeint Neq, constant rhs: 35 instances; 0 rewritten
+proved 105/105  IntComp Tagged_immediate Eq, constant lhs: 35 instances; 0 rewritten
+proved 105/105  IntComp Tagged_immediate Eq, constant rhs: 35 instances; 0 rewritten
+proved 105/105  IntComp Tagged_immediate Ge Signed, constant lhs: 35 instances; 0 rewritten
+proved 105/105  IntComp Tagged_immediate Ge Signed, constant rhs: 35 instances; 0 rewritten
+proved 105/105  IntComp Tagged_immediate Ge Unsigned, constant lhs: 35 instances; 0 rewritten
+proved 105/105  IntComp Tagged_immediate Ge Unsigned, constant rhs: 35 instances; 0 rewritten
+proved 105/105  IntComp Tagged_immediate Gt Signed, constant lhs: 35 instances; 0 rewritten
+proved 105/105  IntComp Tagged_immediate Gt Signed, constant rhs: 35 instances; 0 rewritten
+proved 105/105  IntComp Tagged_immediate Gt Unsigned, constant lhs: 35 instances; 0 rewritten
+proved 105/105  IntComp Tagged_immediate Gt Unsigned, constant rhs: 35 instances; 0 rewritten
+proved 105/105  IntComp Tagged_immediate Le Signed, constant lhs: 35 instances; 0 rewritten
+proved 105/105  IntComp Tagged_immediate Le Signed, constant rhs: 35 instances; 0 rewritten
+proved 105/105  IntComp Tagged_immediate Le Unsigned, constant lhs: 35 instances; 0 rewritten
+proved 105/105  IntComp Tagged_immediate Le Unsigned, constant rhs: 35 instances; 0 rewritten
+proved 105/105  IntComp Tagged_immediate Lt Signed, constant lhs: 35 instances; 0 rewritten
+proved 105/105  IntComp Tagged_immediate Lt Signed, constant rhs: 35 instances; 0 rewritten
+proved 105/105  IntComp Tagged_immediate Lt Unsigned, constant lhs: 35 instances; 0 rewritten
+proved 105/105  IntComp Tagged_immediate Lt Unsigned, constant rhs: 35 instances; 0 rewritten
+proved 105/105  IntComp Tagged_immediate Neq, constant lhs: 35 instances; 0 rewritten
+proved 105/105  IntComp Tagged_immediate Neq, constant rhs: 35 instances; 0 rewritten
+proved 105/105  IntShift Naked_immediate Asr, constant lhs: 35 instances; 4 rewritten
+proved 54/54  IntShift Naked_immediate Asr, constant rhs: 18 instances; 2 rewritten
+proved 105/105  IntShift Naked_immediate Lsl, constant lhs: 35 instances; 2 rewritten
+proved 54/54  IntShift Naked_immediate Lsl, constant rhs: 18 instances; 2 rewritten
+proved 105/105  IntShift Naked_immediate Lsr, constant lhs: 35 instances; 2 rewritten
+proved 54/54  IntShift Naked_immediate Lsr, constant rhs: 18 instances; 2 rewritten
+proved 105/105  IntShift Naked_int16 Asr, constant lhs: 35 instances; 4 rewritten
+proved 57/57  IntShift Naked_int16 Asr, constant rhs: 19 instances; 2 rewritten
+proved 105/105  IntShift Naked_int16 Lsl, constant lhs: 35 instances; 2 rewritten
+proved 57/57  IntShift Naked_int16 Lsl, constant rhs: 19 instances; 2 rewritten
+proved 105/105  IntShift Naked_int16 Lsr, constant lhs: 35 instances; 2 rewritten
+proved 57/57  IntShift Naked_int16 Lsr, constant rhs: 19 instances; 2 rewritten
+proved 105/105  IntShift Naked_int32 Asr, constant lhs: 35 instances; 4 rewritten
+proved 54/54  IntShift Naked_int32 Asr, constant rhs: 18 instances; 2 rewritten
+proved 105/105  IntShift Naked_int32 Lsl, constant lhs: 35 instances; 2 rewritten
+proved 54/54  IntShift Naked_int32 Lsl, constant rhs: 18 instances; 2 rewritten
+proved 105/105  IntShift Naked_int32 Lsr, constant lhs: 35 instances; 2 rewritten
+proved 54/54  IntShift Naked_int32 Lsr, constant rhs: 18 instances; 2 rewritten
+proved 105/105  IntShift Naked_int64 Asr, constant lhs: 35 instances; 4 rewritten
+proved 54/54  IntShift Naked_int64 Asr, constant rhs: 18 instances; 2 rewritten
+proved 105/105  IntShift Naked_int64 Lsl, constant lhs: 35 instances; 2 rewritten
+proved 54/54  IntShift Naked_int64 Lsl, constant rhs: 18 instances; 2 rewritten
+proved 105/105  IntShift Naked_int64 Lsr, constant lhs: 35 instances; 2 rewritten
+proved 54/54  IntShift Naked_int64 Lsr, constant rhs: 18 instances; 2 rewritten
+proved 99/99  IntShift Naked_int8 Asr, constant lhs: 33 instances; 4 rewritten
+proved 57/57  IntShift Naked_int8 Asr, constant rhs: 19 instances; 2 rewritten
+proved 99/99  IntShift Naked_int8 Lsl, constant lhs: 33 instances; 2 rewritten
+proved 57/57  IntShift Naked_int8 Lsl, constant rhs: 19 instances; 2 rewritten
+proved 99/99  IntShift Naked_int8 Lsr, constant lhs: 33 instances; 2 rewritten
+proved 57/57  IntShift Naked_int8 Lsr, constant rhs: 19 instances; 2 rewritten
+proved 105/105  IntShift Naked_nativeint Asr, constant lhs: 35 instances; 4 rewritten
+proved 54/54  IntShift Naked_nativeint Asr, constant rhs: 18 instances; 2 rewritten
+proved 105/105  IntShift Naked_nativeint Lsl, constant lhs: 35 instances; 2 rewritten
+proved 54/54  IntShift Naked_nativeint Lsl, constant rhs: 18 instances; 2 rewritten
+proved 105/105  IntShift Naked_nativeint Lsr, constant lhs: 35 instances; 2 rewritten
+proved 54/54  IntShift Naked_nativeint Lsr, constant rhs: 18 instances; 2 rewritten
+proved 105/105  IntShift Tagged_immediate Asr, constant lhs: 35 instances; 4 rewritten
+proved 54/54  IntShift Tagged_immediate Asr, constant rhs: 18 instances; 2 rewritten
+proved 105/105  IntShift Tagged_immediate Lsl, constant lhs: 35 instances; 2 rewritten
+proved 54/54  IntShift Tagged_immediate Lsl, constant rhs: 18 instances; 2 rewritten
+proved 105/105  IntShift Tagged_immediate Lsr, constant lhs: 35 instances; 2 rewritten
+proved 54/54  IntShift Tagged_immediate Lsr, constant rhs: 18 instances; 2 rewritten
+proved 105/105  PhysEqual Tagged_immediate Eq, constant lhs: 35 instances; 0 rewritten
+proved 105/105  PhysEqual Tagged_immediate Eq, constant rhs: 35 instances; 0 rewritten
+proved 105/105  PhysEqual Tagged_immediate Neq, constant lhs: 35 instances; 0 rewritten
+proved 105/105  PhysEqual Tagged_immediate Neq, constant rhs: 35 instances; 0 rewritten
+## Fusion
+proved 864/864  an or of a shifted value feeding an addition (add_const, prefer_add): 288 instances; 216 rewritten
+proved 129/129  bitwise constants feeding bitwise operations (xor_const, or_const, and_const, not_int): 43 instances; 18 rewritten
+proved 378/378  compare result against a constant (tag_int, cmp_int): 126 instances; 108 rewritten
+proved 672/672  constant additions feeding a comparison (eq, cmp_int): 224 instances; 0 rewritten
+proved 144/144  constant additions feeding a shift (lsl_int, lsl_int_caml_raw): 48 instances; 0 rewritten
+proved 576/576  constant additions feeding arithmetic (add_const, sub_int, mul_int): 192 instances; 32 rewritten
+proved 756/756  constant shifts feeding shifts (lsl_int, lsr_int, asr_int): 252 instances; 0 rewritten
+proved 396/396  equality with a constant minus a variable (eq): 132 instances; 0 rewritten
+proved 450/450  lnot in comparisons (cmp_int): 150 instances; 0 rewritten
+proved 30/30  not of a float comparison (mk_not): 10 instances; 0 rewritten
+proved 210/210  not of an integer comparison (mk_not): 70 instances; 0 rewritten
+proved 3/3  not of not (mk_not): 1 instances; 0 rewritten
+proved 18/18  selections guarded by an equality (csel): 6 instances; 0 rewritten
+proved 756/756  shifts and masks (lsr_int, asr_int, lsl_int, and_const): 252 instances; 0 rewritten
+proved 63/63  small-integer chains (low_bits, sign_extend): 21 instances; 0 rewritten
+proved 78/78  tag / untag round trips (tag_int, untag_int): 26 instances; 4 rewritten
+proved 90/90  untagging a shift result (untag_int): 30 instances; 0 rewritten
+## Equal
+proved 42/42  Equal Compare3: 14 instances; 0 rewritten
+proved 34/34  Equal FloatComp: 12 instances; 0 rewritten; 2 (instance, level) excluded: Float_comp Neq exists only through Simplify_extcall's specialisation of caml_notequal, which -Oclassic does not run (the Cmm calls it)
+proved 294/294  Equal IntArith: 98 instances; 0 rewritten
+proved 210/210  Equal IntComp: 70 instances; 0 rewritten
+proved 9/9  Equal IntShift: 3 instances; 0 rewritten
+proved 6/6  Equal PhysEqual: 2 instances; 4 rewritten
+# 16760 instances x 3 levels: excluded 50, proved 50230
+# Rule: 565 instances, 1691/1691 (instance, level) proved, differs 0, not-translatable 0, unknown 0, 4 excluded, 1100 rewritten by Simplify
+# Const: 14125 instances, 42331/42331 (instance, level) proved, differs 0, not-translatable 0, unknown 0, 44 excluded, 664 rewritten by Simplify
+# Fusion: 1871 instances, 5613/5613 (instance, level) proved, differs 0, not-translatable 0, unknown 0, 0 excluded, 378 rewritten by Simplify
+# Equal: 199 instances, 595/595 (instance, level) proved, differs 0, not-translatable 0, unknown 0, 2 excluded, 4 rewritten by Simplify
+# excluded: 37 rules, 28 constant instances (reasons above)
+# encodings per (instance, level): bv 38204, int 12026
+# encodings disagree on 0 (instance, level)

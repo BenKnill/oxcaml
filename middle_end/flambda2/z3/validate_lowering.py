@@ -65,6 +65,11 @@ check uses polymorphic (<>) on boxed float# arguments), and Boolean_not on a
 naked bool (built only by simplify_phys_equal's rewrite of [b == false], so
 the check uses [(x op y) == false] for a few comparisons op).  The
 -dflambda check confirms that each route gives the intended primitive.
+At -Oclassic Simplify does not run, so neither route does: the Boolean_not
+units' Cmm (the comparison and Phys_equal they call) is still proved
+against the model, without the -dflambda check, and the Float_comp Neq
+units, whose Cmm is a call to caml_notequal, are excluded at that level.
+-Oclassic names the code symbols without the _code suffix.
 
 With --vectors, every primitive is also run natively on fixed inputs (edge
 values, shift counts up to and past 64, NaNs, infinities, signed zeros) and
@@ -80,10 +85,12 @@ amd64 is checked; the model's 32-bit widths are listed as not run.
 Usage:
   python3 validate_lowering.py --ocamlopt PATH/TO/ocamlopt > out
   diff out validate_lowering.expect-output
-Exit status: 0 every primitive proved (and, with --vectors, every vector
-agrees); 1 a primitive differs, is not translatable, has the wrong flambda2
-primitive, or z3 gives up, or a vector differs; 2 setup error (compiler,
-dumps, rules).  It takes about 45 s with z3 5.4.2 (75 s with --vectors).
+Exit status: 0 every primitive proved at every level where it is not
+excluded (and, with --vectors, every vector agrees); 1 a primitive differs,
+is not translatable, has the wrong flambda2 primitive, or z3 gives up, or a
+vector differs; 2 setup error (compiler, dumps, rules).  At the three
+default levels it takes about 85 s with z3 5.4.2 (about 300 s of CPU with
+--vectors).
 """
 
 import argparse
@@ -636,8 +643,20 @@ def cmm_functions(dump):
     return funs
 
 
+# flambda2 primitives that only Simplify makes from the units' code (see the
+# indirect routes above), and at -Oclassic: None (check the Cmm anyway) or
+# the reason the unit is excluded there.
+CLASSIC_NO_SIMPLIFY = {
+    "(Boolean_not naked)": None,
+    "<>.": "Float_comp Neq exists only through Simplify_extcall's"
+    " specialisation of caml_notequal, which -Oclassic does not run (the Cmm"
+    " calls it)",
+}
+
+
 def find_function(funs, fname):
-    pat = re.compile(rf"^caml{MODULE}__{fname}_\d+_\d+_code$")
+    # -Oclassic names the function without the _code suffix.
+    pat = re.compile(rf"^caml{MODULE}__{fname}_\d+_\d+(?:_code)?$")
     hits = [n for n in funs if pat.match(n)]
     if len(hits) != 1:
         raise SetupError(f"expected one Cmm function for {fname}, found {hits}")
@@ -649,13 +668,15 @@ def flambda_prims(dump, fname):
     "on exit from Flambda", the term To_cmm lowers) of [fname]'s code."""
     ms = [
         m
-        for m in re.finditer(rf"\n\s*\(?caml{MODULE}__{fname}_\d+_\d+_code =", dump)
+        for m in re.finditer(
+            rf"\n\s*\(?caml{MODULE}__{fname}_\d+_\d+(?:_code)? =", dump
+        )
         if not dump[m.end() : m.end() + 40].lstrip().startswith("(Deleted)")
     ]
     if len(ms) != 1:
         raise SetupError(f"expected one -dflambda code for {fname}, found {len(ms)}")
     m = ms[0]
-    nxt = re.search(rf"\n\s*caml{MODULE}__\w+_code =|\n\S", dump[m.end() :])
+    nxt = re.search(rf"\n\s*\(?caml{MODULE}__\w+ =|\n\S", dump[m.end() :])
     block = dump[m.end() : m.end() + nxt.start()] if nxt else dump[m.end() :]
     return re.findall(r"#One =\s*\(\((\([^()]*\)|[^\s()]+)", block)
 
@@ -1573,7 +1594,9 @@ def main():
         help="bytecode compiler for replays (default: ocamlc next to --ocamlopt)",
     )
     ap.add_argument(
-        "--opt", default="-O3,default", help="comma-separated optimisation levels"
+        "--opt",
+        default="-O3,default,-Oclassic",
+        help="comma-separated optimisation levels",
     )
     ap.add_argument("--simplify-dir", default=X.SIMPLIFY_DIR)
     ap.add_argument("--only", help="regexp: check only the units whose id matches")
@@ -1653,6 +1676,17 @@ def main():
             bad = [p for p in prims if p not in u.flambda] + [
                 p for p in u.flambda[:1] if prims.count(p) != 1
             ]
+            if bad and lv == "-Oclassic" and u.flambda[0] in CLASSIC_NO_SIMPLIFY:
+                why = CLASSIC_NO_SIMPLIFY[u.flambda[0]]
+                if why is not None:
+                    verdicts.append("excluded")
+                    details.append(f"{lv}: excluded: {why}")
+                    continue
+                details.append(
+                    f"{lv}: flambda2 body has {prims}: Simplify, which makes"
+                    f" {u.flambda[0]}, does not run; the Cmm is still checked"
+                )
+                bad = []
             if bad:
                 verdicts.append("wrong-flambda")
                 details.append(
@@ -1670,7 +1704,7 @@ def main():
                 details.append(f"{lv}: {describe_cex(u, cex)}")
         for v in verdicts:
             counts[v] = counts.get(v, 0) + 1
-        if set(verdicts) == {"proved"}:
+        if "proved" in verdicts and set(verdicts) <= {"proved", "excluded"}:
             all_proved.add(u.uid)
         n = len(needed.get(u.uid, []))
         print(
@@ -1750,7 +1784,7 @@ def main():
     )
     if not args.keep:
         shutil.rmtree(work, ignore_errors=True)
-    return 0 if set(counts) <= {"proved"} else 1
+    return 0 if set(counts) <= {"proved", "excluded"} else 1
 
 
 if __name__ == "__main__":

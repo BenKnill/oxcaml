@@ -17,8 +17,10 @@ MAKECMDGOALS ?= defaultentry
 
 CLEAN_TARGET_NAMES=clean partialclean distclean
 
-# Targets that only run scripts over the sources.
-SOURCE_CHECK_TARGET_NAMES=check-flambda2-z3 promote-flambda2-z3
+# Targets that only run scripts over the sources (the lowering checks also
+# run a compiler, which they are given or find in _install).
+SOURCE_CHECK_TARGET_NAMES=check-flambda2-z3 promote-flambda2-z3 \
+  check-flambda2-lowering promote-flambda2-lowering
 
 # Some special targets ('*clean', 'configure' and the source checks) do not
 # require configuration.

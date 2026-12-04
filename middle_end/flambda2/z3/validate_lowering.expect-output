@@ -1,249 +1,260 @@
-# Cmm lowering against the model of algebraic_rules.py, amd64, levels -O3, default
+# Cmm lowering against the model of algebraic_rules.py, amd64, levels -O3, default, -Oclassic
 # verdict per level  unit  OCaml primitive  [flambda2 primitive]  rules relying on it
-proved   proved    IntArith Tagged_immediate Add  %int_add  [+Tagged_immediate]  2 rules
-proved   proved    IntArith Tagged_immediate Sub  %int_sub  [-Tagged_immediate]  2 rules
-proved   proved    IntArith Tagged_immediate Mul  %int_mul  [*Tagged_immediate]  6 rules
-proved   proved    IntArith Tagged_immediate Div Signed (unchecked)  %int_unsafe_div  [/Tagged_immediate]  2 rules
-proved   proved    IntArith Tagged_immediate Div Signed (checked)  %int_div  [/Tagged_immediate]  0 rules
-proved   proved    IntArith Tagged_immediate Div Unsigned (unchecked)  %int_unsafe_unsigned_div  [/uTagged_immediate]  1 rules
-proved   proved    IntArith Tagged_immediate Div Unsigned (checked)  %int_unsigned_div  [/uTagged_immediate]  0 rules
-proved   proved    IntArith Tagged_immediate Mod Signed (unchecked)  %int_unsafe_mod  [modTagged_immediate]  2 rules
-proved   proved    IntArith Tagged_immediate Mod Signed (checked)  %int_mod  [modTagged_immediate]  0 rules
-proved   proved    IntArith Tagged_immediate Mod Unsigned (unchecked)  %int_unsafe_unsigned_mod  [moduTagged_immediate]  1 rules
-proved   proved    IntArith Tagged_immediate Mod Unsigned (checked)  %int_unsigned_mod  [moduTagged_immediate]  0 rules
-proved   proved    IntArith Tagged_immediate And  %int_and  [andTagged_immediate]  4 rules
-proved   proved    IntArith Tagged_immediate Or  %int_or  [orTagged_immediate]  4 rules
-proved   proved    IntArith Tagged_immediate Xor  %int_xor  [xorTagged_immediate]  4 rules
-proved   proved    IntUnary Tagged_immediate Neg  %int_neg  [-Tagged_immediate]  4 rules
-proved   proved    IntUnary Tagged_immediate Not  %int_not  [not]  2 rules
-proved   proved    IntShift Tagged_immediate Lsl  %int_lsl  [lsl]  2 rules
-proved   proved    IntShift Tagged_immediate Lsr  %int_lsr  [lsr]  2 rules
-proved   proved    IntShift Tagged_immediate Asr  %int_asr  [asr]  3 rules
-proved   proved    IntComp Tagged_immediate Eq  %int_equal  [Tagged_immediate=]  40 rules
-proved   proved    IntComp Tagged_immediate Neq  %int_notequal  [Tagged_immediate<>]  40 rules
-proved   proved    IntComp Tagged_immediate Lt Signed  %int_lessthan  [Tagged_immediate<]  30 rules
-proved   proved    IntComp Tagged_immediate Gt Signed  %int_greaterthan  [Tagged_immediate>]  30 rules
-proved   proved    IntComp Tagged_immediate Le Signed  %int_lessequal  [Tagged_immediate<=]  30 rules
-proved   proved    IntComp Tagged_immediate Ge Signed  %int_greaterequal  [Tagged_immediate>=]  30 rules
-proved   proved    IntComp Tagged_immediate Lt Unsigned  %int_unsigned_lessthan  [Tagged_immediate<u]  16 rules
-proved   proved    IntComp Tagged_immediate Gt Unsigned  %int_unsigned_greaterthan  [Tagged_immediate>u]  16 rules
-proved   proved    IntComp Tagged_immediate Le Unsigned  %int_unsigned_lessequal  [Tagged_immediate<=u]  16 rules
-proved   proved    IntComp Tagged_immediate Ge Unsigned  %int_unsigned_greaterequal  [Tagged_immediate>=u]  16 rules
-proved   proved    Compare3 Tagged_immediate Signed  %int_compare  [Tagged_immediate<compare>]  20 rules
-proved   proved    Compare3 Tagged_immediate Unsigned  %int_unsigned_compare  [Tagged_immediate<compareu>]  20 rules
-proved   proved    IntArith Naked_immediate Add  %int#_add  [+Naked_immediate]  2 rules
-proved   proved    IntArith Naked_immediate Sub  %int#_sub  [-Naked_immediate]  2 rules
-proved   proved    IntArith Naked_immediate Mul  %int#_mul  [*Naked_immediate]  6 rules
-proved   proved    IntArith Naked_immediate Div Signed (unchecked)  %int#_unsafe_div  [/Naked_immediate]  2 rules
-proved   proved    IntArith Naked_immediate Div Signed (checked)  %int#_div  [/Naked_immediate]  0 rules
-proved   proved    IntArith Naked_immediate Div Unsigned (unchecked)  %int#_unsafe_unsigned_div  [/uNaked_immediate]  1 rules
-proved   proved    IntArith Naked_immediate Div Unsigned (checked)  %int#_unsigned_div  [/uNaked_immediate]  0 rules
-proved   proved    IntArith Naked_immediate Mod Signed (unchecked)  %int#_unsafe_mod  [modNaked_immediate]  2 rules
-proved   proved    IntArith Naked_immediate Mod Signed (checked)  %int#_mod  [modNaked_immediate]  0 rules
-proved   proved    IntArith Naked_immediate Mod Unsigned (unchecked)  %int#_unsafe_unsigned_mod  [moduNaked_immediate]  1 rules
-proved   proved    IntArith Naked_immediate Mod Unsigned (checked)  %int#_unsigned_mod  [moduNaked_immediate]  0 rules
-proved   proved    IntArith Naked_immediate And  %int#_and  [andNaked_immediate]  4 rules
-proved   proved    IntArith Naked_immediate Or  %int#_or  [orNaked_immediate]  4 rules
-proved   proved    IntArith Naked_immediate Xor  %int#_xor  [xorNaked_immediate]  4 rules
-proved   proved    IntUnary Naked_immediate Neg  %int#_neg  [-Naked_immediate]  4 rules
-proved   proved    IntUnary Naked_immediate Not  %int#_not  [not]  2 rules
-proved   proved    IntShift Naked_immediate Lsl  %int#_lsl  [lsl]  2 rules
-proved   proved    IntShift Naked_immediate Lsr  %int#_lsr  [lsr]  2 rules
-proved   proved    IntShift Naked_immediate Asr  %int#_asr  [asr]  3 rules
-proved   proved    IntComp Naked_immediate Eq  %int#_equal  [Naked_immediate=]  12 rules
-proved   proved    IntComp Naked_immediate Neq  %int#_notequal  [Naked_immediate<>]  12 rules
-proved   proved    IntComp Naked_immediate Lt Signed  %int#_lessthan  [Naked_immediate<]  2 rules
-proved   proved    IntComp Naked_immediate Gt Signed  %int#_greaterthan  [Naked_immediate>]  2 rules
-proved   proved    IntComp Naked_immediate Le Signed  %int#_lessequal  [Naked_immediate<=]  2 rules
-proved   proved    IntComp Naked_immediate Ge Signed  %int#_greaterequal  [Naked_immediate>=]  2 rules
-proved   proved    IntComp Naked_immediate Lt Unsigned  %int#_unsigned_lessthan  [Naked_immediate<u]  2 rules
-proved   proved    IntComp Naked_immediate Gt Unsigned  %int#_unsigned_greaterthan  [Naked_immediate>u]  2 rules
-proved   proved    IntComp Naked_immediate Le Unsigned  %int#_unsigned_lessequal  [Naked_immediate<=u]  2 rules
-proved   proved    IntComp Naked_immediate Ge Unsigned  %int#_unsigned_greaterequal  [Naked_immediate>=u]  2 rules
-proved   proved    Compare3 Naked_immediate Signed  %int#_compare  [Naked_immediate<compare>]  20 rules
-proved   proved    Compare3 Naked_immediate Unsigned  %int#_unsigned_compare  [Naked_immediate<compareu>]  20 rules
-proved   proved    IntArith Naked_int8 Add  %int8#_add  [+Naked_int8]  2 rules
-proved   proved    IntArith Naked_int8 Sub  %int8#_sub  [-Naked_int8]  2 rules
-proved   proved    IntArith Naked_int8 Mul  %int8#_mul  [*Naked_int8]  6 rules
-proved   proved    IntArith Naked_int8 Div Signed (unchecked)  %int8#_unsafe_div  [/Naked_int8]  2 rules
-proved   proved    IntArith Naked_int8 Div Signed (checked)  %int8#_div  [/Naked_int8]  0 rules
-proved   proved    IntArith Naked_int8 Div Unsigned (unchecked)  %int8#_unsafe_unsigned_div  [/uNaked_int8]  1 rules
-proved   proved    IntArith Naked_int8 Div Unsigned (checked)  %int8#_unsigned_div  [/uNaked_int8]  0 rules
-proved   proved    IntArith Naked_int8 Mod Signed (unchecked)  %int8#_unsafe_mod  [modNaked_int8]  2 rules
-proved   proved    IntArith Naked_int8 Mod Signed (checked)  %int8#_mod  [modNaked_int8]  0 rules
-proved   proved    IntArith Naked_int8 Mod Unsigned (unchecked)  %int8#_unsafe_unsigned_mod  [moduNaked_int8]  1 rules
-proved   proved    IntArith Naked_int8 Mod Unsigned (checked)  %int8#_unsigned_mod  [moduNaked_int8]  0 rules
-proved   proved    IntArith Naked_int8 And  %int8#_and  [andNaked_int8]  4 rules
-proved   proved    IntArith Naked_int8 Or  %int8#_or  [orNaked_int8]  4 rules
-proved   proved    IntArith Naked_int8 Xor  %int8#_xor  [xorNaked_int8]  4 rules
-proved   proved    IntUnary Naked_int8 Neg  %int8#_neg  [-Naked_int8]  4 rules
-proved   proved    IntUnary Naked_int8 Not  %int8#_not  [not]  2 rules
-proved   proved    IntShift Naked_int8 Lsl  %int8#_lsl  [lsl]  2 rules
-proved   proved    IntShift Naked_int8 Lsr  %int8#_lsr  [lsr]  2 rules
-proved   proved    IntShift Naked_int8 Asr  %int8#_asr  [asr]  3 rules
-proved   proved    IntComp Naked_int8 Eq  %int8#_equal  [Naked_int8=]  12 rules
-proved   proved    IntComp Naked_int8 Neq  %int8#_notequal  [Naked_int8<>]  12 rules
-proved   proved    IntComp Naked_int8 Lt Signed  %int8#_lessthan  [Naked_int8<]  2 rules
-proved   proved    IntComp Naked_int8 Gt Signed  %int8#_greaterthan  [Naked_int8>]  2 rules
-proved   proved    IntComp Naked_int8 Le Signed  %int8#_lessequal  [Naked_int8<=]  2 rules
-proved   proved    IntComp Naked_int8 Ge Signed  %int8#_greaterequal  [Naked_int8>=]  2 rules
-proved   proved    IntComp Naked_int8 Lt Unsigned  %int8#_unsigned_lessthan  [Naked_int8<u]  2 rules
-proved   proved    IntComp Naked_int8 Gt Unsigned  %int8#_unsigned_greaterthan  [Naked_int8>u]  2 rules
-proved   proved    IntComp Naked_int8 Le Unsigned  %int8#_unsigned_lessequal  [Naked_int8<=u]  2 rules
-proved   proved    IntComp Naked_int8 Ge Unsigned  %int8#_unsigned_greaterequal  [Naked_int8>=u]  2 rules
-proved   proved    Compare3 Naked_int8 Signed  %int8#_compare  [Naked_int8<compare>]  20 rules
-proved   proved    Compare3 Naked_int8 Unsigned  %int8#_unsigned_compare  [Naked_int8<compareu>]  20 rules
-proved   proved    IntArith Naked_int16 Add  %int16#_add  [+Naked_int16]  2 rules
-proved   proved    IntArith Naked_int16 Sub  %int16#_sub  [-Naked_int16]  2 rules
-proved   proved    IntArith Naked_int16 Mul  %int16#_mul  [*Naked_int16]  6 rules
-proved   proved    IntArith Naked_int16 Div Signed (unchecked)  %int16#_unsafe_div  [/Naked_int16]  2 rules
-proved   proved    IntArith Naked_int16 Div Signed (checked)  %int16#_div  [/Naked_int16]  0 rules
-proved   proved    IntArith Naked_int16 Div Unsigned (unchecked)  %int16#_unsafe_unsigned_div  [/uNaked_int16]  1 rules
-proved   proved    IntArith Naked_int16 Div Unsigned (checked)  %int16#_unsigned_div  [/uNaked_int16]  0 rules
-proved   proved    IntArith Naked_int16 Mod Signed (unchecked)  %int16#_unsafe_mod  [modNaked_int16]  2 rules
-proved   proved    IntArith Naked_int16 Mod Signed (checked)  %int16#_mod  [modNaked_int16]  0 rules
-proved   proved    IntArith Naked_int16 Mod Unsigned (unchecked)  %int16#_unsafe_unsigned_mod  [moduNaked_int16]  1 rules
-proved   proved    IntArith Naked_int16 Mod Unsigned (checked)  %int16#_unsigned_mod  [moduNaked_int16]  0 rules
-proved   proved    IntArith Naked_int16 And  %int16#_and  [andNaked_int16]  4 rules
-proved   proved    IntArith Naked_int16 Or  %int16#_or  [orNaked_int16]  4 rules
-proved   proved    IntArith Naked_int16 Xor  %int16#_xor  [xorNaked_int16]  4 rules
-proved   proved    IntUnary Naked_int16 Neg  %int16#_neg  [-Naked_int16]  4 rules
-proved   proved    IntUnary Naked_int16 Not  %int16#_not  [not]  2 rules
-proved   proved    IntShift Naked_int16 Lsl  %int16#_lsl  [lsl]  2 rules
-proved   proved    IntShift Naked_int16 Lsr  %int16#_lsr  [lsr]  2 rules
-proved   proved    IntShift Naked_int16 Asr  %int16#_asr  [asr]  3 rules
-proved   proved    IntComp Naked_int16 Eq  %int16#_equal  [Naked_int16=]  12 rules
-proved   proved    IntComp Naked_int16 Neq  %int16#_notequal  [Naked_int16<>]  12 rules
-proved   proved    IntComp Naked_int16 Lt Signed  %int16#_lessthan  [Naked_int16<]  2 rules
-proved   proved    IntComp Naked_int16 Gt Signed  %int16#_greaterthan  [Naked_int16>]  2 rules
-proved   proved    IntComp Naked_int16 Le Signed  %int16#_lessequal  [Naked_int16<=]  2 rules
-proved   proved    IntComp Naked_int16 Ge Signed  %int16#_greaterequal  [Naked_int16>=]  2 rules
-proved   proved    IntComp Naked_int16 Lt Unsigned  %int16#_unsigned_lessthan  [Naked_int16<u]  2 rules
-proved   proved    IntComp Naked_int16 Gt Unsigned  %int16#_unsigned_greaterthan  [Naked_int16>u]  2 rules
-proved   proved    IntComp Naked_int16 Le Unsigned  %int16#_unsigned_lessequal  [Naked_int16<=u]  2 rules
-proved   proved    IntComp Naked_int16 Ge Unsigned  %int16#_unsigned_greaterequal  [Naked_int16>=u]  2 rules
-proved   proved    Compare3 Naked_int16 Signed  %int16#_compare  [Naked_int16<compare>]  20 rules
-proved   proved    Compare3 Naked_int16 Unsigned  %int16#_unsigned_compare  [Naked_int16<compareu>]  20 rules
-proved   proved    IntArith Naked_int32 Add  %int32#_add  [+Naked_int32]  2 rules
-proved   proved    IntArith Naked_int32 Sub  %int32#_sub  [-Naked_int32]  2 rules
-proved   proved    IntArith Naked_int32 Mul  %int32#_mul  [*Naked_int32]  6 rules
-proved   proved    IntArith Naked_int32 Div Signed (unchecked)  %int32#_unsafe_div  [/Naked_int32]  2 rules
-proved   proved    IntArith Naked_int32 Div Signed (checked)  %int32#_div  [/Naked_int32]  0 rules
-proved   proved    IntArith Naked_int32 Div Unsigned (unchecked)  %int32#_unsafe_unsigned_div  [/uNaked_int32]  1 rules
-proved   proved    IntArith Naked_int32 Div Unsigned (checked)  %int32#_unsigned_div  [/uNaked_int32]  0 rules
-proved   proved    IntArith Naked_int32 Mod Signed (unchecked)  %int32#_unsafe_mod  [modNaked_int32]  2 rules
-proved   proved    IntArith Naked_int32 Mod Signed (checked)  %int32#_mod  [modNaked_int32]  0 rules
-proved   proved    IntArith Naked_int32 Mod Unsigned (unchecked)  %int32#_unsafe_unsigned_mod  [moduNaked_int32]  1 rules
-proved   proved    IntArith Naked_int32 Mod Unsigned (checked)  %int32#_unsigned_mod  [moduNaked_int32]  0 rules
-proved   proved    IntArith Naked_int32 And  %int32#_and  [andNaked_int32]  4 rules
-proved   proved    IntArith Naked_int32 Or  %int32#_or  [orNaked_int32]  4 rules
-proved   proved    IntArith Naked_int32 Xor  %int32#_xor  [xorNaked_int32]  4 rules
-proved   proved    IntUnary Naked_int32 Neg  %int32#_neg  [-Naked_int32]  4 rules
-proved   proved    IntUnary Naked_int32 Not  %int32#_not  [not]  2 rules
-proved   proved    IntShift Naked_int32 Lsl  %int32#_lsl  [lsl]  2 rules
-proved   proved    IntShift Naked_int32 Lsr  %int32#_lsr  [lsr]  2 rules
-proved   proved    IntShift Naked_int32 Asr  %int32#_asr  [asr]  3 rules
-proved   proved    IntComp Naked_int32 Eq  %int32#_equal  [Naked_int32=]  12 rules
-proved   proved    IntComp Naked_int32 Neq  %int32#_notequal  [Naked_int32<>]  12 rules
-proved   proved    IntComp Naked_int32 Lt Signed  %int32#_lessthan  [Naked_int32<]  2 rules
-proved   proved    IntComp Naked_int32 Gt Signed  %int32#_greaterthan  [Naked_int32>]  2 rules
-proved   proved    IntComp Naked_int32 Le Signed  %int32#_lessequal  [Naked_int32<=]  2 rules
-proved   proved    IntComp Naked_int32 Ge Signed  %int32#_greaterequal  [Naked_int32>=]  2 rules
-proved   proved    IntComp Naked_int32 Lt Unsigned  %int32#_unsigned_lessthan  [Naked_int32<u]  2 rules
-proved   proved    IntComp Naked_int32 Gt Unsigned  %int32#_unsigned_greaterthan  [Naked_int32>u]  2 rules
-proved   proved    IntComp Naked_int32 Le Unsigned  %int32#_unsigned_lessequal  [Naked_int32<=u]  2 rules
-proved   proved    IntComp Naked_int32 Ge Unsigned  %int32#_unsigned_greaterequal  [Naked_int32>=u]  2 rules
-proved   proved    Compare3 Naked_int32 Signed  %int32#_compare  [Naked_int32<compare>]  20 rules
-proved   proved    Compare3 Naked_int32 Unsigned  %int32#_unsigned_compare  [Naked_int32<compareu>]  20 rules
-proved   proved    IntArith Naked_int64 Add  %int64#_add  [+Naked_int64]  2 rules
-proved   proved    IntArith Naked_int64 Sub  %int64#_sub  [-Naked_int64]  2 rules
-proved   proved    IntArith Naked_int64 Mul  %int64#_mul  [*Naked_int64]  6 rules
-proved   proved    IntArith Naked_int64 Div Signed (unchecked)  %int64#_unsafe_div  [/Naked_int64]  2 rules
-proved   proved    IntArith Naked_int64 Div Signed (checked)  %int64#_div  [/Naked_int64]  0 rules
-proved   proved    IntArith Naked_int64 Div Unsigned (unchecked)  %int64#_unsafe_unsigned_div  [/uNaked_int64]  1 rules
-proved   proved    IntArith Naked_int64 Div Unsigned (checked)  %int64#_unsigned_div  [/uNaked_int64]  0 rules
-proved   proved    IntArith Naked_int64 Mod Signed (unchecked)  %int64#_unsafe_mod  [modNaked_int64]  2 rules
-proved   proved    IntArith Naked_int64 Mod Signed (checked)  %int64#_mod  [modNaked_int64]  0 rules
-proved   proved    IntArith Naked_int64 Mod Unsigned (unchecked)  %int64#_unsafe_unsigned_mod  [moduNaked_int64]  1 rules
-proved   proved    IntArith Naked_int64 Mod Unsigned (checked)  %int64#_unsigned_mod  [moduNaked_int64]  0 rules
-proved   proved    IntArith Naked_int64 And  %int64#_and  [andNaked_int64]  4 rules
-proved   proved    IntArith Naked_int64 Or  %int64#_or  [orNaked_int64]  4 rules
-proved   proved    IntArith Naked_int64 Xor  %int64#_xor  [xorNaked_int64]  4 rules
-proved   proved    IntUnary Naked_int64 Neg  %int64#_neg  [-Naked_int64]  4 rules
-proved   proved    IntUnary Naked_int64 Not  %int64#_not  [not]  2 rules
-proved   proved    IntShift Naked_int64 Lsl  %int64#_lsl  [lsl]  2 rules
-proved   proved    IntShift Naked_int64 Lsr  %int64#_lsr  [lsr]  2 rules
-proved   proved    IntShift Naked_int64 Asr  %int64#_asr  [asr]  3 rules
-proved   proved    IntComp Naked_int64 Eq  %int64#_equal  [Naked_int64=]  12 rules
-proved   proved    IntComp Naked_int64 Neq  %int64#_notequal  [Naked_int64<>]  12 rules
-proved   proved    IntComp Naked_int64 Lt Signed  %int64#_lessthan  [Naked_int64<]  2 rules
-proved   proved    IntComp Naked_int64 Gt Signed  %int64#_greaterthan  [Naked_int64>]  2 rules
-proved   proved    IntComp Naked_int64 Le Signed  %int64#_lessequal  [Naked_int64<=]  2 rules
-proved   proved    IntComp Naked_int64 Ge Signed  %int64#_greaterequal  [Naked_int64>=]  2 rules
-proved   proved    IntComp Naked_int64 Lt Unsigned  %int64#_unsigned_lessthan  [Naked_int64<u]  2 rules
-proved   proved    IntComp Naked_int64 Gt Unsigned  %int64#_unsigned_greaterthan  [Naked_int64>u]  2 rules
-proved   proved    IntComp Naked_int64 Le Unsigned  %int64#_unsigned_lessequal  [Naked_int64<=u]  2 rules
-proved   proved    IntComp Naked_int64 Ge Unsigned  %int64#_unsigned_greaterequal  [Naked_int64>=u]  2 rules
-proved   proved    Compare3 Naked_int64 Signed  %int64#_compare  [Naked_int64<compare>]  20 rules
-proved   proved    Compare3 Naked_int64 Unsigned  %int64#_unsigned_compare  [Naked_int64<compareu>]  20 rules
-proved   proved    IntArith Naked_nativeint Add  %nativeint#_add  [+Naked_nativeint]  2 rules
-proved   proved    IntArith Naked_nativeint Sub  %nativeint#_sub  [-Naked_nativeint]  2 rules
-proved   proved    IntArith Naked_nativeint Mul  %nativeint#_mul  [*Naked_nativeint]  6 rules
-proved   proved    IntArith Naked_nativeint Div Signed (unchecked)  %nativeint#_unsafe_div  [/Naked_nativeint]  2 rules
-proved   proved    IntArith Naked_nativeint Div Signed (checked)  %nativeint#_div  [/Naked_nativeint]  0 rules
-proved   proved    IntArith Naked_nativeint Div Unsigned (unchecked)  %nativeint#_unsafe_unsigned_div  [/uNaked_nativeint]  1 rules
-proved   proved    IntArith Naked_nativeint Div Unsigned (checked)  %nativeint#_unsigned_div  [/uNaked_nativeint]  0 rules
-proved   proved    IntArith Naked_nativeint Mod Signed (unchecked)  %nativeint#_unsafe_mod  [modNaked_nativeint]  2 rules
-proved   proved    IntArith Naked_nativeint Mod Signed (checked)  %nativeint#_mod  [modNaked_nativeint]  0 rules
-proved   proved    IntArith Naked_nativeint Mod Unsigned (unchecked)  %nativeint#_unsafe_unsigned_mod  [moduNaked_nativeint]  1 rules
-proved   proved    IntArith Naked_nativeint Mod Unsigned (checked)  %nativeint#_unsigned_mod  [moduNaked_nativeint]  0 rules
-proved   proved    IntArith Naked_nativeint And  %nativeint#_and  [andNaked_nativeint]  4 rules
-proved   proved    IntArith Naked_nativeint Or  %nativeint#_or  [orNaked_nativeint]  4 rules
-proved   proved    IntArith Naked_nativeint Xor  %nativeint#_xor  [xorNaked_nativeint]  4 rules
-proved   proved    IntUnary Naked_nativeint Neg  %nativeint#_neg  [-Naked_nativeint]  4 rules
-proved   proved    IntUnary Naked_nativeint Not  %nativeint#_not  [not]  2 rules
-proved   proved    IntShift Naked_nativeint Lsl  %nativeint#_lsl  [lsl]  2 rules
-proved   proved    IntShift Naked_nativeint Lsr  %nativeint#_lsr  [lsr]  2 rules
-proved   proved    IntShift Naked_nativeint Asr  %nativeint#_asr  [asr]  3 rules
-proved   proved    IntComp Naked_nativeint Eq  %nativeint#_equal  [Naked_nativeint=]  12 rules
-proved   proved    IntComp Naked_nativeint Neq  %nativeint#_notequal  [Naked_nativeint<>]  12 rules
-proved   proved    IntComp Naked_nativeint Lt Signed  %nativeint#_lessthan  [Naked_nativeint<]  2 rules
-proved   proved    IntComp Naked_nativeint Gt Signed  %nativeint#_greaterthan  [Naked_nativeint>]  2 rules
-proved   proved    IntComp Naked_nativeint Le Signed  %nativeint#_lessequal  [Naked_nativeint<=]  2 rules
-proved   proved    IntComp Naked_nativeint Ge Signed  %nativeint#_greaterequal  [Naked_nativeint>=]  2 rules
-proved   proved    IntComp Naked_nativeint Lt Unsigned  %nativeint#_unsigned_lessthan  [Naked_nativeint<u]  2 rules
-proved   proved    IntComp Naked_nativeint Gt Unsigned  %nativeint#_unsigned_greaterthan  [Naked_nativeint>u]  2 rules
-proved   proved    IntComp Naked_nativeint Le Unsigned  %nativeint#_unsigned_lessequal  [Naked_nativeint<=u]  2 rules
-proved   proved    IntComp Naked_nativeint Ge Unsigned  %nativeint#_unsigned_greaterequal  [Naked_nativeint>=u]  2 rules
-proved   proved    Compare3 Naked_nativeint Signed  %nativeint#_compare  [Naked_nativeint<compare>]  20 rules
-proved   proved    Compare3 Naked_nativeint Unsigned  %nativeint#_unsigned_compare  [Naked_nativeint<compareu>]  20 rules
-proved   proved    FloatComp Float64 Eq  %float#_ordered_and_equal  [=.]  2 rules
-proved   proved    FloatComp Float64 Neq  %notequal on %box_float  [<>.]  2 rules
-proved   proved    FloatComp Float64 Lt  %float#_ordered_and_lessthan  [<.]  2 rules
-proved   proved    FloatComp Float64 Gt  %float#_ordered_and_greaterthan  [>.]  2 rules
-proved   proved    FloatComp Float64 Le  %float#_ordered_and_lessequal  [<=.]  2 rules
-proved   proved    FloatComp Float64 Ge  %float#_ordered_and_greaterequal  [>=.]  2 rules
-proved   proved    FloatComp Float32 Eq  %float32#_ordered_and_equal  [=.]  2 rules
-proved   proved    FloatComp Float32 Neq  %notequal on %box_float32  [<>.]  2 rules
-proved   proved    FloatComp Float32 Lt  %float32#_ordered_and_lessthan  [<.]  2 rules
-proved   proved    FloatComp Float32 Gt  %float32#_ordered_and_greaterthan  [>.]  2 rules
-proved   proved    FloatComp Float32 Le  %float32#_ordered_and_lessequal  [<=.]  2 rules
-proved   proved    FloatComp Float32 Ge  %float32#_ordered_and_greaterequal  [>=.]  2 rules
-proved   proved    PhysEqual Tagged_immediate Eq  %eq  [(Phys_equal Eq)]  32 rules
-proved   proved    PhysEqual Tagged_immediate Neq  %noteq  [(Phys_equal Neq)]  32 rules
-proved   proved    Untag_imm  %int#_of_int  [Untag_imm]  4 rules
-proved   proved    Tag_imm  %int_of_int#  [Tag_imm]  0 rules
-proved   proved    Boolean_not Tagged_bool  %boolnot  [Boolean_not]  0 rules
-proved   proved    Boolean_not Naked_bool of IntComp Tagged_immediate Lt Signed  %eq on %int_lessthan  [(Boolean_not naked)]  4 rules
-proved   proved    Boolean_not Naked_bool of IntComp Tagged_immediate Eq  %eq on %int_equal  [(Boolean_not naked)]  4 rules
-proved   proved    Boolean_not Naked_bool of IntComp Naked_int8 Ge Unsigned  %eq on %int8#_unsigned_greaterequal  [(Boolean_not naked)]  4 rules
-proved   proved    Boolean_not Naked_bool of IntComp Naked_int64 Le Signed  %eq on %int64#_lessequal  [(Boolean_not naked)]  4 rules
-proved   proved    Boolean_not Naked_bool of FloatComp Float64 Lt  %eq on %float#_ordered_and_lessthan  [(Boolean_not naked)]  4 rules
-proved   proved    Boolean_not Naked_bool of FloatComp Float64 Eq  %eq on %float#_ordered_and_equal  [(Boolean_not naked)]  4 rules
-proved   proved    Boolean_not Naked_bool of FloatComp Float64 Ge  %eq on %float#_ordered_and_greaterequal  [(Boolean_not naked)]  4 rules
-proved   proved    Boolean_not Naked_bool of FloatComp Float32 Le  %eq on %float32#_ordered_and_lessequal  [(Boolean_not naked)]  4 rules
-proved   proved    Boolean_not Naked_bool of FloatComp Float32 Gt  %eq on %float32#_ordered_and_greaterthan  [(Boolean_not naked)]  4 rules
-# 243 units x 2 levels: proved 486
+proved   proved   proved    IntArith Tagged_immediate Add  %int_add  [+Tagged_immediate]  2 rules
+proved   proved   proved    IntArith Tagged_immediate Sub  %int_sub  [-Tagged_immediate]  2 rules
+proved   proved   proved    IntArith Tagged_immediate Mul  %int_mul  [*Tagged_immediate]  6 rules
+proved   proved   proved    IntArith Tagged_immediate Div Signed (unchecked)  %int_unsafe_div  [/Tagged_immediate]  2 rules
+proved   proved   proved    IntArith Tagged_immediate Div Signed (checked)  %int_div  [/Tagged_immediate]  0 rules
+proved   proved   proved    IntArith Tagged_immediate Div Unsigned (unchecked)  %int_unsafe_unsigned_div  [/uTagged_immediate]  1 rules
+proved   proved   proved    IntArith Tagged_immediate Div Unsigned (checked)  %int_unsigned_div  [/uTagged_immediate]  0 rules
+proved   proved   proved    IntArith Tagged_immediate Mod Signed (unchecked)  %int_unsafe_mod  [modTagged_immediate]  2 rules
+proved   proved   proved    IntArith Tagged_immediate Mod Signed (checked)  %int_mod  [modTagged_immediate]  0 rules
+proved   proved   proved    IntArith Tagged_immediate Mod Unsigned (unchecked)  %int_unsafe_unsigned_mod  [moduTagged_immediate]  1 rules
+proved   proved   proved    IntArith Tagged_immediate Mod Unsigned (checked)  %int_unsigned_mod  [moduTagged_immediate]  0 rules
+proved   proved   proved    IntArith Tagged_immediate And  %int_and  [andTagged_immediate]  4 rules
+proved   proved   proved    IntArith Tagged_immediate Or  %int_or  [orTagged_immediate]  4 rules
+proved   proved   proved    IntArith Tagged_immediate Xor  %int_xor  [xorTagged_immediate]  4 rules
+proved   proved   proved    IntUnary Tagged_immediate Neg  %int_neg  [-Tagged_immediate]  4 rules
+proved   proved   proved    IntUnary Tagged_immediate Not  %int_not  [not]  2 rules
+proved   proved   proved    IntShift Tagged_immediate Lsl  %int_lsl  [lsl]  2 rules
+proved   proved   proved    IntShift Tagged_immediate Lsr  %int_lsr  [lsr]  2 rules
+proved   proved   proved    IntShift Tagged_immediate Asr  %int_asr  [asr]  3 rules
+proved   proved   proved    IntComp Tagged_immediate Eq  %int_equal  [Tagged_immediate=]  40 rules
+proved   proved   proved    IntComp Tagged_immediate Neq  %int_notequal  [Tagged_immediate<>]  40 rules
+proved   proved   proved    IntComp Tagged_immediate Lt Signed  %int_lessthan  [Tagged_immediate<]  30 rules
+proved   proved   proved    IntComp Tagged_immediate Gt Signed  %int_greaterthan  [Tagged_immediate>]  30 rules
+proved   proved   proved    IntComp Tagged_immediate Le Signed  %int_lessequal  [Tagged_immediate<=]  30 rules
+proved   proved   proved    IntComp Tagged_immediate Ge Signed  %int_greaterequal  [Tagged_immediate>=]  30 rules
+proved   proved   proved    IntComp Tagged_immediate Lt Unsigned  %int_unsigned_lessthan  [Tagged_immediate<u]  16 rules
+proved   proved   proved    IntComp Tagged_immediate Gt Unsigned  %int_unsigned_greaterthan  [Tagged_immediate>u]  16 rules
+proved   proved   proved    IntComp Tagged_immediate Le Unsigned  %int_unsigned_lessequal  [Tagged_immediate<=u]  16 rules
+proved   proved   proved    IntComp Tagged_immediate Ge Unsigned  %int_unsigned_greaterequal  [Tagged_immediate>=u]  16 rules
+proved   proved   proved    Compare3 Tagged_immediate Signed  %int_compare  [Tagged_immediate<compare>]  20 rules
+proved   proved   proved    Compare3 Tagged_immediate Unsigned  %int_unsigned_compare  [Tagged_immediate<compareu>]  20 rules
+proved   proved   proved    IntArith Naked_immediate Add  %int#_add  [+Naked_immediate]  2 rules
+proved   proved   proved    IntArith Naked_immediate Sub  %int#_sub  [-Naked_immediate]  2 rules
+proved   proved   proved    IntArith Naked_immediate Mul  %int#_mul  [*Naked_immediate]  6 rules
+proved   proved   proved    IntArith Naked_immediate Div Signed (unchecked)  %int#_unsafe_div  [/Naked_immediate]  2 rules
+proved   proved   proved    IntArith Naked_immediate Div Signed (checked)  %int#_div  [/Naked_immediate]  0 rules
+proved   proved   proved    IntArith Naked_immediate Div Unsigned (unchecked)  %int#_unsafe_unsigned_div  [/uNaked_immediate]  1 rules
+proved   proved   proved    IntArith Naked_immediate Div Unsigned (checked)  %int#_unsigned_div  [/uNaked_immediate]  0 rules
+proved   proved   proved    IntArith Naked_immediate Mod Signed (unchecked)  %int#_unsafe_mod  [modNaked_immediate]  2 rules
+proved   proved   proved    IntArith Naked_immediate Mod Signed (checked)  %int#_mod  [modNaked_immediate]  0 rules
+proved   proved   proved    IntArith Naked_immediate Mod Unsigned (unchecked)  %int#_unsafe_unsigned_mod  [moduNaked_immediate]  1 rules
+proved   proved   proved    IntArith Naked_immediate Mod Unsigned (checked)  %int#_unsigned_mod  [moduNaked_immediate]  0 rules
+proved   proved   proved    IntArith Naked_immediate And  %int#_and  [andNaked_immediate]  4 rules
+proved   proved   proved    IntArith Naked_immediate Or  %int#_or  [orNaked_immediate]  4 rules
+proved   proved   proved    IntArith Naked_immediate Xor  %int#_xor  [xorNaked_immediate]  4 rules
+proved   proved   proved    IntUnary Naked_immediate Neg  %int#_neg  [-Naked_immediate]  4 rules
+proved   proved   proved    IntUnary Naked_immediate Not  %int#_not  [not]  2 rules
+proved   proved   proved    IntShift Naked_immediate Lsl  %int#_lsl  [lsl]  2 rules
+proved   proved   proved    IntShift Naked_immediate Lsr  %int#_lsr  [lsr]  2 rules
+proved   proved   proved    IntShift Naked_immediate Asr  %int#_asr  [asr]  3 rules
+proved   proved   proved    IntComp Naked_immediate Eq  %int#_equal  [Naked_immediate=]  12 rules
+proved   proved   proved    IntComp Naked_immediate Neq  %int#_notequal  [Naked_immediate<>]  12 rules
+proved   proved   proved    IntComp Naked_immediate Lt Signed  %int#_lessthan  [Naked_immediate<]  2 rules
+proved   proved   proved    IntComp Naked_immediate Gt Signed  %int#_greaterthan  [Naked_immediate>]  2 rules
+proved   proved   proved    IntComp Naked_immediate Le Signed  %int#_lessequal  [Naked_immediate<=]  2 rules
+proved   proved   proved    IntComp Naked_immediate Ge Signed  %int#_greaterequal  [Naked_immediate>=]  2 rules
+proved   proved   proved    IntComp Naked_immediate Lt Unsigned  %int#_unsigned_lessthan  [Naked_immediate<u]  2 rules
+proved   proved   proved    IntComp Naked_immediate Gt Unsigned  %int#_unsigned_greaterthan  [Naked_immediate>u]  2 rules
+proved   proved   proved    IntComp Naked_immediate Le Unsigned  %int#_unsigned_lessequal  [Naked_immediate<=u]  2 rules
+proved   proved   proved    IntComp Naked_immediate Ge Unsigned  %int#_unsigned_greaterequal  [Naked_immediate>=u]  2 rules
+proved   proved   proved    Compare3 Naked_immediate Signed  %int#_compare  [Naked_immediate<compare>]  20 rules
+proved   proved   proved    Compare3 Naked_immediate Unsigned  %int#_unsigned_compare  [Naked_immediate<compareu>]  20 rules
+proved   proved   proved    IntArith Naked_int8 Add  %int8#_add  [+Naked_int8]  2 rules
+proved   proved   proved    IntArith Naked_int8 Sub  %int8#_sub  [-Naked_int8]  2 rules
+proved   proved   proved    IntArith Naked_int8 Mul  %int8#_mul  [*Naked_int8]  6 rules
+proved   proved   proved    IntArith Naked_int8 Div Signed (unchecked)  %int8#_unsafe_div  [/Naked_int8]  2 rules
+proved   proved   proved    IntArith Naked_int8 Div Signed (checked)  %int8#_div  [/Naked_int8]  0 rules
+proved   proved   proved    IntArith Naked_int8 Div Unsigned (unchecked)  %int8#_unsafe_unsigned_div  [/uNaked_int8]  1 rules
+proved   proved   proved    IntArith Naked_int8 Div Unsigned (checked)  %int8#_unsigned_div  [/uNaked_int8]  0 rules
+proved   proved   proved    IntArith Naked_int8 Mod Signed (unchecked)  %int8#_unsafe_mod  [modNaked_int8]  2 rules
+proved   proved   proved    IntArith Naked_int8 Mod Signed (checked)  %int8#_mod  [modNaked_int8]  0 rules
+proved   proved   proved    IntArith Naked_int8 Mod Unsigned (unchecked)  %int8#_unsafe_unsigned_mod  [moduNaked_int8]  1 rules
+proved   proved   proved    IntArith Naked_int8 Mod Unsigned (checked)  %int8#_unsigned_mod  [moduNaked_int8]  0 rules
+proved   proved   proved    IntArith Naked_int8 And  %int8#_and  [andNaked_int8]  4 rules
+proved   proved   proved    IntArith Naked_int8 Or  %int8#_or  [orNaked_int8]  4 rules
+proved   proved   proved    IntArith Naked_int8 Xor  %int8#_xor  [xorNaked_int8]  4 rules
+proved   proved   proved    IntUnary Naked_int8 Neg  %int8#_neg  [-Naked_int8]  4 rules
+proved   proved   proved    IntUnary Naked_int8 Not  %int8#_not  [not]  2 rules
+proved   proved   proved    IntShift Naked_int8 Lsl  %int8#_lsl  [lsl]  2 rules
+proved   proved   proved    IntShift Naked_int8 Lsr  %int8#_lsr  [lsr]  2 rules
+proved   proved   proved    IntShift Naked_int8 Asr  %int8#_asr  [asr]  3 rules
+proved   proved   proved    IntComp Naked_int8 Eq  %int8#_equal  [Naked_int8=]  12 rules
+proved   proved   proved    IntComp Naked_int8 Neq  %int8#_notequal  [Naked_int8<>]  12 rules
+proved   proved   proved    IntComp Naked_int8 Lt Signed  %int8#_lessthan  [Naked_int8<]  2 rules
+proved   proved   proved    IntComp Naked_int8 Gt Signed  %int8#_greaterthan  [Naked_int8>]  2 rules
+proved   proved   proved    IntComp Naked_int8 Le Signed  %int8#_lessequal  [Naked_int8<=]  2 rules
+proved   proved   proved    IntComp Naked_int8 Ge Signed  %int8#_greaterequal  [Naked_int8>=]  2 rules
+proved   proved   proved    IntComp Naked_int8 Lt Unsigned  %int8#_unsigned_lessthan  [Naked_int8<u]  2 rules
+proved   proved   proved    IntComp Naked_int8 Gt Unsigned  %int8#_unsigned_greaterthan  [Naked_int8>u]  2 rules
+proved   proved   proved    IntComp Naked_int8 Le Unsigned  %int8#_unsigned_lessequal  [Naked_int8<=u]  2 rules
+proved   proved   proved    IntComp Naked_int8 Ge Unsigned  %int8#_unsigned_greaterequal  [Naked_int8>=u]  2 rules
+proved   proved   proved    Compare3 Naked_int8 Signed  %int8#_compare  [Naked_int8<compare>]  20 rules
+proved   proved   proved    Compare3 Naked_int8 Unsigned  %int8#_unsigned_compare  [Naked_int8<compareu>]  20 rules
+proved   proved   proved    IntArith Naked_int16 Add  %int16#_add  [+Naked_int16]  2 rules
+proved   proved   proved    IntArith Naked_int16 Sub  %int16#_sub  [-Naked_int16]  2 rules
+proved   proved   proved    IntArith Naked_int16 Mul  %int16#_mul  [*Naked_int16]  6 rules
+proved   proved   proved    IntArith Naked_int16 Div Signed (unchecked)  %int16#_unsafe_div  [/Naked_int16]  2 rules
+proved   proved   proved    IntArith Naked_int16 Div Signed (checked)  %int16#_div  [/Naked_int16]  0 rules
+proved   proved   proved    IntArith Naked_int16 Div Unsigned (unchecked)  %int16#_unsafe_unsigned_div  [/uNaked_int16]  1 rules
+proved   proved   proved    IntArith Naked_int16 Div Unsigned (checked)  %int16#_unsigned_div  [/uNaked_int16]  0 rules
+proved   proved   proved    IntArith Naked_int16 Mod Signed (unchecked)  %int16#_unsafe_mod  [modNaked_int16]  2 rules
+proved   proved   proved    IntArith Naked_int16 Mod Signed (checked)  %int16#_mod  [modNaked_int16]  0 rules
+proved   proved   proved    IntArith Naked_int16 Mod Unsigned (unchecked)  %int16#_unsafe_unsigned_mod  [moduNaked_int16]  1 rules
+proved   proved   proved    IntArith Naked_int16 Mod Unsigned (checked)  %int16#_unsigned_mod  [moduNaked_int16]  0 rules
+proved   proved   proved    IntArith Naked_int16 And  %int16#_and  [andNaked_int16]  4 rules
+proved   proved   proved    IntArith Naked_int16 Or  %int16#_or  [orNaked_int16]  4 rules
+proved   proved   proved    IntArith Naked_int16 Xor  %int16#_xor  [xorNaked_int16]  4 rules
+proved   proved   proved    IntUnary Naked_int16 Neg  %int16#_neg  [-Naked_int16]  4 rules
+proved   proved   proved    IntUnary Naked_int16 Not  %int16#_not  [not]  2 rules
+proved   proved   proved    IntShift Naked_int16 Lsl  %int16#_lsl  [lsl]  2 rules
+proved   proved   proved    IntShift Naked_int16 Lsr  %int16#_lsr  [lsr]  2 rules
+proved   proved   proved    IntShift Naked_int16 Asr  %int16#_asr  [asr]  3 rules
+proved   proved   proved    IntComp Naked_int16 Eq  %int16#_equal  [Naked_int16=]  12 rules
+proved   proved   proved    IntComp Naked_int16 Neq  %int16#_notequal  [Naked_int16<>]  12 rules
+proved   proved   proved    IntComp Naked_int16 Lt Signed  %int16#_lessthan  [Naked_int16<]  2 rules
+proved   proved   proved    IntComp Naked_int16 Gt Signed  %int16#_greaterthan  [Naked_int16>]  2 rules
+proved   proved   proved    IntComp Naked_int16 Le Signed  %int16#_lessequal  [Naked_int16<=]  2 rules
+proved   proved   proved    IntComp Naked_int16 Ge Signed  %int16#_greaterequal  [Naked_int16>=]  2 rules
+proved   proved   proved    IntComp Naked_int16 Lt Unsigned  %int16#_unsigned_lessthan  [Naked_int16<u]  2 rules
+proved   proved   proved    IntComp Naked_int16 Gt Unsigned  %int16#_unsigned_greaterthan  [Naked_int16>u]  2 rules
+proved   proved   proved    IntComp Naked_int16 Le Unsigned  %int16#_unsigned_lessequal  [Naked_int16<=u]  2 rules
+proved   proved   proved    IntComp Naked_int16 Ge Unsigned  %int16#_unsigned_greaterequal  [Naked_int16>=u]  2 rules
+proved   proved   proved    Compare3 Naked_int16 Signed  %int16#_compare  [Naked_int16<compare>]  20 rules
+proved   proved   proved    Compare3 Naked_int16 Unsigned  %int16#_unsigned_compare  [Naked_int16<compareu>]  20 rules
+proved   proved   proved    IntArith Naked_int32 Add  %int32#_add  [+Naked_int32]  2 rules
+proved   proved   proved    IntArith Naked_int32 Sub  %int32#_sub  [-Naked_int32]  2 rules
+proved   proved   proved    IntArith Naked_int32 Mul  %int32#_mul  [*Naked_int32]  6 rules
+proved   proved   proved    IntArith Naked_int32 Div Signed (unchecked)  %int32#_unsafe_div  [/Naked_int32]  2 rules
+proved   proved   proved    IntArith Naked_int32 Div Signed (checked)  %int32#_div  [/Naked_int32]  0 rules
+proved   proved   proved    IntArith Naked_int32 Div Unsigned (unchecked)  %int32#_unsafe_unsigned_div  [/uNaked_int32]  1 rules
+proved   proved   proved    IntArith Naked_int32 Div Unsigned (checked)  %int32#_unsigned_div  [/uNaked_int32]  0 rules
+proved   proved   proved    IntArith Naked_int32 Mod Signed (unchecked)  %int32#_unsafe_mod  [modNaked_int32]  2 rules
+proved   proved   proved    IntArith Naked_int32 Mod Signed (checked)  %int32#_mod  [modNaked_int32]  0 rules
+proved   proved   proved    IntArith Naked_int32 Mod Unsigned (unchecked)  %int32#_unsafe_unsigned_mod  [moduNaked_int32]  1 rules
+proved   proved   proved    IntArith Naked_int32 Mod Unsigned (checked)  %int32#_unsigned_mod  [moduNaked_int32]  0 rules
+proved   proved   proved    IntArith Naked_int32 And  %int32#_and  [andNaked_int32]  4 rules
+proved   proved   proved    IntArith Naked_int32 Or  %int32#_or  [orNaked_int32]  4 rules
+proved   proved   proved    IntArith Naked_int32 Xor  %int32#_xor  [xorNaked_int32]  4 rules
+proved   proved   proved    IntUnary Naked_int32 Neg  %int32#_neg  [-Naked_int32]  4 rules
+proved   proved   proved    IntUnary Naked_int32 Not  %int32#_not  [not]  2 rules
+proved   proved   proved    IntShift Naked_int32 Lsl  %int32#_lsl  [lsl]  2 rules
+proved   proved   proved    IntShift Naked_int32 Lsr  %int32#_lsr  [lsr]  2 rules
+proved   proved   proved    IntShift Naked_int32 Asr  %int32#_asr  [asr]  3 rules
+proved   proved   proved    IntComp Naked_int32 Eq  %int32#_equal  [Naked_int32=]  12 rules
+proved   proved   proved    IntComp Naked_int32 Neq  %int32#_notequal  [Naked_int32<>]  12 rules
+proved   proved   proved    IntComp Naked_int32 Lt Signed  %int32#_lessthan  [Naked_int32<]  2 rules
+proved   proved   proved    IntComp Naked_int32 Gt Signed  %int32#_greaterthan  [Naked_int32>]  2 rules
+proved   proved   proved    IntComp Naked_int32 Le Signed  %int32#_lessequal  [Naked_int32<=]  2 rules
+proved   proved   proved    IntComp Naked_int32 Ge Signed  %int32#_greaterequal  [Naked_int32>=]  2 rules
+proved   proved   proved    IntComp Naked_int32 Lt Unsigned  %int32#_unsigned_lessthan  [Naked_int32<u]  2 rules
+proved   proved   proved    IntComp Naked_int32 Gt Unsigned  %int32#_unsigned_greaterthan  [Naked_int32>u]  2 rules
+proved   proved   proved    IntComp Naked_int32 Le Unsigned  %int32#_unsigned_lessequal  [Naked_int32<=u]  2 rules
+proved   proved   proved    IntComp Naked_int32 Ge Unsigned  %int32#_unsigned_greaterequal  [Naked_int32>=u]  2 rules
+proved   proved   proved    Compare3 Naked_int32 Signed  %int32#_compare  [Naked_int32<compare>]  20 rules
+proved   proved   proved    Compare3 Naked_int32 Unsigned  %int32#_unsigned_compare  [Naked_int32<compareu>]  20 rules
+proved   proved   proved    IntArith Naked_int64 Add  %int64#_add  [+Naked_int64]  2 rules
+proved   proved   proved    IntArith Naked_int64 Sub  %int64#_sub  [-Naked_int64]  2 rules
+proved   proved   proved    IntArith Naked_int64 Mul  %int64#_mul  [*Naked_int64]  6 rules
+proved   proved   proved    IntArith Naked_int64 Div Signed (unchecked)  %int64#_unsafe_div  [/Naked_int64]  2 rules
+proved   proved   proved    IntArith Naked_int64 Div Signed (checked)  %int64#_div  [/Naked_int64]  0 rules
+proved   proved   proved    IntArith Naked_int64 Div Unsigned (unchecked)  %int64#_unsafe_unsigned_div  [/uNaked_int64]  1 rules
+proved   proved   proved    IntArith Naked_int64 Div Unsigned (checked)  %int64#_unsigned_div  [/uNaked_int64]  0 rules
+proved   proved   proved    IntArith Naked_int64 Mod Signed (unchecked)  %int64#_unsafe_mod  [modNaked_int64]  2 rules
+proved   proved   proved    IntArith Naked_int64 Mod Signed (checked)  %int64#_mod  [modNaked_int64]  0 rules
+proved   proved   proved    IntArith Naked_int64 Mod Unsigned (unchecked)  %int64#_unsafe_unsigned_mod  [moduNaked_int64]  1 rules
+proved   proved   proved    IntArith Naked_int64 Mod Unsigned (checked)  %int64#_unsigned_mod  [moduNaked_int64]  0 rules
+proved   proved   proved    IntArith Naked_int64 And  %int64#_and  [andNaked_int64]  4 rules
+proved   proved   proved    IntArith Naked_int64 Or  %int64#_or  [orNaked_int64]  4 rules
+proved   proved   proved    IntArith Naked_int64 Xor  %int64#_xor  [xorNaked_int64]  4 rules
+proved   proved   proved    IntUnary Naked_int64 Neg  %int64#_neg  [-Naked_int64]  4 rules
+proved   proved   proved    IntUnary Naked_int64 Not  %int64#_not  [not]  2 rules
+proved   proved   proved    IntShift Naked_int64 Lsl  %int64#_lsl  [lsl]  2 rules
+proved   proved   proved    IntShift Naked_int64 Lsr  %int64#_lsr  [lsr]  2 rules
+proved   proved   proved    IntShift Naked_int64 Asr  %int64#_asr  [asr]  3 rules
+proved   proved   proved    IntComp Naked_int64 Eq  %int64#_equal  [Naked_int64=]  12 rules
+proved   proved   proved    IntComp Naked_int64 Neq  %int64#_notequal  [Naked_int64<>]  12 rules
+proved   proved   proved    IntComp Naked_int64 Lt Signed  %int64#_lessthan  [Naked_int64<]  2 rules
+proved   proved   proved    IntComp Naked_int64 Gt Signed  %int64#_greaterthan  [Naked_int64>]  2 rules
+proved   proved   proved    IntComp Naked_int64 Le Signed  %int64#_lessequal  [Naked_int64<=]  2 rules
+proved   proved   proved    IntComp Naked_int64 Ge Signed  %int64#_greaterequal  [Naked_int64>=]  2 rules
+proved   proved   proved    IntComp Naked_int64 Lt Unsigned  %int64#_unsigned_lessthan  [Naked_int64<u]  2 rules
+proved   proved   proved    IntComp Naked_int64 Gt Unsigned  %int64#_unsigned_greaterthan  [Naked_int64>u]  2 rules
+proved   proved   proved    IntComp Naked_int64 Le Unsigned  %int64#_unsigned_lessequal  [Naked_int64<=u]  2 rules
+proved   proved   proved    IntComp Naked_int64 Ge Unsigned  %int64#_unsigned_greaterequal  [Naked_int64>=u]  2 rules
+proved   proved   proved    Compare3 Naked_int64 Signed  %int64#_compare  [Naked_int64<compare>]  20 rules
+proved   proved   proved    Compare3 Naked_int64 Unsigned  %int64#_unsigned_compare  [Naked_int64<compareu>]  20 rules
+proved   proved   proved    IntArith Naked_nativeint Add  %nativeint#_add  [+Naked_nativeint]  2 rules
+proved   proved   proved    IntArith Naked_nativeint Sub  %nativeint#_sub  [-Naked_nativeint]  2 rules
+proved   proved   proved    IntArith Naked_nativeint Mul  %nativeint#_mul  [*Naked_nativeint]  6 rules
+proved   proved   proved    IntArith Naked_nativeint Div Signed (unchecked)  %nativeint#_unsafe_div  [/Naked_nativeint]  2 rules
+proved   proved   proved    IntArith Naked_nativeint Div Signed (checked)  %nativeint#_div  [/Naked_nativeint]  0 rules
+proved   proved   proved    IntArith Naked_nativeint Div Unsigned (unchecked)  %nativeint#_unsafe_unsigned_div  [/uNaked_nativeint]  1 rules
+proved   proved   proved    IntArith Naked_nativeint Div Unsigned (checked)  %nativeint#_unsigned_div  [/uNaked_nativeint]  0 rules
+proved   proved   proved    IntArith Naked_nativeint Mod Signed (unchecked)  %nativeint#_unsafe_mod  [modNaked_nativeint]  2 rules
+proved   proved   proved    IntArith Naked_nativeint Mod Signed (checked)  %nativeint#_mod  [modNaked_nativeint]  0 rules
+proved   proved   proved    IntArith Naked_nativeint Mod Unsigned (unchecked)  %nativeint#_unsafe_unsigned_mod  [moduNaked_nativeint]  1 rules
+proved   proved   proved    IntArith Naked_nativeint Mod Unsigned (checked)  %nativeint#_unsigned_mod  [moduNaked_nativeint]  0 rules
+proved   proved   proved    IntArith Naked_nativeint And  %nativeint#_and  [andNaked_nativeint]  4 rules
+proved   proved   proved    IntArith Naked_nativeint Or  %nativeint#_or  [orNaked_nativeint]  4 rules
+proved   proved   proved    IntArith Naked_nativeint Xor  %nativeint#_xor  [xorNaked_nativeint]  4 rules
+proved   proved   proved    IntUnary Naked_nativeint Neg  %nativeint#_neg  [-Naked_nativeint]  4 rules
+proved   proved   proved    IntUnary Naked_nativeint Not  %nativeint#_not  [not]  2 rules
+proved   proved   proved    IntShift Naked_nativeint Lsl  %nativeint#_lsl  [lsl]  2 rules
+proved   proved   proved    IntShift Naked_nativeint Lsr  %nativeint#_lsr  [lsr]  2 rules
+proved   proved   proved    IntShift Naked_nativeint Asr  %nativeint#_asr  [asr]  3 rules
+proved   proved   proved    IntComp Naked_nativeint Eq  %nativeint#_equal  [Naked_nativeint=]  12 rules
+proved   proved   proved    IntComp Naked_nativeint Neq  %nativeint#_notequal  [Naked_nativeint<>]  12 rules
+proved   proved   proved    IntComp Naked_nativeint Lt Signed  %nativeint#_lessthan  [Naked_nativeint<]  2 rules
+proved   proved   proved    IntComp Naked_nativeint Gt Signed  %nativeint#_greaterthan  [Naked_nativeint>]  2 rules
+proved   proved   proved    IntComp Naked_nativeint Le Signed  %nativeint#_lessequal  [Naked_nativeint<=]  2 rules
+proved   proved   proved    IntComp Naked_nativeint Ge Signed  %nativeint#_greaterequal  [Naked_nativeint>=]  2 rules
+proved   proved   proved    IntComp Naked_nativeint Lt Unsigned  %nativeint#_unsigned_lessthan  [Naked_nativeint<u]  2 rules
+proved   proved   proved    IntComp Naked_nativeint Gt Unsigned  %nativeint#_unsigned_greaterthan  [Naked_nativeint>u]  2 rules
+proved   proved   proved    IntComp Naked_nativeint Le Unsigned  %nativeint#_unsigned_lessequal  [Naked_nativeint<=u]  2 rules
+proved   proved   proved    IntComp Naked_nativeint Ge Unsigned  %nativeint#_unsigned_greaterequal  [Naked_nativeint>=u]  2 rules
+proved   proved   proved    Compare3 Naked_nativeint Signed  %nativeint#_compare  [Naked_nativeint<compare>]  20 rules
+proved   proved   proved    Compare3 Naked_nativeint Unsigned  %nativeint#_unsigned_compare  [Naked_nativeint<compareu>]  20 rules
+proved   proved   proved    FloatComp Float64 Eq  %float#_ordered_and_equal  [=.]  2 rules
+proved   proved   excluded  FloatComp Float64 Neq  %notequal on %box_float  [<>.]  2 rules
+    -Oclassic: excluded: Float_comp Neq exists only through Simplify_extcall's specialisation of caml_notequal, which -Oclassic does not run (the Cmm calls it)
+proved   proved   proved    FloatComp Float64 Lt  %float#_ordered_and_lessthan  [<.]  2 rules
+proved   proved   proved    FloatComp Float64 Gt  %float#_ordered_and_greaterthan  [>.]  2 rules
+proved   proved   proved    FloatComp Float64 Le  %float#_ordered_and_lessequal  [<=.]  2 rules
+proved   proved   proved    FloatComp Float64 Ge  %float#_ordered_and_greaterequal  [>=.]  2 rules
+proved   proved   proved    FloatComp Float32 Eq  %float32#_ordered_and_equal  [=.]  2 rules
+proved   proved   excluded  FloatComp Float32 Neq  %notequal on %box_float32  [<>.]  2 rules
+    -Oclassic: excluded: Float_comp Neq exists only through Simplify_extcall's specialisation of caml_notequal, which -Oclassic does not run (the Cmm calls it)
+proved   proved   proved    FloatComp Float32 Lt  %float32#_ordered_and_lessthan  [<.]  2 rules
+proved   proved   proved    FloatComp Float32 Gt  %float32#_ordered_and_greaterthan  [>.]  2 rules
+proved   proved   proved    FloatComp Float32 Le  %float32#_ordered_and_lessequal  [<=.]  2 rules
+proved   proved   proved    FloatComp Float32 Ge  %float32#_ordered_and_greaterequal  [>=.]  2 rules
+proved   proved   proved    PhysEqual Tagged_immediate Eq  %eq  [(Phys_equal Eq)]  32 rules
+proved   proved   proved    PhysEqual Tagged_immediate Neq  %noteq  [(Phys_equal Neq)]  32 rules
+proved   proved   proved    Untag_imm  %int#_of_int  [Untag_imm]  4 rules
+proved   proved   proved    Tag_imm  %int_of_int#  [Tag_imm]  0 rules
+proved   proved   proved    Boolean_not Tagged_bool  %boolnot  [Boolean_not]  0 rules
+proved   proved   proved    Boolean_not Naked_bool of IntComp Tagged_immediate Lt Signed  %eq on %int_lessthan  [(Boolean_not naked)]  4 rules
+    -Oclassic: flambda2 body has ['Tagged_immediate<', 'Tag_imm', '(Phys_equal Eq)', 'Tag_imm']: Simplify, which makes (Boolean_not naked), does not run; the Cmm is still checked
+proved   proved   proved    Boolean_not Naked_bool of IntComp Tagged_immediate Eq  %eq on %int_equal  [(Boolean_not naked)]  4 rules
+    -Oclassic: flambda2 body has ['Tagged_immediate=', 'Tag_imm', '(Phys_equal Eq)', 'Tag_imm']: Simplify, which makes (Boolean_not naked), does not run; the Cmm is still checked
+proved   proved   proved    Boolean_not Naked_bool of IntComp Naked_int8 Ge Unsigned  %eq on %int8#_unsigned_greaterequal  [(Boolean_not naked)]  4 rules
+    -Oclassic: flambda2 body has ['Naked_int8>=u', 'Tag_imm', '(Phys_equal Eq)', 'Tag_imm']: Simplify, which makes (Boolean_not naked), does not run; the Cmm is still checked
+proved   proved   proved    Boolean_not Naked_bool of IntComp Naked_int64 Le Signed  %eq on %int64#_lessequal  [(Boolean_not naked)]  4 rules
+    -Oclassic: flambda2 body has ['Naked_int64<=', 'Tag_imm', '(Phys_equal Eq)', 'Tag_imm']: Simplify, which makes (Boolean_not naked), does not run; the Cmm is still checked
+proved   proved   proved    Boolean_not Naked_bool of FloatComp Float64 Lt  %eq on %float#_ordered_and_lessthan  [(Boolean_not naked)]  4 rules
+    -Oclassic: flambda2 body has ['<.', 'Tag_imm', '(Phys_equal Eq)', 'Tag_imm']: Simplify, which makes (Boolean_not naked), does not run; the Cmm is still checked
+proved   proved   proved    Boolean_not Naked_bool of FloatComp Float64 Eq  %eq on %float#_ordered_and_equal  [(Boolean_not naked)]  4 rules
+    -Oclassic: flambda2 body has ['=.', 'Tag_imm', '(Phys_equal Eq)', 'Tag_imm']: Simplify, which makes (Boolean_not naked), does not run; the Cmm is still checked
+proved   proved   proved    Boolean_not Naked_bool of FloatComp Float64 Ge  %eq on %float#_ordered_and_greaterequal  [(Boolean_not naked)]  4 rules
+    -Oclassic: flambda2 body has ['>=.', 'Tag_imm', '(Phys_equal Eq)', 'Tag_imm']: Simplify, which makes (Boolean_not naked), does not run; the Cmm is still checked
+proved   proved   proved    Boolean_not Naked_bool of FloatComp Float32 Le  %eq on %float32#_ordered_and_lessequal  [(Boolean_not naked)]  4 rules
+    -Oclassic: flambda2 body has ['<=.', 'Tag_imm', '(Phys_equal Eq)', 'Tag_imm']: Simplify, which makes (Boolean_not naked), does not run; the Cmm is still checked
+proved   proved   proved    Boolean_not Naked_bool of FloatComp Float32 Gt  %eq on %float32#_ordered_and_greaterthan  [(Boolean_not naked)]  4 rules
+    -Oclassic: flambda2 body has ['>.', 'Tag_imm', '(Phys_equal Eq)', 'Tag_imm']: Simplify, which makes (Boolean_not naked), does not run; the Cmm is still checked
+# 243 units x 3 levels: excluded 2, proved 727
 # 594 rules read; they rely on 213 units, 213 of them checked here
 # 557 of the 557 rules that rely on a unit have every such unit proved at every level (37 rules rely on none: Invalid or The_argument)
 # model widths not run (32-bit targets): Naked_immediate 31, Naked_immediate 32, Naked_nativeint 32, Tagged_immediate 31, Tagged_immediate 32

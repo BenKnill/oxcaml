@@ -480,6 +480,25 @@ check-flambda2-z3:
 promote-flambda2-z3:
 	$(if $(filter 1,$(V)),,@)bash middle_end/flambda2/z3/check.sh --promote
 
+# Check the Cmm that a built compiler produces for each scalar primitive
+# (validate_lowering.py, at -O3, the default level and -Oclassic; byte swaps,
+# conversions and float primitives: validate_lowering_extra.py, at -O3 and
+# the default level) and for instances of the rewrite rules, each binary
+# primitive with a constant operand and compositions of two primitives
+# (validate_instances.py, at the three levels) against z3 models, and
+# compare with the .expect-output files.  Uses
+# $(OXCAML_INSTALL)/bin/ocamlopt.opt (make install or make _install first),
+# or the compiler named by OCAMLOPT=...; PYTHON and Z3_REQUIRED as above.
+.PHONY: check-flambda2-lowering
+check-flambda2-lowering:
+	$(if $(filter 1,$(V)),,@)OXCAML_INSTALL="$(OXCAML_INSTALL)" \
+	  bash middle_end/flambda2/z3/check.sh --lowering
+
+.PHONY: promote-flambda2-lowering
+promote-flambda2-lowering:
+	$(if $(filter 1,$(V)),,@)OXCAML_INSTALL="$(OXCAML_INSTALL)" \
+	  bash middle_end/flambda2/z3/check.sh --lowering --promote
+
 .PHONY: regen-flambda2-parser-messages
 regen-flambda2-parser-messages: $(dune_config_targets)
 	$(dune) build $(ws_boot) @middle_end/flambda2/parser/regen-messages --auto-promote || true
