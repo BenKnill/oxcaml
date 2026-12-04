@@ -29,12 +29,10 @@
    stdout, which is compared with the reference, only shows per-primitive
    counts and failures. *)
 
-(* Folding is meant to match the processor even on unspecified inputs (see
-   number_adjuncts.ml), but the %int32*_of_float* primitives currently fold
-   NaN and out-of-range inputs to the C cast's value, while the generated code
-   converts to 64 bits and keeps the low 32 bits.  So these cases are only
-   printed. *)
-let check_unspecified = false
+(* Folding is meant to match the processor even on inputs for which OCaml
+   leaves the result unspecified (see number_adjuncts.ml), so check those
+   too. *)
+let check_unspecified = true
 
 external f32_of_f64 : float -> float32 = "%float32_of_float"
 

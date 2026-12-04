@@ -41,7 +41,17 @@ module Int64 = Numeric_types.Int64
    conversion functions. This means that, even though the results of certain of
    these conversions are undefined by the C standard (e.g. when NaN is
    involved), the semantics of the Flambda 2 compile-time evaluation should
-   always match that of runtime evaluation by the processor. *)
+   always match that of runtime evaluation by the processor.
+
+   That premise does not hold for float -> int conversions to widths below 64
+   bits: C converts directly to the narrow type (e.g. cvttsd2si into a 32-bit
+   register on x86-64, fcvtzs into a W register on arm64), whereas the backend
+   converts to a 64-bit integer and then sign-extends the low bits (see
+   [Scalar_type.static_cast] in cmm_helpers.ml). So these conversions are folded
+   the backend's way, through 64 bits. Even so, for NaN and out-of-range inputs
+   the folded result is that of the processor the compiler runs on, which
+   matches the generated code only when it is also the target (x86-64 and arm64
+   differ for inputs >= 2^63). *)
 
 (* CR mshinwell: We should try to improve the testing story so properties such
    as the int <-> float conversions mentioned above can be machine-checked for
@@ -416,7 +426,9 @@ module For_float32s : Boxable_number_kind = struct
 
     let to_naked_int16 t = Int16.of_float (to_float t)
 
-    let to_naked_int32 t = Int32.of_float (to_float t)
+    (* Convert to 64 bits, then keep the low 32 bits, as the backend does (see
+       the comment at the top of this file). *)
+    let to_naked_int32 t = Int64.to_int32 (Int64.of_float (to_float t))
 
     let to_naked_int64 t = Int64.of_float (to_float t)
 
@@ -477,7 +489,9 @@ module For_floats : Boxable_number_kind = struct
 
     let to_naked_int16 t = Int16.of_float (to_float t)
 
-    let to_naked_int32 t = Int32.of_float (to_float t)
+    (* Convert to 64 bits, then keep the low 32 bits, as the backend does (see
+       the comment at the top of this file). *)
+    let to_naked_int32 t = Int64.to_int32 (Int64.of_float (to_float t))
 
     let to_naked_int64 t = Int64.of_float (to_float t)
 
