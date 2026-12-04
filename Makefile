@@ -466,6 +466,20 @@ fmt: $(dune_config_targets)
 check-fmt: $(dune_config_targets)
 	$(if $(filter 1,$(V)),,@)bash tools/ci/actions/check-fmt.sh
 
+# Check Flambda 2's algebraic rewrite rules and its [@z3 ...] annotations with
+# z3 and compare the results with middle_end/flambda2/z3/*.expect-output (see
+# middle_end/flambda2/z3/check.sh).  Needs Python 3 with the z3 module
+# (pip install z3-solver; PYTHON=... selects the interpreter) and skips with a
+# message when that is missing (Z3_REQUIRED=1: fail instead).  Needs neither
+# ./configure nor a build.
+.PHONY: check-flambda2-z3
+check-flambda2-z3:
+	$(if $(filter 1,$(V)),,@)bash middle_end/flambda2/z3/check.sh
+
+.PHONY: promote-flambda2-z3
+promote-flambda2-z3:
+	$(if $(filter 1,$(V)),,@)bash middle_end/flambda2/z3/check.sh --promote
+
 .PHONY: regen-flambda2-parser-messages
 regen-flambda2-parser-messages: $(dune_config_targets)
 	$(dune) build $(ws_boot) @middle_end/flambda2/parser/regen-messages --auto-promote || true

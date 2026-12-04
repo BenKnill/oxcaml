@@ -17,11 +17,16 @@ MAKECMDGOALS ?= defaultentry
 
 CLEAN_TARGET_NAMES=clean partialclean distclean
 
-# Some special targets ('*clean' and 'configure') do not require configuration.
+# Targets that only run scripts over the sources.
+SOURCE_CHECK_TARGET_NAMES=check-flambda2-z3 promote-flambda2-z3
+
+# Some special targets ('*clean', 'configure' and the source checks) do not
+# require configuration.
 # REQUIRES_CONFIGURATION is empty if only those targets are requested,
 # and non-empty if configuration is required.
 REQUIRES_CONFIGURATION := $(strip \
-  $(filter-out $(CLEAN_TARGET_NAMES) configure, $(MAKECMDGOALS)))
+  $(filter-out $(CLEAN_TARGET_NAMES) $(SOURCE_CHECK_TARGET_NAMES) configure, \
+    $(MAKECMDGOALS)))
 
 ifneq "$(REQUIRES_CONFIGURATION)" ""
 ifneq "$(origin BUILD_CONFIG_INCLUDED)" "override"
