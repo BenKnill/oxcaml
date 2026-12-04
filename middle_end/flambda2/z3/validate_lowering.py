@@ -1202,7 +1202,7 @@ def ocaml_literal(u, i, val):
     if ty in ("float#", "float32_u"):
         bits = val.as_long()
         if ty == "float#":
-            return f"(unbox_float (Int64.float_of_bits {bits}L))"
+            return f"(unbox_float (Int64.float_of_bits ({signed(bits, 64)}L)))"
         return f"(unbox_float32 (Stdlib_stable.Float32.of_bits {signed(bits, 32)}l))"
     v = signed(val.as_long(), val.size())
     lit = f"({v})"
