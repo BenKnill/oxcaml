@@ -1,0 +1,51 @@
+FloatArith.Float32.Div.rhs_known.minus_one  (Float32, Div, rhs_known, minus_one, Float_negation_of_the_other_side)
+  annotation [@z3 check_float_binary_opposite `Div (-1.0) `Right]: matches the rule
+  value: x /. (-1.0) = -. x: holds
+  bits:  x /. (-1.0) = -. x: FAILS for x = 0x7fc00000 (quiet NaN): run time 0x7fc00000, rewrite 0xffc00000; holds unless x is a NaN
+FloatArith.Float32.Div.rhs_known.one  (Float32, Div, rhs_known, one, The_other_side)
+  annotation [@z3 check_float_binary_neutral `Div 1.0 `Right]: matches the rule
+  value: x /. 1.0 = x: holds
+  bits:  x /. 1.0 = x: FAILS for x = 0x7f800001 (signalling NaN): run time 0x7fc00001, rewrite 0x7f800001; holds unless x is a signalling NaN
+FloatArith.Float32.Mul.lhs_known.minus_one  (Float32, Mul, lhs_known, minus_one, Float_negation_of_the_other_side)
+  annotation [@z3 check_float_binary_opposite `Mul (-1.0) `Left]: matches the rule
+  value: (-1.0) *. x = -. x: holds
+  bits:  (-1.0) *. x = -. x: FAILS for x = 0x7fc00000 (quiet NaN): run time 0x7fc00000, rewrite 0xffc00000; holds unless x is a NaN
+FloatArith.Float32.Mul.lhs_known.one  (Float32, Mul, lhs_known, one, The_other_side)
+  annotation [@z3 check_float_binary_neutral `Mul 1.0 `Left]: matches the rule
+  value: 1.0 *. x = x: holds
+  bits:  1.0 *. x = x: FAILS for x = 0x7f800001 (signalling NaN): run time 0x7fc00001, rewrite 0x7f800001; holds unless x is a signalling NaN
+FloatArith.Float32.Mul.rhs_known.minus_one  (Float32, Mul, rhs_known, minus_one, Float_negation_of_the_other_side)
+  annotation [@z3 check_float_binary_opposite `Mul (-1.0) `Right]: matches the rule
+  value: x *. (-1.0) = -. x: holds
+  bits:  x *. (-1.0) = -. x: FAILS for x = 0x7fc00000 (quiet NaN): run time 0x7fc00000, rewrite 0xffc00000; holds unless x is a NaN
+FloatArith.Float32.Mul.rhs_known.one  (Float32, Mul, rhs_known, one, The_other_side)
+  annotation [@z3 check_float_binary_neutral `Mul 1.0 `Right]: matches the rule
+  value: x *. 1.0 = x: holds
+  bits:  x *. 1.0 = x: FAILS for x = 0x7f800001 (signalling NaN): run time 0x7fc00001, rewrite 0x7f800001; holds unless x is a signalling NaN
+FloatArith.Float64.Div.rhs_known.minus_one  (Float64, Div, rhs_known, minus_one, Float_negation_of_the_other_side)
+  annotation [@z3 check_float_binary_opposite `Div (-1.0) `Right]: matches the rule
+  value: x /. (-1.0) = -. x: holds
+  bits:  x /. (-1.0) = -. x: FAILS for x = 0x7ff8000000000000 (quiet NaN): run time 0x7ff8000000000000, rewrite 0xfff8000000000000; holds unless x is a NaN
+FloatArith.Float64.Div.rhs_known.one  (Float64, Div, rhs_known, one, The_other_side)
+  annotation [@z3 check_float_binary_neutral `Div 1.0 `Right]: matches the rule
+  value: x /. 1.0 = x: holds
+  bits:  x /. 1.0 = x: FAILS for x = 0x7ff0000000000001 (signalling NaN): run time 0x7ff8000000000001, rewrite 0x7ff0000000000001; holds unless x is a signalling NaN
+FloatArith.Float64.Mul.lhs_known.minus_one  (Float64, Mul, lhs_known, minus_one, Float_negation_of_the_other_side)
+  annotation [@z3 check_float_binary_opposite `Mul (-1.0) `Left]: matches the rule
+  value: (-1.0) *. x = -. x: holds
+  bits:  (-1.0) *. x = -. x: FAILS for x = 0x7ff8000000000000 (quiet NaN): run time 0x7ff8000000000000, rewrite 0xfff8000000000000; holds unless x is a NaN
+FloatArith.Float64.Mul.lhs_known.one  (Float64, Mul, lhs_known, one, The_other_side)
+  annotation [@z3 check_float_binary_neutral `Mul 1.0 `Left]: matches the rule
+  value: 1.0 *. x = x: holds
+  bits:  1.0 *. x = x: FAILS for x = 0x7ff0000000000001 (signalling NaN): run time 0x7ff8000000000001, rewrite 0x7ff0000000000001; holds unless x is a signalling NaN
+FloatArith.Float64.Mul.rhs_known.minus_one  (Float64, Mul, rhs_known, minus_one, Float_negation_of_the_other_side)
+  annotation [@z3 check_float_binary_opposite `Mul (-1.0) `Right]: matches the rule
+  value: x *. (-1.0) = -. x: holds
+  bits:  x *. (-1.0) = -. x: FAILS for x = 0x7ff8000000000000 (quiet NaN): run time 0x7ff8000000000000, rewrite 0xfff8000000000000; holds unless x is a NaN
+FloatArith.Float64.Mul.rhs_known.one  (Float64, Mul, rhs_known, one, The_other_side)
+  annotation [@z3 check_float_binary_neutral `Mul 1.0 `Right]: matches the rule
+  value: x *. 1.0 = x: holds
+  bits:  x *. 1.0 = x: FAILS for x = 0x7ff0000000000001 (signalling NaN): run time 0x7ff8000000000001, rewrite 0x7ff0000000000001; holds unless x is a signalling NaN
+# 12 rules (Float64, Float32), 6 annotations, 0 annotation(s) disagreeing with their rule
+# value equality: 12 hold, 0 fail
+# bit-exact: 0 hold, 12 fail

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Run the z3 checks here (algebraic_rules.py) and compare their
-# output with the .expect-output files next to them.
+# Run the z3 checks here (algebraic_rules.py, float_annotations.py) and
+# compare their output with the .expect-output files next to them.
 # `make check-flambda2-z3` and `make promote-flambda2-z3` call this.
 #
 #   check.sh            exit 1 if an output differs from its .expect-output
@@ -38,7 +38,7 @@ if ! "$python" -c 'import z3' 2> /dev/null; then
 fi
 
 status=0
-for check in algebraic_rules; do
+for check in algebraic_rules float_annotations; do
   expect="$here/$check.expect-output"
   rc=0
   # Command substitution drops the final newline; printf puts it back.
