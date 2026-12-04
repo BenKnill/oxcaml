@@ -1,0 +1,96 @@
+%float_of_int8: 11 cases: passed
+%float_of_int8#: 11 cases: passed
+%float#_of_int8: 11 cases: passed
+%float#_of_int8#: 11 cases: passed
+%float_of_int16: 17 cases: passed
+%float_of_int16#: 17 cases: passed
+%float#_of_int16: 17 cases: passed
+%float#_of_int16#: 17 cases: passed
+%float_of_int32: 35 cases: passed
+%float_of_int32#: 35 cases: passed
+%float#_of_int32: 35 cases: passed
+%float#_of_int32#: 35 cases: passed
+%float_of_int64: 99 cases: passed
+%float_of_int64#: 99 cases: passed
+%float#_of_int64: 99 cases: passed
+%float#_of_int64#: 99 cases: passed
+%float_of_nativeint: 99 cases: passed
+%float_of_nativeint#: 99 cases: passed
+%float#_of_nativeint: 99 cases: passed
+%float#_of_nativeint#: 99 cases: passed
+%float_of_int: 91 cases: passed
+%float_of_int#: 91 cases: passed
+%float#_of_int: 91 cases: passed
+%float#_of_int#: 91 cases: passed
+%float32_of_int8: 11 cases: passed
+%float32_of_int8#: 11 cases: passed
+%float32#_of_int8: 11 cases: passed
+%float32#_of_int8#: 11 cases: passed
+%float32_of_int16: 17 cases: passed
+%float32_of_int16#: 17 cases: passed
+%float32#_of_int16: 17 cases: passed
+%float32#_of_int16#: 17 cases: passed
+%float32_of_int32: 35 cases: passed
+%float32_of_int32#: 35 cases: passed
+%float32#_of_int32: 35 cases: passed
+%float32#_of_int32#: 35 cases: passed
+%float32_of_int64: 99 cases: passed
+%float32_of_int64#: 99 cases: passed
+%float32#_of_int64: 99 cases: passed
+%float32#_of_int64#: 99 cases: passed
+%float32_of_nativeint: 99 cases: passed
+%float32_of_nativeint#: 99 cases: passed
+%float32#_of_nativeint: 99 cases: passed
+%float32#_of_nativeint#: 99 cases: passed
+%float32_of_int: 91 cases: passed
+%float32_of_int#: 91 cases: passed
+%float32#_of_int: 91 cases: passed
+%float32#_of_int#: 91 cases: passed
+%int8_of_float: 16 specified cases: passed (58 unspecified not checked)
+%int8_of_float#: 16 specified cases: passed (58 unspecified not checked)
+%int8#_of_float: 16 specified cases: passed (58 unspecified not checked)
+%int8#_of_float#: 16 specified cases: passed (58 unspecified not checked)
+%int16_of_float: 30 specified cases: passed (44 unspecified not checked)
+%int16_of_float#: 30 specified cases: passed (44 unspecified not checked)
+%int16#_of_float: 30 specified cases: passed (44 unspecified not checked)
+%int16#_of_float#: 30 specified cases: passed (44 unspecified not checked)
+%int32_of_float: 44 specified cases: passed (30 unspecified not checked)
+%int32_of_float#: 44 specified cases: passed (30 unspecified not checked)
+%int32#_of_float: 44 specified cases: passed (30 unspecified not checked)
+%int32#_of_float#: 44 specified cases: passed (30 unspecified not checked)
+%int64_of_float: 59 specified cases: passed (15 unspecified not checked)
+%int64_of_float#: 59 specified cases: passed (15 unspecified not checked)
+%int64#_of_float: 59 specified cases: passed (15 unspecified not checked)
+%int64#_of_float#: 59 specified cases: passed (15 unspecified not checked)
+%nativeint_of_float: 59 specified cases: passed (15 unspecified not checked)
+%nativeint_of_float#: 59 specified cases: passed (15 unspecified not checked)
+%nativeint#_of_float: 59 specified cases: passed (15 unspecified not checked)
+%nativeint#_of_float#: 59 specified cases: passed (15 unspecified not checked)
+%int_of_float: 55 specified cases: passed (19 unspecified not checked)
+%int_of_float#: 55 specified cases: passed (19 unspecified not checked)
+%int#_of_float: 55 specified cases: passed (19 unspecified not checked)
+%int#_of_float#: 55 specified cases: passed (19 unspecified not checked)
+%int8_of_float32: 15 specified cases: passed (46 unspecified not checked)
+%int8_of_float32#: 15 specified cases: passed (46 unspecified not checked)
+%int8#_of_float32: 15 specified cases: passed (46 unspecified not checked)
+%int8#_of_float32#: 15 specified cases: passed (46 unspecified not checked)
+%int16_of_float32: 26 specified cases: passed (35 unspecified not checked)
+%int16_of_float32#: 26 specified cases: passed (35 unspecified not checked)
+%int16#_of_float32: 26 specified cases: passed (35 unspecified not checked)
+%int16#_of_float32#: 26 specified cases: passed (35 unspecified not checked)
+%int32_of_float32: 35 specified cases: passed (26 unspecified not checked)
+%int32_of_float32#: 35 specified cases: passed (26 unspecified not checked)
+%int32#_of_float32: 35 specified cases: passed (26 unspecified not checked)
+%int32#_of_float32#: 35 specified cases: passed (26 unspecified not checked)
+%int64_of_float32: 49 specified cases: passed (12 unspecified not checked)
+%int64_of_float32#: 49 specified cases: passed (12 unspecified not checked)
+%int64#_of_float32: 49 specified cases: passed (12 unspecified not checked)
+%int64#_of_float32#: 49 specified cases: passed (12 unspecified not checked)
+%nativeint_of_float32: 49 specified cases: passed (12 unspecified not checked)
+%nativeint_of_float32#: 49 specified cases: passed (12 unspecified not checked)
+%nativeint#_of_float32: 49 specified cases: passed (12 unspecified not checked)
+%nativeint#_of_float32#: 49 specified cases: passed (12 unspecified not checked)
+%int_of_float32: 43 specified cases: passed (18 unspecified not checked)
+%int_of_float32#: 43 specified cases: passed (18 unspecified not checked)
+%int#_of_float32: 43 specified cases: passed (18 unspecified not checked)
+%int#_of_float32#: 43 specified cases: passed (18 unspecified not checked)
