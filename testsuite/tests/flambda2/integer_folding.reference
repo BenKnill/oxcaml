@@ -1,0 +1,541 @@
+%int8_neg: 12 cases: passed
+%int8_succ: 12 cases: passed
+%int8_pred: 12 cases: passed
+%int8_bswap: 12 cases: passed
+%int8_not: 12 cases: passed
+%int8#_neg: 12 cases: passed
+%int8#_succ: 12 cases: passed
+%int8#_pred: 12 cases: passed
+%int8#_bswap: 12 cases: passed
+%int8#_not: 12 cases: passed
+%int16_neg: 12 cases: passed
+%int16_succ: 12 cases: passed
+%int16_pred: 12 cases: passed
+%int16_bswap: 12 cases: passed
+%int16_not: 12 cases: passed
+%int16#_neg: 12 cases: passed
+%int16#_succ: 12 cases: passed
+%int16#_pred: 12 cases: passed
+%int16#_bswap: 12 cases: passed
+%int16#_not: 12 cases: passed
+%int_neg: 12 cases: passed
+%int_succ: 12 cases: passed
+%int_pred: 12 cases: passed
+%int_bswap: 12 cases: passed
+%int_not: 12 cases: passed
+%int#_neg: 12 cases: passed
+%int#_succ: 12 cases: passed
+%int#_pred: 12 cases: passed
+%int#_bswap: 12 cases: passed
+%int#_not: 12 cases: passed
+%int32_neg: 12 cases: passed
+%int32_succ: 12 cases: passed
+%int32_pred: 12 cases: passed
+%int32_bswap: 12 cases: passed
+%int32_not: 12 cases: passed
+%int32#_neg: 12 cases: passed
+%int32#_succ: 12 cases: passed
+%int32#_pred: 12 cases: passed
+%int32#_bswap: 12 cases: passed
+%int32#_not: 12 cases: passed
+%nativeint_neg: 12 cases: passed
+%nativeint_succ: 12 cases: passed
+%nativeint_pred: 12 cases: passed
+%nativeint_bswap: 12 cases: passed
+%nativeint_not: 12 cases: passed
+%nativeint#_neg: 12 cases: passed
+%nativeint#_succ: 12 cases: passed
+%nativeint#_pred: 12 cases: passed
+%nativeint#_bswap: 12 cases: passed
+%nativeint#_not: 12 cases: passed
+%int64_neg: 12 cases: passed
+%int64_succ: 12 cases: passed
+%int64_pred: 12 cases: passed
+%int64_bswap: 12 cases: passed
+%int64_not: 12 cases: passed
+%int64#_neg: 12 cases: passed
+%int64#_succ: 12 cases: passed
+%int64#_pred: 12 cases: passed
+%int64#_bswap: 12 cases: passed
+%int64#_not: 12 cases: passed
+%int8#_of_int8: 8 cases: passed
+%int16_of_int8: 8 cases: passed
+%int16#_of_int8: 8 cases: passed
+%int_of_int8: 8 cases: passed
+%int#_of_int8: 8 cases: passed
+%int32_of_int8: 8 cases: passed
+%int32#_of_int8: 8 cases: passed
+%nativeint_of_int8: 8 cases: passed
+%nativeint#_of_int8: 8 cases: passed
+%int64_of_int8: 8 cases: passed
+%int64#_of_int8: 8 cases: passed
+%int8_of_int8#: 8 cases: passed
+%int16_of_int8#: 8 cases: passed
+%int16#_of_int8#: 8 cases: passed
+%int_of_int8#: 8 cases: passed
+%int#_of_int8#: 8 cases: passed
+%int32_of_int8#: 8 cases: passed
+%int32#_of_int8#: 8 cases: passed
+%nativeint_of_int8#: 8 cases: passed
+%nativeint#_of_int8#: 8 cases: passed
+%int64_of_int8#: 8 cases: passed
+%int64#_of_int8#: 8 cases: passed
+%int8_of_int16: 16 cases: passed
+%int8#_of_int16: 16 cases: passed
+%int16#_of_int16: 8 cases: passed
+%int_of_int16: 8 cases: passed
+%int#_of_int16: 8 cases: passed
+%int32_of_int16: 8 cases: passed
+%int32#_of_int16: 8 cases: passed
+%nativeint_of_int16: 8 cases: passed
+%nativeint#_of_int16: 8 cases: passed
+%int64_of_int16: 8 cases: passed
+%int64#_of_int16: 8 cases: passed
+%int8_of_int16#: 16 cases: passed
+%int8#_of_int16#: 16 cases: passed
+%int16_of_int16#: 8 cases: passed
+%int_of_int16#: 8 cases: passed
+%int#_of_int16#: 8 cases: passed
+%int32_of_int16#: 8 cases: passed
+%int32#_of_int16#: 8 cases: passed
+%nativeint_of_int16#: 8 cases: passed
+%nativeint#_of_int16#: 8 cases: passed
+%int64_of_int16#: 8 cases: passed
+%int64#_of_int16#: 8 cases: passed
+%int8_of_int: 16 cases: passed
+%int8#_of_int: 16 cases: passed
+%int16_of_int: 16 cases: passed
+%int16#_of_int: 16 cases: passed
+%int#_of_int: 8 cases: passed
+%int32_of_int: 16 cases: passed
+%int32#_of_int: 16 cases: passed
+%nativeint_of_int: 8 cases: passed
+%nativeint#_of_int: 8 cases: passed
+%int64_of_int: 8 cases: passed
+%int64#_of_int: 8 cases: passed
+%int8_of_int#: 16 cases: passed
+%int8#_of_int#: 16 cases: passed
+%int16_of_int#: 16 cases: passed
+%int16#_of_int#: 16 cases: passed
+%int_of_int#: 8 cases: passed
+%int32_of_int#: 16 cases: passed
+%int32#_of_int#: 16 cases: passed
+%nativeint_of_int#: 8 cases: passed
+%nativeint#_of_int#: 8 cases: passed
+%int64_of_int#: 8 cases: passed
+%int64#_of_int#: 8 cases: passed
+%int8_of_int32: 16 cases: passed
+%int8#_of_int32: 16 cases: passed
+%int16_of_int32: 16 cases: passed
+%int16#_of_int32: 16 cases: passed
+%int_of_int32: 8 cases: passed
+%int#_of_int32: 8 cases: passed
+%int32#_of_int32: 8 cases: passed
+%nativeint_of_int32: 8 cases: passed
+%nativeint#_of_int32: 8 cases: passed
+%int64_of_int32: 8 cases: passed
+%int64#_of_int32: 8 cases: passed
+%int8_of_int32#: 16 cases: passed
+%int8#_of_int32#: 16 cases: passed
+%int16_of_int32#: 16 cases: passed
+%int16#_of_int32#: 16 cases: passed
+%int_of_int32#: 8 cases: passed
+%int#_of_int32#: 8 cases: passed
+%int32_of_int32#: 8 cases: passed
+%nativeint_of_int32#: 8 cases: passed
+%nativeint#_of_int32#: 8 cases: passed
+%int64_of_int32#: 8 cases: passed
+%int64#_of_int32#: 8 cases: passed
+%int8_of_nativeint: 16 cases: passed
+%int8#_of_nativeint: 16 cases: passed
+%int16_of_nativeint: 16 cases: passed
+%int16#_of_nativeint: 16 cases: passed
+%int_of_nativeint: 12 cases: passed
+%int#_of_nativeint: 12 cases: passed
+%int32_of_nativeint: 16 cases: passed
+%int32#_of_nativeint: 16 cases: passed
+%nativeint#_of_nativeint: 8 cases: passed
+%int64_of_nativeint: 8 cases: passed
+%int64#_of_nativeint: 8 cases: passed
+%int8_of_nativeint#: 16 cases: passed
+%int8#_of_nativeint#: 16 cases: passed
+%int16_of_nativeint#: 16 cases: passed
+%int16#_of_nativeint#: 16 cases: passed
+%int_of_nativeint#: 12 cases: passed
+%int#_of_nativeint#: 12 cases: passed
+%int32_of_nativeint#: 16 cases: passed
+%int32#_of_nativeint#: 16 cases: passed
+%nativeint_of_nativeint#: 8 cases: passed
+%int64_of_nativeint#: 8 cases: passed
+%int64#_of_nativeint#: 8 cases: passed
+%int8_of_int64: 16 cases: passed
+%int8#_of_int64: 16 cases: passed
+%int16_of_int64: 16 cases: passed
+%int16#_of_int64: 16 cases: passed
+%int_of_int64: 12 cases: passed
+%int#_of_int64: 12 cases: passed
+%int32_of_int64: 16 cases: passed
+%int32#_of_int64: 16 cases: passed
+%nativeint_of_int64: 8 cases: passed
+%nativeint#_of_int64: 8 cases: passed
+%int64#_of_int64: 8 cases: passed
+%int8_of_int64#: 16 cases: passed
+%int8#_of_int64#: 16 cases: passed
+%int16_of_int64#: 16 cases: passed
+%int16#_of_int64#: 16 cases: passed
+%int_of_int64#: 12 cases: passed
+%int#_of_int64#: 12 cases: passed
+%int32_of_int64#: 16 cases: passed
+%int32#_of_int64#: 16 cases: passed
+%nativeint_of_int64#: 8 cases: passed
+%nativeint#_of_int64#: 8 cases: passed
+%int64_of_int64#: 8 cases: passed
+%int8_add: 30 cases: passed
+%int8_sub: 30 cases: passed
+%int8_mul: 30 cases: passed
+%int8_div: 30 cases: passed
+%int8_unsigned_div: 30 cases: passed
+%int8_unsafe_div: 25 cases: passed (5 divisions by zero not run)
+%int8_unsafe_unsigned_div: 25 cases: passed (5 divisions by zero not run)
+%int8_mod: 30 cases: passed
+%int8_unsigned_mod: 30 cases: passed
+%int8_unsafe_mod: 25 cases: passed (5 divisions by zero not run)
+%int8_unsafe_unsigned_mod: 25 cases: passed (5 divisions by zero not run)
+%int8_and: 30 cases: passed
+%int8_or: 30 cases: passed
+%int8_xor: 30 cases: passed
+%int8#_add: 30 cases: passed
+%int8#_sub: 30 cases: passed
+%int8#_mul: 30 cases: passed
+%int8#_div: 30 cases: passed
+%int8#_unsigned_div: 30 cases: passed
+%int8#_unsafe_div: 25 cases: passed (5 divisions by zero not run)
+%int8#_unsafe_unsigned_div: 25 cases: passed (5 divisions by zero not run)
+%int8#_mod: 30 cases: passed
+%int8#_unsigned_mod: 30 cases: passed
+%int8#_unsafe_mod: 25 cases: passed (5 divisions by zero not run)
+%int8#_unsafe_unsigned_mod: 25 cases: passed (5 divisions by zero not run)
+%int8#_and: 30 cases: passed
+%int8#_or: 30 cases: passed
+%int8#_xor: 30 cases: passed
+%int16_add: 30 cases: passed
+%int16_sub: 30 cases: passed
+%int16_mul: 30 cases: passed
+%int16_div: 30 cases: passed
+%int16_unsigned_div: 30 cases: passed
+%int16_unsafe_div: 25 cases: passed (5 divisions by zero not run)
+%int16_unsafe_unsigned_div: 25 cases: passed (5 divisions by zero not run)
+%int16_mod: 30 cases: passed
+%int16_unsigned_mod: 30 cases: passed
+%int16_unsafe_mod: 25 cases: passed (5 divisions by zero not run)
+%int16_unsafe_unsigned_mod: 25 cases: passed (5 divisions by zero not run)
+%int16_and: 30 cases: passed
+%int16_or: 30 cases: passed
+%int16_xor: 30 cases: passed
+%int16#_add: 30 cases: passed
+%int16#_sub: 30 cases: passed
+%int16#_mul: 30 cases: passed
+%int16#_div: 30 cases: passed
+%int16#_unsigned_div: 30 cases: passed
+%int16#_unsafe_div: 25 cases: passed (5 divisions by zero not run)
+%int16#_unsafe_unsigned_div: 25 cases: passed (5 divisions by zero not run)
+%int16#_mod: 30 cases: passed
+%int16#_unsigned_mod: 30 cases: passed
+%int16#_unsafe_mod: 25 cases: passed (5 divisions by zero not run)
+%int16#_unsafe_unsigned_mod: 25 cases: passed (5 divisions by zero not run)
+%int16#_and: 30 cases: passed
+%int16#_or: 30 cases: passed
+%int16#_xor: 30 cases: passed
+%int_add: 30 cases: passed
+%int_sub: 30 cases: passed
+%int_mul: 30 cases: passed
+%int_div: 30 cases: passed
+%int_unsigned_div: 30 cases: passed
+%int_unsafe_div: 25 cases: passed (5 divisions by zero not run)
+%int_unsafe_unsigned_div: 25 cases: passed (5 divisions by zero not run)
+%int_mod: 30 cases: passed
+%int_unsigned_mod: 30 cases: passed
+%int_unsafe_mod: 25 cases: passed (5 divisions by zero not run)
+%int_unsafe_unsigned_mod: 25 cases: passed (5 divisions by zero not run)
+%int_and: 30 cases: passed
+%int_or: 30 cases: passed
+%int_xor: 30 cases: passed
+%int#_add: 30 cases: passed
+%int#_sub: 30 cases: passed
+%int#_mul: 30 cases: passed
+%int#_div: 30 cases: passed
+%int#_unsigned_div: 30 cases: passed
+%int#_unsafe_div: 25 cases: passed (5 divisions by zero not run)
+%int#_unsafe_unsigned_div: 25 cases: passed (5 divisions by zero not run)
+%int#_mod: 30 cases: passed
+%int#_unsigned_mod: 30 cases: passed
+%int#_unsafe_mod: 25 cases: passed (5 divisions by zero not run)
+%int#_unsafe_unsigned_mod: 25 cases: passed (5 divisions by zero not run)
+%int#_and: 30 cases: passed
+%int#_or: 30 cases: passed
+%int#_xor: 30 cases: passed
+%int32_add: 30 cases: passed
+%int32_sub: 30 cases: passed
+%int32_mul: 30 cases: passed
+%int32_div: 30 cases: passed
+%int32_unsigned_div: 30 cases: passed
+%int32_unsafe_div: 25 cases: passed (5 divisions by zero not run)
+%int32_unsafe_unsigned_div: 25 cases: passed (5 divisions by zero not run)
+%int32_mod: 30 cases: passed
+%int32_unsigned_mod: 30 cases: passed
+%int32_unsafe_mod: 25 cases: passed (5 divisions by zero not run)
+%int32_unsafe_unsigned_mod: 25 cases: passed (5 divisions by zero not run)
+%int32_and: 30 cases: passed
+%int32_or: 30 cases: passed
+%int32_xor: 30 cases: passed
+%int32#_add: 30 cases: passed
+%int32#_sub: 30 cases: passed
+%int32#_mul: 30 cases: passed
+%int32#_div: 30 cases: passed
+%int32#_unsigned_div: 30 cases: passed
+%int32#_unsafe_div: 25 cases: passed (5 divisions by zero not run)
+%int32#_unsafe_unsigned_div: 25 cases: passed (5 divisions by zero not run)
+%int32#_mod: 30 cases: passed
+%int32#_unsigned_mod: 30 cases: passed
+%int32#_unsafe_mod: 25 cases: passed (5 divisions by zero not run)
+%int32#_unsafe_unsigned_mod: 25 cases: passed (5 divisions by zero not run)
+%int32#_and: 30 cases: passed
+%int32#_or: 30 cases: passed
+%int32#_xor: 30 cases: passed
+%nativeint_add: 30 cases: passed
+%nativeint_sub: 30 cases: passed
+%nativeint_mul: 30 cases: passed
+%nativeint_div: 30 cases: passed
+%nativeint_unsigned_div: 30 cases: passed
+%nativeint_unsafe_div: 25 cases: passed (5 divisions by zero not run)
+%nativeint_unsafe_unsigned_div: 25 cases: passed (5 divisions by zero not run)
+%nativeint_mod: 30 cases: passed
+%nativeint_unsigned_mod: 30 cases: passed
+%nativeint_unsafe_mod: 25 cases: passed (5 divisions by zero not run)
+%nativeint_unsafe_unsigned_mod: 25 cases: passed (5 divisions by zero not run)
+%nativeint_and: 30 cases: passed
+%nativeint_or: 30 cases: passed
+%nativeint_xor: 30 cases: passed
+%nativeint#_add: 30 cases: passed
+%nativeint#_sub: 30 cases: passed
+%nativeint#_mul: 30 cases: passed
+%nativeint#_div: 30 cases: passed
+%nativeint#_unsigned_div: 30 cases: passed
+%nativeint#_unsafe_div: 25 cases: passed (5 divisions by zero not run)
+%nativeint#_unsafe_unsigned_div: 25 cases: passed (5 divisions by zero not run)
+%nativeint#_mod: 30 cases: passed
+%nativeint#_unsigned_mod: 30 cases: passed
+%nativeint#_unsafe_mod: 25 cases: passed (5 divisions by zero not run)
+%nativeint#_unsafe_unsigned_mod: 25 cases: passed (5 divisions by zero not run)
+%nativeint#_and: 30 cases: passed
+%nativeint#_or: 30 cases: passed
+%nativeint#_xor: 30 cases: passed
+%int64_add: 30 cases: passed
+%int64_sub: 30 cases: passed
+%int64_mul: 30 cases: passed
+%int64_div: 30 cases: passed
+%int64_unsigned_div: 30 cases: passed
+%int64_unsafe_div: 25 cases: passed (5 divisions by zero not run)
+%int64_unsafe_unsigned_div: 25 cases: passed (5 divisions by zero not run)
+%int64_mod: 30 cases: passed
+%int64_unsigned_mod: 30 cases: passed
+%int64_unsafe_mod: 25 cases: passed (5 divisions by zero not run)
+%int64_unsafe_unsigned_mod: 25 cases: passed (5 divisions by zero not run)
+%int64_and: 30 cases: passed
+%int64_or: 30 cases: passed
+%int64_xor: 30 cases: passed
+%int64#_add: 30 cases: passed
+%int64#_sub: 30 cases: passed
+%int64#_mul: 30 cases: passed
+%int64#_div: 30 cases: passed
+%int64#_unsigned_div: 30 cases: passed
+%int64#_unsafe_div: 25 cases: passed (5 divisions by zero not run)
+%int64#_unsafe_unsigned_div: 25 cases: passed (5 divisions by zero not run)
+%int64#_mod: 30 cases: passed
+%int64#_unsigned_mod: 30 cases: passed
+%int64#_unsafe_mod: 25 cases: passed (5 divisions by zero not run)
+%int64#_unsafe_unsigned_mod: 25 cases: passed (5 divisions by zero not run)
+%int64#_and: 30 cases: passed
+%int64#_or: 30 cases: passed
+%int64#_xor: 30 cases: passed
+%int8_lsl: 20 specified cases: passed (10 unspecified not checked)
+%int8_asr: 20 specified cases: passed (10 unspecified not checked)
+%int8_lsr: 20 specified cases: passed (10 unspecified not checked)
+%int8#_lsl: 20 specified cases: passed (10 unspecified not checked)
+%int8#_asr: 20 specified cases: passed (10 unspecified not checked)
+%int8#_lsr: 20 specified cases: passed (10 unspecified not checked)
+%int16_lsl: 20 specified cases: passed (10 unspecified not checked)
+%int16_asr: 20 specified cases: passed (10 unspecified not checked)
+%int16_lsr: 20 specified cases: passed (10 unspecified not checked)
+%int16#_lsl: 20 specified cases: passed (10 unspecified not checked)
+%int16#_asr: 20 specified cases: passed (10 unspecified not checked)
+%int16#_lsr: 20 specified cases: passed (10 unspecified not checked)
+%int_lsl: 25 specified cases: passed (10 unspecified not checked)
+%int_asr: 25 specified cases: passed (10 unspecified not checked)
+%int_lsr: 25 specified cases: passed (10 unspecified not checked)
+%int#_lsl: 20 specified cases: passed (10 unspecified not checked)
+%int#_asr: 20 specified cases: passed (10 unspecified not checked)
+%int#_lsr: 20 specified cases: passed (10 unspecified not checked)
+%int32_lsl: 20 specified cases: passed (10 unspecified not checked)
+%int32_asr: 20 specified cases: passed (10 unspecified not checked)
+%int32_lsr: 20 specified cases: passed (10 unspecified not checked)
+%int32#_lsl: 20 specified cases: passed (10 unspecified not checked)
+%int32#_asr: 20 specified cases: passed (10 unspecified not checked)
+%int32#_lsr: 20 specified cases: passed (10 unspecified not checked)
+%nativeint_lsl: 20 specified cases: passed (10 unspecified not checked)
+%nativeint_asr: 20 specified cases: passed (10 unspecified not checked)
+%nativeint_lsr: 20 specified cases: passed (10 unspecified not checked)
+%nativeint#_lsl: 20 specified cases: passed (10 unspecified not checked)
+%nativeint#_asr: 20 specified cases: passed (10 unspecified not checked)
+%nativeint#_lsr: 20 specified cases: passed (10 unspecified not checked)
+%int64_lsl: 20 specified cases: passed (10 unspecified not checked)
+%int64_asr: 20 specified cases: passed (10 unspecified not checked)
+%int64_lsr: 20 specified cases: passed (10 unspecified not checked)
+%int64#_lsl: 20 specified cases: passed (10 unspecified not checked)
+%int64#_asr: 20 specified cases: passed (10 unspecified not checked)
+%int64#_lsr: 20 specified cases: passed (10 unspecified not checked)
+%int8_equal: 27 cases: passed
+%int8#_equal: 27 cases: passed
+%int16_equal: 27 cases: passed
+%int16#_equal: 27 cases: passed
+%int_equal: 27 cases: passed
+%int#_equal: 27 cases: passed
+%int32_equal: 27 cases: passed
+%int32#_equal: 27 cases: passed
+%nativeint_equal: 27 cases: passed
+%nativeint#_equal: 27 cases: passed
+%int64_equal: 27 cases: passed
+%int64#_equal: 27 cases: passed
+%int8_notequal: 27 cases: passed
+%int8#_notequal: 27 cases: passed
+%int16_notequal: 27 cases: passed
+%int16#_notequal: 27 cases: passed
+%int_notequal: 27 cases: passed
+%int#_notequal: 27 cases: passed
+%int32_notequal: 27 cases: passed
+%int32#_notequal: 27 cases: passed
+%nativeint_notequal: 27 cases: passed
+%nativeint#_notequal: 27 cases: passed
+%int64_notequal: 27 cases: passed
+%int64#_notequal: 27 cases: passed
+%int8_lessthan: 27 cases: passed
+%int8#_lessthan: 27 cases: passed
+%int16_lessthan: 27 cases: passed
+%int16#_lessthan: 27 cases: passed
+%int_lessthan: 27 cases: passed
+%int#_lessthan: 27 cases: passed
+%int32_lessthan: 27 cases: passed
+%int32#_lessthan: 27 cases: passed
+%nativeint_lessthan: 27 cases: passed
+%nativeint#_lessthan: 27 cases: passed
+%int64_lessthan: 27 cases: passed
+%int64#_lessthan: 27 cases: passed
+%int8_greaterthan: 27 cases: passed
+%int8#_greaterthan: 27 cases: passed
+%int16_greaterthan: 27 cases: passed
+%int16#_greaterthan: 27 cases: passed
+%int_greaterthan: 27 cases: passed
+%int#_greaterthan: 27 cases: passed
+%int32_greaterthan: 27 cases: passed
+%int32#_greaterthan: 27 cases: passed
+%nativeint_greaterthan: 27 cases: passed
+%nativeint#_greaterthan: 27 cases: passed
+%int64_greaterthan: 27 cases: passed
+%int64#_greaterthan: 27 cases: passed
+%int8_lessequal: 27 cases: passed
+%int8#_lessequal: 27 cases: passed
+%int16_lessequal: 27 cases: passed
+%int16#_lessequal: 27 cases: passed
+%int_lessequal: 27 cases: passed
+%int#_lessequal: 27 cases: passed
+%int32_lessequal: 27 cases: passed
+%int32#_lessequal: 27 cases: passed
+%nativeint_lessequal: 27 cases: passed
+%nativeint#_lessequal: 27 cases: passed
+%int64_lessequal: 27 cases: passed
+%int64#_lessequal: 27 cases: passed
+%int8_greaterequal: 27 cases: passed
+%int8#_greaterequal: 27 cases: passed
+%int16_greaterequal: 27 cases: passed
+%int16#_greaterequal: 27 cases: passed
+%int_greaterequal: 27 cases: passed
+%int#_greaterequal: 27 cases: passed
+%int32_greaterequal: 27 cases: passed
+%int32#_greaterequal: 27 cases: passed
+%nativeint_greaterequal: 27 cases: passed
+%nativeint#_greaterequal: 27 cases: passed
+%int64_greaterequal: 27 cases: passed
+%int64#_greaterequal: 27 cases: passed
+%int8_unsigned_lessthan: 27 cases: passed
+%int8#_unsigned_lessthan: 27 cases: passed
+%int16_unsigned_lessthan: 27 cases: passed
+%int16#_unsigned_lessthan: 27 cases: passed
+%int_unsigned_lessthan: 27 cases: passed
+%int#_unsigned_lessthan: 27 cases: passed
+%int32_unsigned_lessthan: 27 cases: passed
+%int32#_unsigned_lessthan: 27 cases: passed
+%nativeint_unsigned_lessthan: 27 cases: passed
+%nativeint#_unsigned_lessthan: 27 cases: passed
+%int64_unsigned_lessthan: 27 cases: passed
+%int64#_unsigned_lessthan: 27 cases: passed
+%int8_unsigned_greaterthan: 27 cases: passed
+%int8#_unsigned_greaterthan: 27 cases: passed
+%int16_unsigned_greaterthan: 27 cases: passed
+%int16#_unsigned_greaterthan: 27 cases: passed
+%int_unsigned_greaterthan: 27 cases: passed
+%int#_unsigned_greaterthan: 27 cases: passed
+%int32_unsigned_greaterthan: 27 cases: passed
+%int32#_unsigned_greaterthan: 27 cases: passed
+%nativeint_unsigned_greaterthan: 27 cases: passed
+%nativeint#_unsigned_greaterthan: 27 cases: passed
+%int64_unsigned_greaterthan: 27 cases: passed
+%int64#_unsigned_greaterthan: 27 cases: passed
+%int8_unsigned_lessequal: 27 cases: passed
+%int8#_unsigned_lessequal: 27 cases: passed
+%int16_unsigned_lessequal: 27 cases: passed
+%int16#_unsigned_lessequal: 27 cases: passed
+%int_unsigned_lessequal: 27 cases: passed
+%int#_unsigned_lessequal: 27 cases: passed
+%int32_unsigned_lessequal: 27 cases: passed
+%int32#_unsigned_lessequal: 27 cases: passed
+%nativeint_unsigned_lessequal: 27 cases: passed
+%nativeint#_unsigned_lessequal: 27 cases: passed
+%int64_unsigned_lessequal: 27 cases: passed
+%int64#_unsigned_lessequal: 27 cases: passed
+%int8_unsigned_greaterequal: 27 cases: passed
+%int8#_unsigned_greaterequal: 27 cases: passed
+%int16_unsigned_greaterequal: 27 cases: passed
+%int16#_unsigned_greaterequal: 27 cases: passed
+%int_unsigned_greaterequal: 27 cases: passed
+%int#_unsigned_greaterequal: 27 cases: passed
+%int32_unsigned_greaterequal: 27 cases: passed
+%int32#_unsigned_greaterequal: 27 cases: passed
+%nativeint_unsigned_greaterequal: 27 cases: passed
+%nativeint#_unsigned_greaterequal: 27 cases: passed
+%int64_unsigned_greaterequal: 27 cases: passed
+%int64#_unsigned_greaterequal: 27 cases: passed
+%int8_compare: 27 cases: passed
+%int8#_compare: 27 cases: passed
+%int16_compare: 27 cases: passed
+%int16#_compare: 27 cases: passed
+%int_compare: 27 cases: passed
+%int#_compare: 27 cases: passed
+%int32_compare: 27 cases: passed
+%int32#_compare: 27 cases: passed
+%nativeint_compare: 27 cases: passed
+%nativeint#_compare: 27 cases: passed
+%int64_compare: 27 cases: passed
+%int64#_compare: 27 cases: passed
+%int8_unsigned_compare: 27 cases: passed
+%int8#_unsigned_compare: 27 cases: passed
+%int16_unsigned_compare: 27 cases: passed
+%int16#_unsigned_compare: 27 cases: passed
+%int_unsigned_compare: 27 cases: passed
+%int#_unsigned_compare: 27 cases: passed
+%int32_unsigned_compare: 27 cases: passed
+%int32#_unsigned_compare: 27 cases: passed
+%nativeint_unsigned_compare: 27 cases: passed
+%nativeint#_unsigned_compare: 27 cases: passed
+%int64_unsigned_compare: 27 cases: passed
+%int64#_unsigned_compare: 27 cases: passed
+540 primitives, 11975 cases
